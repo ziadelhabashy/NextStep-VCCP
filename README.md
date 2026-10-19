@@ -1,2 +1,3 @@
-# NextStep-VCCP
-Virtual Career Counseling Platform
+- **Owner:** Ziad El-Habashy
+- **Purpose:** Project guide: how to open the site, the demo accounts and the list of pages.
+- **Covers:** The whole Phase 1 front end
