@@ -1,7 +1,6 @@
 <!--
-  Owner:   Ziad El-Habashy
-  Purpose: Logout page: clears the demo login and returns to the landing page.
-  Covers:  FR-06 (UR-03)
+  By:     Ziad El-Habashy
+  Covers: FR-06 (UR-03)
 -->
 
 <!DOCTYPE html>
@@ -11,7 +10,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Logging out | NextStep</title>
   <script>
-    // forget the demo login stored in this browser tab, then go back to the landing page
     try {
       Object.keys(sessionStorage).filter(function (k) { return k.indexOf("nextstep_") === 0; })
         .forEach(function (k) { sessionStorage.removeItem(k); });

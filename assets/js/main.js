@@ -1,15 +1,7 @@
 /*
-  Owner:   Ziad El-Habashy
-  Purpose: Shared JavaScript: login and form checks, assessment scoring, filters, booking, messages and other page behavior. Each member adds the functions for their own pages.
-  Covers:  FR-02, FR-03, FR-14, FR-15, FR-20, FR-21, FR-24, FR-26, FR-35, FR-41
+  By:     Ziad El-Habashy
+  Covers: FR-02, FR-03, FR-14, FR-15, FR-20, FR-21, FR-24, FR-26, FR-35, FR-41
 */
-
-/* ==========================================================
-   NextStep – Phase 1 front end (Team 40)
-   Plain HTML, CSS and JavaScript: no server, no database.
-   The data is written into the pages, and every action updates
-   the page on screen so the whole flow can be demonstrated.
-   ========================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
   initDates();
@@ -30,13 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
   initQuestions();
 });
 
-/* ---------- Helpers ---------- */
 function toast(message) {
   let el = document.querySelector(".toast");
   if (!el) {
     el = document.createElement("div");
     el.className = "toast";
-    el.setAttribute("role", "status");
     document.body.appendChild(el);
   }
   el.textContent = message;
@@ -61,7 +51,6 @@ function savedScores() {
   try { return JSON.parse(session.get("nextstep_scores")); } catch (e) { return null; }
 }
 
-/* ---------- Demo accounts and the "logged in" state (kept in this browser tab) ---------- */
 const DEMO_PASSWORD = "password123";
 const DEMO_USERS = {
   "admin@nextstep.test":  { name: "Platform Admin",  role: "admin",     home: "admin-dashboard.html" },
@@ -71,11 +60,10 @@ const DEMO_USERS = {
 
 const session = {
   get(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } },
-  set(key, value) { try { sessionStorage.setItem(key, value); } catch (e) { /* storage blocked: the demo still works */ } },
-  remove(key) { try { sessionStorage.removeItem(key); } catch (e) { /* ignore */ } }
+  set(key, value) { try { sessionStorage.setItem(key, value); } catch (e) { } },
+  remove(key) { try { sessionStorage.removeItem(key); } catch (e) { } }
 };
 
-/* Show the name of whoever logged in (falls back to the sample name written in the page) */
 function initUserName() {
   const name = session.get("nextstep_name"), role = session.get("nextstep_role");
   document.querySelectorAll("[data-user-name]").forEach(el => {
@@ -83,7 +71,6 @@ function initUserName() {
   });
 }
 
-/* Dates are relative to today, so the demo never looks out of date */
 function initDates() {
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -101,7 +88,6 @@ function initDates() {
   document.querySelectorAll("input[data-min-today]").forEach(input => { input.min = today; });
 }
 
-/* One-time message after registering */
 function initFlash() {
   const message = session.get("nextstep_flash");
   if (!message) return;
@@ -111,33 +97,29 @@ function initFlash() {
   box.style.paddingTop = "20px";
   const alert = document.createElement("div");
   alert.className = "alert alert-success";
-  alert.setAttribute("role", "status");
   alert.textContent = message;
   box.appendChild(alert);
   document.querySelector(".site-header").after(box);
 }
 
-/* ---------- Mobile nav ---------- */
 function initNav() {
   const btn = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".nav");
   if (!btn || !nav) return;
-  btn.addEventListener("click", () => btn.setAttribute("aria-expanded", nav.classList.toggle("open")));
+  btn.addEventListener("click", () => nav.classList.toggle("open"));
 }
 
-/* ---------- Tabs ---------- */
 function initTabs() {
   document.querySelectorAll("[data-tabs]").forEach(group => {
     const buttons = group.querySelectorAll(".tabs button");
     const show = id => {
-      buttons.forEach(b => { const on = b.dataset.tab === id; b.classList.toggle("active", on); b.setAttribute("aria-selected", on); });
+      buttons.forEach(b => { const on = b.dataset.tab === id; b.classList.toggle("active", on); });
       group.querySelectorAll(".tab-panel").forEach(p => { p.hidden = p.id !== id; });
     };
     buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.tab)));
   });
 }
 
-/* ---------- Forms: log in, register, reset password ---------- */
 function initForms() {
   const form = document.querySelector("form[data-validate]");
   if (!form) return;
@@ -185,12 +167,24 @@ function initForms() {
       }
       session.set("nextstep_name", user.name);
       session.set("nextstep_role", user.role);
+      if (user.role === "student" && session.get("nextstep_free_test")) {
+        session.remove("nextstep_free_test");
+        session.set("nextstep_flash", "Welcome back. Here is your score from the free test.");
+        window.location.href = "results.html";
+        return;
+      }
       window.location.href = user.home;
     } else if (kind === "register") {
       const role = (form.querySelector("[name=role]:checked") || {}).value;
       if (role === "counselor") { window.location.href = "login.html?pending=1"; return; }
       session.set("nextstep_name", val("full_name").trim());
       session.set("nextstep_role", "student");
+      if (session.get("nextstep_free_test")) {
+        session.remove("nextstep_free_test");
+        session.set("nextstep_flash", "Welcome to NextStep. Here is your score from the free test.");
+        window.location.href = "results.html";
+        return;
+      }
       session.set("nextstep_flash", "Welcome to NextStep. Start with the career assessment to see which fields fit you.");
       window.location.href = "student-dashboard.html";
     } else if (kind === "reset") {
@@ -201,7 +195,6 @@ function initForms() {
   });
 }
 
-/* ---------- Assessment: progress, required answers, scoring ---------- */
 function initAssessment() {
   const form = document.querySelector("#assessment-form");
   if (!form) return;
@@ -227,16 +220,22 @@ function initAssessment() {
     });
     if (firstMissing) {
       firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
-      toast("Answer the highlighted questions to see your results.");
+      toast(form.hasAttribute("data-free") ? "Answer the highlighted questions to finish the test." : "Answer the highlighted questions to see your results.");
       return;
     }
     session.set("nextstep_scores", JSON.stringify(scores));
+    if (form.hasAttribute("data-free") && !session.get("nextstep_role")) {
+      session.set("nextstep_free_test", "1");
+      form.hidden = true;
+      document.querySelector("#test-gate").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     window.location.href = form.action;
   });
 }
 
-/* ---------- Results page + dashboard code ---------- */
-const SAMPLE_SCORES = { R: 11, I: 23, A: 18, S: 14, E: 20, C: 9 };   // shown until the assessment has been taken
+const SAMPLE_SCORES = { R: 11, I: 23, A: 18, S: 14, E: 20, C: 9 };
 
 function initResults() {
   const scores = savedScores();
@@ -255,7 +254,6 @@ function initResults() {
     </li>`).join("");
 }
 
-/* ---------- Counselor search (live filter) ---------- */
 function initCounselorFilters() {
   const list = document.querySelector("#counselor-list");
   if (!list) return;
@@ -275,7 +273,6 @@ function initCounselorFilters() {
   [search, spec, rating].forEach(el => el.addEventListener("input", apply));
 }
 
-/* ---------- Slot picking and booking ---------- */
 function initSlots() {
   const wrap = document.querySelector("#slot-picker");
   if (!wrap) return;
@@ -299,7 +296,6 @@ function initSlots() {
   });
 }
 
-/* ---------- Simple forms: show a message instead of saving ---------- */
 function initDemoForms() {
   document.querySelectorAll("form[data-demo-message]").forEach(form => {
     form.addEventListener("submit", e => {
@@ -311,7 +307,6 @@ function initDemoForms() {
   });
 }
 
-/* ---------- Accept / decline / cancel / approve / remove ---------- */
 function initRowActions() {
   const map = {
     accept: ["confirmed", "Confirmed", "Booking confirmed. A meeting link was sent to the student."],
@@ -346,7 +341,6 @@ function initRowActions() {
   });
 }
 
-/* ---------- Counselor: add availability slot ---------- */
 function initSlotForm() {
   const form = document.querySelector("#slot-form");
   if (!form) return;
@@ -363,7 +357,6 @@ function initSlotForm() {
   });
 }
 
-/* ---------- Messages: append a bubble ---------- */
 function initChat() {
   const form = document.querySelector("#chat-form");
   if (!form) return;
@@ -387,7 +380,6 @@ function initChat() {
   });
 }
 
-/* ---------- Resources: search and category filter ---------- */
 function initResourceFilter() {
   const search = document.querySelector("#resource-search");
   if (!search) return;
@@ -410,7 +402,6 @@ function initResourceFilter() {
   [search, cat].forEach(el => el.addEventListener("input", apply));
 }
 
-/* ---------- Admin: add and hide questions ---------- */
 function initQuestions() {
   const form = document.querySelector("#question-form");
   if (!form) return;
