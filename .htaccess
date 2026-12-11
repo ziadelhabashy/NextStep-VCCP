@@ -1,0 +1,22 @@
+# Old Phase 1 addresses (.html) still work: they are sent to the new .php page.
+# Example: login.html -> login.php, counselor-2.html -> counselor.php?id=4
+# Works whatever the folder in htdocs is called.
+RewriteEngine On
+
+# counselor-1.html ... counselor-5.html -> counselor.php?id=3 ... 7 (seed ids)
+RewriteCond %{REQUEST_URI} ^(.*/)counselor-1\.html$
+RewriteRule ^ %1counselor.php?id=3 [R=302,L]
+RewriteCond %{REQUEST_URI} ^(.*/)counselor-2\.html$
+RewriteRule ^ %1counselor.php?id=4 [R=302,L]
+RewriteCond %{REQUEST_URI} ^(.*/)counselor-3\.html$
+RewriteRule ^ %1counselor.php?id=5 [R=302,L]
+RewriteCond %{REQUEST_URI} ^(.*/)counselor-4\.html$
+RewriteRule ^ %1counselor.php?id=6 [R=302,L]
+RewriteCond %{REQUEST_URI} ^(.*/)counselor-5\.html$
+RewriteRule ^ %1counselor.php?id=7 [R=302,L]
+
+# page.html -> page.php, only when page.php exists
+RewriteCond %{REQUEST_FILENAME} ^(.+)\.html$
+RewriteCond %1.php -f
+RewriteCond %{REQUEST_URI} ^(.+)\.html$
+RewriteRule \.html$ %1.php [R=302,L]
