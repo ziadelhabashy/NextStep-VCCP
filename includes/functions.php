@@ -306,6 +306,24 @@ function error_page(int $status, string $title, string $message, string $linkHre
     exit;
 }
 
+// Returns the page a student goes to right after logging in or registering:
+// results.php?id=N when a free test was waiting (Yassin's save_free_test()
+// saved it for this student), otherwise student-dashboard.php. (Task Z9)
+function student_landing_page(int $userId): string
+{
+    $assessment = __DIR__ . '/assessment.php';
+    if (is_file($assessment)) {
+        require_once $assessment;
+    }
+    if (function_exists('save_free_test')) {
+        $resultId = save_free_test($userId);
+        if ($resultId) {
+            return 'results.php?id=' . (int) $resultId;
+        }
+    }
+    return 'student-dashboard.php';
+}
+
 // ---------------------------------------------------------------------
 // Small display helpers (from the prototype)
 // ---------------------------------------------------------------------

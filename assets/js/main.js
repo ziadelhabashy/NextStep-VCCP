@@ -51,13 +51,6 @@ function savedScores() {
   try { return JSON.parse(session.get("nextstep_scores")); } catch (e) { return null; }
 }
 
-const DEMO_PASSWORD = "password123";
-const DEMO_USERS = {
-  "admin@nextstep.test":  { name: "Platform Admin",  role: "admin",     home: "admin-dashboard.php" },
-  "nour@nextstep.test":   { name: "Dr. Nour Hassan", role: "counselor", home: "counselor-dashboard.php" },
-  "yassin@nextstep.test": { name: "Yassin Elnaggar", role: "student",   home: "student-dashboard.php" }
-};
-
 const session = {
   get(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } },
   set(key, value) { try { sessionStorage.setItem(key, value); } catch (e) { } },
@@ -127,11 +120,12 @@ function initForms() {
   const params = new URLSearchParams(location.search);
   const val = name => (form.querySelector(`[name=${name}]`) || {}).value || "";
 
-  if (kind === "login" && params.get("pending")) document.querySelector("#pending-note").hidden = false;
   if (kind === "register" && params.get("role") === "counselor") form.querySelector("input[value=counselor]").checked = true;
 
+  // Checks the fields in the browser for a quick message next to each field.
+  // When everything is valid the form is sent to the server, which checks it
+  // again (the server checks are the real ones).
   form.addEventListener("submit", e => {
-    e.preventDefault();
     const formError = document.querySelector("#form-error");
     if (formError) formError.hidden = true;
 
@@ -148,46 +142,16 @@ function initForms() {
     if (kind === "register") {
       check("password", v => v.length >= 8, "Password must be at least 8 characters.");
       check("confirm_password", v => v === val("password"), "Passwords don't match.");
-      if (ok && DEMO_USERS[val("email").trim().toLowerCase()]) {
-        setError(form.querySelector("[name=email]"), "An account with this email already exists. Log in instead.");
-        ok = false;
-      }
     } else if (kind === "login") {
       check("password", v => v.length > 0, "Enter your password.");
     }
-    if (!ok) return;
+    if (!ok) { e.preventDefault(); return; }
+    if (kind === "login" || kind === "register") return; // valid: let the browser send it
 
+    // Forgot password: still the Phase 1 demo until forgot-password.php is built (task Z7).
+    e.preventDefault();
     const email = val("email").trim().toLowerCase();
-    if (kind === "login") {
-      const user = DEMO_USERS[email];
-      if (!user || val("password") !== DEMO_PASSWORD) {
-        formError.textContent = "That email and password don't match an account.";
-        formError.hidden = false;
-        return;
-      }
-      session.set("nextstep_name", user.name);
-      session.set("nextstep_role", user.role);
-      if (user.role === "student" && session.get("nextstep_free_test")) {
-        session.remove("nextstep_free_test");
-        session.set("nextstep_flash", "Welcome back. Here is your score from the free test.");
-        window.location.href = "results.php";
-        return;
-      }
-      window.location.href = user.home;
-    } else if (kind === "register") {
-      const role = (form.querySelector("[name=role]:checked") || {}).value;
-      if (role === "counselor") { window.location.href = "login.php?pending=1"; return; }
-      session.set("nextstep_name", val("full_name").trim());
-      session.set("nextstep_role", "student");
-      if (session.get("nextstep_free_test")) {
-        session.remove("nextstep_free_test");
-        session.set("nextstep_flash", "Welcome to NextStep. Here is your score from the free test.");
-        window.location.href = "results.php";
-        return;
-      }
-      session.set("nextstep_flash", "Welcome to NextStep. Start with the career assessment to see which fields fit you.");
-      window.location.href = "student-dashboard.php";
-    } else if (kind === "reset") {
+    if (kind === "reset") {
       const box = document.querySelector("#reset-sent");
       box.textContent = `If an account exists for ${email}, a reset link is on its way. Check your inbox and spam folder.`;
       box.hidden = false;
