@@ -3,6 +3,8 @@
 Every task from the Phase 2 task plan, by member. Tick a box when the task's "Done when" is true
 and the code is on `main`.
 
+**Part done?** Leave the box empty and add a "Done so far:" line under the task.
+
 **How to tick a box:** open this file, change `- [ ]` to `- [x]` on your line, then commit
 (for example `TASKS: Y3 done`) and push. On GitHub you can also edit the file in the browser
 with the pencil icon. Only tick your own section, so two people never edit the same lines.
@@ -133,6 +135,7 @@ FR-08, FR-14 to FR-17, FR-20 (link), FR-21, NFR-10
 ### Tasks
 - [ ] **K1** Counselor profile editor in `counselor-dashboard.php`
 - [ ] **K2** `counselor.php?id=` (replaces `counselor-1..5.html`), reviews, free slots, booking form
+  - Done so far: `counselor.php` created, `counselor-1..5.html` deleted, list links use `counselor.php?id=3..7`. Still to do: load the counselor from the database.
 - [ ] **K3** Slots: add (future only, no duplicates), list, remove (not booked, own only)
 - [ ] **K4** `book.php`: transaction with locked row, no double booking
 - [ ] **K5** `booking-action.php`: accept and decline
@@ -218,7 +221,9 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 - [ ] **M6** Admin: approve, reject, deactivate, reactivate
 - [ ] **M7** Admin: questions (at least 30 active), resources, remove reviews
 - [ ] **M8** Backup script, weekly schedule, restore guide, load test
-- [ ] **M9** Repository: shared repo, `.gitignore` and README done; protect `main` (pull requests, one reviewer)
+  - Done so far: `backups/` is in `.gitignore`.
+- [ ] **M9** Repository: shared repo, `.gitignore`, README (install, import, demo accounts, folders, pages and owners)
+  - Done so far: everything except protecting `main` on GitHub (pull requests, one reviewer).
 - [ ] **M10** Join the documents: template, requirement against test case table, final report
 
 ### Test cases
