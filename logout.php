@@ -1,21 +1,13 @@
-<!--
-  By:     Ziad El-Habashy
-  Covers: FR-06 (UR-03)
--->
+<?php
+/*
+ * File:    logout.php
+ * Owner:   Ziad El-Habashy
+ * Covers:  FR-02 (task Z5)
+ * Ends the session (clears it, deletes the cookie, destroys it on the
+ * server), then goes to the home page with "You have logged out".
+ */
+require_once __DIR__ . '/includes/functions.php';
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Logging out | NextStep</title>
-  <script>
-    try {
-      Object.keys(sessionStorage).filter(function (k) { return k.indexOf("nextstep_") === 0; })
-        .forEach(function (k) { sessionStorage.removeItem(k); });
-    } catch (e) {}
-    window.location.replace("index.php");
-  </script>
-</head>
-<body><p>Logging you out. <a href="index.php">Continue</a></p></body>
-</html>
+end_session();
+flash('success', 'You have logged out');
+redirect('index.php');
