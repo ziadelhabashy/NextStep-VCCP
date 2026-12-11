@@ -63,3 +63,167 @@ The `config/`, `includes/`, `database/` and `logs/` folders have an `.htaccess` 
 - Every database query uses prepared statements.
 - Every printed value goes through `e()`.
 - Every form has `csrf_field()`, and every action file calls `verify_csrf()`.
+
+## Using the database in your pages
+
+### Start of every page
+
+```php
+<?php
+require_once __DIR__ . '/includes/functions.php';   // connects to the database, starts the session
+$user = require_role('student');                    // leave out on guest pages; allow several: require_role('student', 'counselor')
+```
+
+After this line `$pdo` (or `db()`) is the database connection and `$user` is the logged-in user
+(`$user['id']`, `$user['full_name']`, `$user['email']`, `$user['role']`).
+On a guest page use `$user = current_user();` (it is `null` for a guest).
+
+### Reading data
+
+Always use `prepare()` with `?` and pass the values to `execute()`. Never put a variable inside the SQL text.
+
+```php
+// Many rows
+$stmt = $pdo->prepare('SELECT id, title, category FROM resources WHERE category = ? ORDER BY published_at DESC');
+$stmt->execute([$category]);
+$rows = $stmt->fetchAll();                 // [] when nothing is found
+
+foreach ($rows as $r) {
+    echo '<li>' . e($r['title']) . '</li>';  // always e() when printing
+}
+
+// One row
+$stmt = $pdo->prepare('SELECT * FROM student_profiles WHERE user_id = ?');
+$stmt->execute([$user['id']]);
+$profile = $stmt->fetch();                 // false when not found
+
+// One number
+$stmt = $pdo->prepare('SELECT COUNT(*) FROM messages WHERE receiver_id = ? AND is_read = 0');
+$stmt->execute([$user['id']]);
+$unread = (int) $stmt->fetchColumn();
+```
+
+For a search with `LIKE`, put the `%` in the value, not in the SQL: `$stmt->execute(['%' . $q . '%']);`
+
+### Changing data (action files)
+
+An action file is a file that changes data. It never prints a page. Always in this order:
+check the role, check the CSRF token, check the input, check the record belongs to the user,
+change the data, set a flash message, redirect.
+
+```php
+<?php
+require_once __DIR__ . '/includes/functions.php';
+$user = require_role('student');
+verify_csrf();
+
+$field = trim($_POST['field_of_study'] ?? '');
+if (mb_strlen($field) > 100) {
+    flash('error', 'Field of study can be at most 100 characters');
+    redirect('student-dashboard.php');
+}
+
+$stmt = $pdo->prepare('UPDATE student_profiles SET field_of_study = ? WHERE user_id = ?');
+$stmt->execute([$field, $user['id']]);
+
+flash('success', 'Profile saved');
+redirect('student-dashboard.php');
+```
+
+- New id after an `INSERT`: `$id = (int) $pdo->lastInsertId();`
+- Rows changed by an `UPDATE` or `DELETE`: `$stmt->rowCount()` (0 means nothing matched).
+- Flash types: `success`, `error`, `warning`.
+
+### Several changes that must all succeed together
+
+```php
+$pdo->beginTransaction();
+try {
+    // ... several prepare() / execute() calls ...
+    $pdo->commit();
+} catch (Throwable $e) {
+    $pdo->rollBack();
+    flash('error', 'This time was just taken, please choose another');
+    redirect('counselors.php');
+}
+```
+
+### Forms
+
+```php
+<form method="post" action="profile-save.php">
+  <?= csrf_field() ?>
+  <input type="text" name="field_of_study" value="<?= e($profile['field_of_study'] ?? '') ?>">
+  <button class="btn btn-primary">Save profile</button>
+</form>
+```
+
+### Dates and errors
+
+- All dates are Cairo time, in PHP and in MySQL. `NOW()` in SQL and `date('Y-m-d H:i:s')` in PHP give the same time.
+  To show a date: `format_datetime($row['start_time'])` gives `Mon 14 Dec, 6:00 PM`.
+- If something goes wrong the page shows "Something went wrong" and the real error is written to
+  **`logs/php-error.log`**. Look there first.
+- To start again with clean demo data, import `schema.sql` and then `seed.sql` again.
+- Need a new table or column? Ask Ziad. Only Ziad changes `schema.sql` and `seed.sql`.
+
+## Working with GitHub Desktop
+
+Each member works on their own branch and only edits the files they own.
+`main` always holds the working version that everyone builds on.
+
+### First time: get the project
+
+1. Open GitHub Desktop and choose **File > Clone repository**.
+2. Pick the NextStep repository and set the local path, for example `C:\Users\<you>\Documents\GitHub\NextStep-VCCP`.
+3. Press **Clone**.
+4. Let XAMPP see the folder without copying it. In PowerShell (change `<you>`):
+   ```powershell
+   New-Item -ItemType Junction -Path "C:\xampp\htdocs\NextStep-VCCP" -Target "C:\Users\<you>\Documents\GitHub\NextStep-VCCP"
+   ```
+   If `C:\xampp\htdocs\NextStep-VCCP` already exists, move or delete that old copy first.
+5. Import the database (see "Run it on your laptop" above) and open <http://localhost/NextStep-VCCP/>.
+
+### Start your work: create your branch
+
+1. In the top bar, set **Current branch** to `main`.
+2. Press **Fetch origin**, then **Pull origin**, so you start from the newest `main`.
+3. Choose **Branch > New branch**. Name it `yourname/what-you-do`, for example
+   `yassin/assessment`, `khaled/booking`, `youssef/messages`, `marwan/header`, `ziad/login`.
+4. Press **Create branch**, then **Publish branch**.
+
+### Save and upload your work (commit and push)
+
+1. Make your changes in your editor and test them in the browser.
+2. In GitHub Desktop, look at the **Changes** tab. Untick any file you did not mean to change.
+3. Write a short **Summary** (for example `Add assessment scoring`) and, if needed, a **Description**.
+4. Press **Commit to yourname/...**. Check the button shows **your** branch, not `main`.
+5. Press **Push origin**.
+
+Commit small pieces often (every finished task), not everything at the end.
+
+### Get the team's newest work (pull)
+
+Do this every day before you start, and before you open a pull request:
+
+1. Press **Fetch origin**, switch to `main`, press **Pull origin**.
+2. Switch back to your branch and choose **Branch > Update from main**.
+3. If GitHub Desktop reports a conflict, open the file, keep the right lines, remove the
+   `<<<<<<<`, `=======` and `>>>>>>>` markers, save, then commit. Ask the file's owner if you are not sure.
+4. Press **Push origin**.
+
+If someone changed `database/schema.sql` or `seed.sql`, import both files again.
+
+### Put your work on main (pull request)
+
+1. When a task works, press **Push origin**, then **Branch > Create pull request**. GitHub opens in the browser.
+2. Write what you changed and how to test it, and choose one teammate as the reviewer.
+3. The reviewer pulls your branch, tests it, and approves it or asks for changes.
+4. After approval press **Merge pull request** on GitHub.
+5. Everyone then pulls `main` (see above).
+
+### Rules
+
+- Never commit `logs/`, `uploads/`, `backups/` or `config/google.php` (the `.gitignore` already stops this).
+- Never commit your MySQL password.
+- Only edit files you own. If you need a change in someone else's file, ask them.
