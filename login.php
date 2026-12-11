@@ -107,8 +107,6 @@ $flashes = take_flashes();
   <div class="auth-side">
     <h2>Welcome back</h2>
     <p>Log in to see your upcoming sessions, assessment results and recommendations.</p>
-    <p class="small"><strong>Demo accounts</strong> (password: password123)<br>
-      Student: yassin@nextstep.test<br>Counselor: nour@nextstep.test<br>Admin: admin@nextstep.test</p>
   </div>
   <div class="auth-form">
     <form method="post" action="login.php" data-validate="login" novalidate>
