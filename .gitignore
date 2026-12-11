@@ -1,0 +1,21 @@
+# Uploaded CVs: keep the folder (and its .htaccess) but never the files.
+/uploads/*
+!/uploads/cvs/
+/uploads/cvs/*
+!/uploads/cvs/.gitkeep
+!/uploads/cvs/.htaccess
+
+# Logs (php-error.log, emails.log): keep the folder, ignore the contents.
+/logs/*
+!/logs/.gitkeep
+!/logs/.htaccess
+
+# Database backups made by tools/backup.php
+/backups/
+
+# Google API secrets (meeting links)
+/config/google.php
+
+# OS files
+.DS_Store
+Thumbs.db
