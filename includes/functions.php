@@ -1,17 +1,17 @@
 <?php
 /*
- * File:    includes/functions.php
- * Owner:   Ziad El-Habashy
- * Purpose: Shared helpers for every page: session and timeout, the logged-in
- *          user, role checks, CSRF, escaping, flash messages and redirects.
- * Covers:  FR-03 (role restriction), NFR-02 (CSRF, XSS), NFR-03 (timeout).
+- File:    includes/functions.php
+- Owner:   Ziad El-Habashy
+- Purpose: Shared helpers for every page: session and timeout, the logged-in
+-          user, role checks, CSRF, escaping, flash messages and redirects.
+- Covers:  FR-03 (role restriction), NFR-02 (CSRF, XSS), NFR-03 (timeout).
  *
- * Every page starts with:
- *     require_once __DIR__ . '/includes/functions.php';
- * This also opens the database ($pdo, or db()) and starts the session.
+- Every page starts with:
+-     require_once __DIR__ . '/includes/functions.php';
+- This also opens the database ($pdo, or db()) and starts the session.
  *
- * Shared names (do not rename): require_role, current_user, verify_csrf,
- * csrf_field, e, flash, take_flashes, redirect, dashboard_for.
+- Shared names (do not rename): require_role, current_user, verify_csrf,
+- csrf_field, e, flash, take_flashes, redirect, dashboard_for.
  */
 
 declare(strict_types=1);

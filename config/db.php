@@ -1,19 +1,19 @@
 <?php
 /*
- * File:    config/db.php
- * Owner:   Ziad El-Habashy
- * Purpose: Site-wide error settings, the Cairo time zone and the database
- *          connection. After this file runs, $pdo is a ready PDO object
- *          (you can also call db() to get the same object).
- * Covers:  NFR-02 (prepared statements), NFR-13 (UTF-8 / Arabic names).
+- File:    config/db.php
+- Owner:   Ziad El-Habashy
+- Purpose: Site-wide error settings, the Cairo time zone and the database
+-          connection. After this file runs, $pdo is a ready PDO object
+-          (you can also call db() to get the same object).
+- Covers:  NFR-02 (prepared statements), NFR-13 (UTF-8 / Arabic names).
  *
- * Normally you do not include this file yourself: includes/functions.php
- * includes it. Use it directly only in scripts that need no session.
+- Normally you do not include this file yourself: includes/functions.php
+- includes it. Use it directly only in scripts that need no session.
  *
- * Local settings: the defaults match XAMPP (root, no password). If your
- * MySQL is different, set the environment variables NEXTSTEP_DB_HOST,
- * NEXTSTEP_DB_PORT, NEXTSTEP_DB_USER, NEXTSTEP_DB_PASS, or change the
- * defaults below on your laptop only (do not commit your password).
+- Local settings: the defaults match XAMPP (root, no password). If your
+- MySQL is different, set the environment variables NEXTSTEP_DB_HOST,
+- NEXTSTEP_DB_PORT, NEXTSTEP_DB_USER, NEXTSTEP_DB_PASS, or change the
+- defaults below on your laptop only (do not commit your password).
  */
 
 declare(strict_types=1);
