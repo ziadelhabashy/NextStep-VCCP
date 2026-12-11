@@ -9,6 +9,8 @@ NextStep helps students find a career direction: they take a RIASEC career asses
 - **Phase 1** (finished): the front end in plain HTML, CSS and JavaScript. The `.html` pages are still in the repository while they are converted.
 - **Phase 2** (in progress): every page becomes a PHP 8 page that reads and writes a MySQL database, running on XAMPP.
 
+**Task tracker:** see [TASKS.md](TASKS.md) for every member's tasks, test cases and documents. Tick your own boxes as you finish them.
+
 ## Run it on your laptop (XAMPP)
 
 1. Install [XAMPP](https://www.apachefriends.org/) (PHP 8 or newer).
