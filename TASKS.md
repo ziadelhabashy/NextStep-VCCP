@@ -57,9 +57,9 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 - [ ] **Z6** Role restriction on every page: access matrix, check every page and action file, checklist
 - [ ] **Z7** Password reset and change password: `forgot-password.php`, `reset-password.php`, `change-password.php`
 - [ ] **Z8** Clean `main.js`: remove demo login and free-test flag, keep form checks, nav, tabs, dates, toast, filters, chat
-  - Done so far: demo accounts and the fake login and register removed; login and register forms post to the server. Still to do: free-test sessionStorage code, forgot-password demo, header comment.
+  - Done so far: demo accounts, fake login/register, demo scoring and the free-test sessionStorage flag removed; forms post to the server; the assessment progress works with the PHP pages. Still to do: forgot-password demo (after Z7), `initUserName`/`initFlash` sessionStorage, header comment.
 - [ ] **Z9** Free test to account: call `save_free_test()` after student register and login
-  - Done so far: login.php and register.php call `student_landing_page()`, which uses `save_free_test()` as soon as Yassin adds it in `includes/assessment.php`.
+  - Done so far: `login_user()` keeps the waiting free test, so after sign-up or login the result is saved and the student lands on it (tested with Yassin's branch). Tick when Yassin's `save_free_test()` is on `main`.
 - [ ] **Z10** Security check of the whole project (Stage 3)
 
 ### Test cases

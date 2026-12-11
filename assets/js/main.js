@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initTabs();
   initForms();
   initAssessment();
-  initResults();
   initCounselorFilters();
   initSlots();
   initDemoForms();
@@ -41,14 +40,6 @@ function setError(field, message) {
   wrap.classList.toggle("has-error", Boolean(message));
   const err = wrap.querySelector(".field-error");
   if (err) err.textContent = message || "";
-}
-
-function topThree(scores) {
-  return Object.keys(scores).sort((a, b) => scores[b] - scores[a]).slice(0, 3);
-}
-
-function savedScores() {
-  try { return JSON.parse(session.get("nextstep_scores")); } catch (e) { return null; }
 }
 
 const session = {
@@ -159,63 +150,41 @@ function initForms() {
   });
 }
 
+// Assessment and free test (#assessment-form): shows "x of 30 answered" and the
+// progress bar, and highlights unanswered questions before sending. Scoring
+// and saving happen on the server only (includes/assessment.php), so a valid
+// form is simply sent. Works with the question markup .question-card (PHP
+// pages) and .question (Phase 1 pages), and #progress-text or #answered-count.
 function initAssessment() {
   const form = document.querySelector("#assessment-form");
   if (!form) return;
-  const questions = form.querySelectorAll(".question");
-  const bar = form.querySelector(".progress div");
-  const counter = form.querySelector("#answered-count");
+  const questions = form.querySelectorAll(".question-card, .question");
+  if (!questions.length) return;
+  const bar = form.querySelector(".progress-bar") || form.querySelector(".progress div");
+  const counter = form.querySelector("#progress-text") || form.querySelector("#answered-count");
+  const answered = () => [...questions].filter(q => q.querySelector("input:checked")).length;
   const update = () => {
-    const n = form.querySelectorAll(".question input:checked").length;
-    bar.style.width = `${(n / questions.length) * 100}%`;
-    counter.textContent = `${n} of ${questions.length} answered`;
+    const n = answered();
+    if (bar) bar.style.width = `${(n / questions.length) * 100}%`;
+    if (counter) counter.textContent = `${n} of ${questions.length} answered`;
   };
-  form.addEventListener("change", e => { e.target.closest(".question")?.classList.remove("missing"); update(); });
+  form.addEventListener("change", e => {
+    const q = e.target.closest(".question-card, .question");
+    if (q) q.classList.remove("missing");
+    update();
+  });
   update();
 
   form.addEventListener("submit", e => {
-    e.preventDefault();
-    const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
     let firstMissing = null;
     questions.forEach(q => {
-      const picked = q.querySelector("input:checked");
-      if (!picked) { q.classList.add("missing"); firstMissing = firstMissing || q; }
-      else scores[q.dataset.cat] += Number(picked.value);
+      if (!q.querySelector("input:checked")) { q.classList.add("missing"); firstMissing = firstMissing || q; }
     });
-    if (firstMissing) {
-      firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
-      toast(form.hasAttribute("data-free") ? "Answer the highlighted questions to finish the test." : "Answer the highlighted questions to see your results.");
-      return;
-    }
-    session.set("nextstep_scores", JSON.stringify(scores));
-    if (form.hasAttribute("data-free") && !session.get("nextstep_role")) {
-      session.set("nextstep_free_test", "1");
-      form.hidden = true;
-      document.querySelector("#test-gate").hidden = false;
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    window.location.href = form.action;
+    if (!firstMissing) return; // all answered: let the browser send it
+    e.preventDefault();
+    firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+    toast("Answer the highlighted questions to see your results.");
   });
-}
-
-const SAMPLE_SCORES = { R: 11, I: 23, A: 18, S: 14, E: 20, C: 9 };
-
-function initResults() {
-  const scores = savedScores();
-  document.querySelectorAll("[data-holland-code]").forEach(el => { if (scores) el.textContent = topThree(scores).join(""); });
-
-  const list = document.querySelector("#top-categories");
-  if (!list) return;
-  const types = window.RESULT_TYPES || {};
-  const s = scores || SAMPLE_SCORES;
-  const top = topThree(s);
-  document.querySelector("#holland-code").textContent = top.join("");
-  list.innerHTML = top.map(k => `
-    <li>
-      <strong>${types[k].name}</strong> <span class="muted">${s[k]} / 25</span>
-      <p class="muted small" style="margin:6px 0 0">Suggested fields: ${types[k].fields.join(", ")}</p>
-    </li>`).join("");
 }
 
 function initCounselorFilters() {
