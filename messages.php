@@ -17,19 +17,19 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="student-dashboard.html" class="brand">
+    <a href="student-dashboard.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="student-dashboard.html">Dashboard</a>
-              <a href="assessment.html">Assessment</a>
-              <a href="counselors.html">Counselors</a>
-              <a href="bookings.html">My bookings</a>
-              <a href="messages.html" class="active">Messages<span class="badge-count">1</span></a>
-              <a href="resources.html">Resources</a>
-              <a href="logout.html">Log out</a>
+              <a href="student-dashboard.php">Dashboard</a>
+              <a href="assessment.php">Assessment</a>
+              <a href="counselors.php">Counselors</a>
+              <a href="bookings.php">My bookings</a>
+              <a href="messages.php" class="active">Messages<span class="badge-count">1</span></a>
+              <a href="resources.php">Resources</a>
+              <a href="logout.php">Log out</a>
                 </nav>
   </div>
 </header>
@@ -38,15 +38,15 @@
     <div class="page-head"><h1>Messages</h1></div>
     <div class="chat">
       <nav class="panel chat-list">
-                  <a href="messages.html" class="chat-contact active">
+                  <a href="messages.php" class="chat-contact active">
             <span class="avatar">NH</span>
             <span><strong>Dr. Nour Hassan</strong><span class="muted small" style="display:block"><span data-day-offset="0"></span>, 6:57 AM</span></span>
           </a>
-                  <a href="messages.html" class="chat-contact">
+                  <a href="messages.php" class="chat-contact">
             <span class="avatar">OF</span>
             <span><strong>Omar Fathy</strong><span class="muted small" style="display:block">No messages yet</span></span>
           </a>
-                  <a href="messages.html" class="chat-contact">
+                  <a href="messages.php" class="chat-contact">
             <span class="avatar">SM</span>
             <span><strong>Salma Mostafa</strong><span class="muted small" style="display:block">No messages yet</span></span>
           </a>

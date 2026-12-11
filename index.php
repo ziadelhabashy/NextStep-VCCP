@@ -17,16 +17,16 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="index.html" class="brand">
+    <a href="index.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="index.html#how">How it works</a>
-              <a href="explore-counselors.html">Explore counselors</a>
-              <a href="login.html">Log in</a>
-                    <a href="register.html" class="btn btn-primary btn-sm" style="color:#fff;margin-left:8px">Get started</a>
+              <a href="index.php#how">How it works</a>
+              <a href="explore-counselors.php">Explore counselors</a>
+              <a href="login.php">Log in</a>
+                    <a href="register.php" class="btn btn-primary btn-sm" style="color:#fff;margin-left:8px">Get started</a>
           </nav>
   </div>
 </header>
@@ -37,8 +37,8 @@
         <h1>Find the career that fits how you think</h1>
         <p class="lead">Take a 10-minute interest assessment, see which career fields match you, then talk it through with a verified career counselor online.</p>
         <div class="hero-actions">
-          <a href="free-test.html" class="btn btn-primary">Take a free test</a>
-          <a href="register.html" class="btn btn-outline">Create a free account</a>
+          <a href="free-test.php" class="btn btn-primary">Take a free test</a>
+          <a href="register.php" class="btn btn-outline">Create a free account</a>
           <a href="#how" class="btn btn-ghost">See how it works</a>
         </div>
         <p class="muted small" style="margin:14px 0 0">No account needed to start. Create one at the end to see your score.</p>
@@ -74,7 +74,7 @@
             <div class="small"><span class="stars">★★★★★</span> 4.9 (42 reviews)</div>
             <div class="chips"><span class="chip">Software</span><span class="chip">Data science</span><span class="chip">Graduate studies</span></div>
           </div>
-          <a href="register.html" class="btn btn-outline btn-sm">Sign up to book</a>
+          <a href="register.php" class="btn btn-outline btn-sm">Sign up to book</a>
         </article>
 <article class="counselor" data-specialty="UI/UX|Portfolio review|Freelancing" data-rating="4.8">
           <div class="avatar">SM</div>
@@ -84,7 +84,7 @@
             <div class="small"><span class="stars">★★★★★</span> 4.8 (19 reviews)</div>
             <div class="chips"><span class="chip">UI/UX</span><span class="chip">Portfolio review</span><span class="chip">Freelancing</span></div>
           </div>
-          <a href="register.html" class="btn btn-outline btn-sm">Sign up to book</a>
+          <a href="register.php" class="btn btn-outline btn-sm">Sign up to book</a>
         </article>
 <article class="counselor" data-specialty="Choosing a major|Career anxiety|Psychology" data-rating="4.7">
           <div class="avatar">MR</div>
@@ -94,10 +94,10 @@
             <div class="small"><span class="stars">★★★★★</span> 4.7 (36 reviews)</div>
             <div class="chips"><span class="chip">Choosing a major</span><span class="chip">Career anxiety</span><span class="chip">Psychology</span></div>
           </div>
-          <a href="register.html" class="btn btn-outline btn-sm">Sign up to book</a>
+          <a href="register.php" class="btn btn-outline btn-sm">Sign up to book</a>
         </article>
       </div>
-      <a href="explore-counselors.html" class="btn btn-primary">Explore counselors</a>
+      <a href="explore-counselors.php" class="btn btn-primary">Explore counselors</a>
     </div>
   </section>
 
@@ -106,12 +106,12 @@
       <div>
         <h2>For students and graduates</h2>
         <p>Not sure whether software, design or business suits you? Your assessment results go straight to your counselor, so your first session starts with real answers, not guesses.</p>
-        <a href="register.html" class="btn btn-primary">Start as a student</a>
+        <a href="register.php" class="btn btn-primary">Start as a student</a>
       </div>
       <div>
         <h2>For career counselors</h2>
         <p>Set your own availability, accept bookings that match your specialty, and keep session notes in one place. Every counselor is verified before going live.</p>
-        <a href="register.html?role=counselor" class="btn btn-outline">Apply as a counselor</a>
+        <a href="register.php?role=counselor" class="btn btn-outline">Apply as a counselor</a>
       </div>
     </div>
   </section>

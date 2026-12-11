@@ -17,16 +17,16 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="index.html" class="brand">
+    <a href="index.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="index.html#how">How it works</a>
-              <a href="explore-counselors.html">Explore counselors</a>
-              <a href="login.html">Log in</a>
-                    <a href="register.html" class="btn btn-primary btn-sm" style="color:#fff;margin-left:8px">Get started</a>
+              <a href="index.php#how">How it works</a>
+              <a href="explore-counselors.php">Explore counselors</a>
+              <a href="login.php">Log in</a>
+                    <a href="register.php" class="btn btn-primary btn-sm" style="color:#fff;margin-left:8px">Get started</a>
           </nav>
   </div>
 </header>
@@ -38,7 +38,7 @@
         <p class="muted" style="margin:6px 0 0">30 questions, about 10 minutes. No account needed. At the end you will be asked to create a free account to see your score.</p>
       </div>
     </div>
-    <form id="assessment-form" class="panel" action="results.html" data-free novalidate>
+    <form id="assessment-form" class="panel" action="results.php" data-free novalidate>
       <div style="position:sticky;top:64px;background:var(--surface);padding-top:8px;z-index:5">
         <span id="answered-count" class="muted small"></span>
         <div class="progress"><div></div></div>
@@ -379,8 +379,8 @@
       <h2>You finished the test</h2>
       <p>Your score is ready. Create a free account to see your interest code and the careers that fit you. Your answers are kept, so you will not need to take the test again.</p>
       <div class="gate-actions">
-        <a href="register.html" class="btn btn-primary">Create a free account to see my score</a>
-        <a href="login.html" class="btn btn-outline">I already have an account</a>
+        <a href="register.php" class="btn btn-primary">Create a free account to see my score</a>
+        <a href="login.php" class="btn btn-outline">I already have an account</a>
       </div>
     </section>
   </div>

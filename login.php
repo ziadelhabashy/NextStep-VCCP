@@ -17,16 +17,16 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="index.html" class="brand">
+    <a href="index.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="index.html#how">How it works</a>
-              <a href="explore-counselors.html">Explore counselors</a>
-              <a href="login.html" class="active">Log in</a>
-                    <a href="register.html" class="btn btn-primary btn-sm" style="color:#fff;margin-left:8px">Get started</a>
+              <a href="index.php#how">How it works</a>
+              <a href="explore-counselors.php">Explore counselors</a>
+              <a href="login.php" class="active">Log in</a>
+                    <a href="register.php" class="btn btn-primary btn-sm" style="color:#fff;margin-left:8px">Get started</a>
           </nav>
   </div>
 </header>
@@ -52,9 +52,9 @@
         <input type="password" id="password" name="password" autocomplete="current-password" required>
         <div class="field-error"></div>
       </div>
-      <p class="small"><a href="forgot-password.html">Forgot your password?</a></p>
+      <p class="small"><a href="forgot-password.php">Forgot your password?</a></p>
       <button type="submit" class="btn btn-primary btn-block">Log in</button>
-      <p class="muted small" style="margin-top:16px">New here? <a href="register.html">Create an account</a></p>
+      <p class="muted small" style="margin-top:16px">New here? <a href="register.php">Create an account</a></p>
     </form>
   </div>
 </main>

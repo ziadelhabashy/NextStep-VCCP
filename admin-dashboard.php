@@ -17,15 +17,15 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="admin-dashboard.html" class="brand">
+    <a href="admin-dashboard.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="admin-dashboard.html" class="active">Dashboard</a>
-              <a href="admin-dashboard.html#users">Users</a>
-              <a href="logout.html">Log out</a>
+              <a href="admin-dashboard.php" class="active">Dashboard</a>
+              <a href="admin-dashboard.php#users">Users</a>
+              <a href="logout.php">Log out</a>
                 </nav>
   </div>
 </header>

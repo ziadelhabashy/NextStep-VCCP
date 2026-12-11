@@ -17,19 +17,19 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="student-dashboard.html" class="brand">
+    <a href="student-dashboard.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="student-dashboard.html">Dashboard</a>
-              <a href="assessment.html">Assessment</a>
-              <a href="counselors.html" class="active">Counselors</a>
-              <a href="bookings.html">My bookings</a>
-              <a href="messages.html">Messages<span class="badge-count">1</span></a>
-              <a href="resources.html">Resources</a>
-              <a href="logout.html">Log out</a>
+              <a href="student-dashboard.php">Dashboard</a>
+              <a href="assessment.php">Assessment</a>
+              <a href="counselors.php" class="active">Counselors</a>
+              <a href="bookings.php">My bookings</a>
+              <a href="messages.php">Messages<span class="badge-count">1</span></a>
+              <a href="resources.php">Resources</a>
+              <a href="logout.php">Log out</a>
                 </nav>
   </div>
 </header>
@@ -61,7 +61,7 @@
             <div class="small"><span class="stars">★★★★★</span> 4.9 (42 reviews)</div>
             <div class="chips"><span class="chip">Software</span><span class="chip">Data science</span><span class="chip">Graduate studies</span></div>
           </div>
-          <a href="counselor-1.html" class="btn btn-outline btn-sm">View and book</a>
+          <a href="counselor.php?id=3" class="btn btn-outline btn-sm">View and book</a>
         </article>
               <article class="counselor" data-specialty="CV review|Interview prep|Business" data-rating="4.6">
           <div class="avatar">OF</div>
@@ -71,7 +71,7 @@
             <div class="small"><span class="stars">★★★★★</span> 4.6 (31 reviews)</div>
             <div class="chips"><span class="chip">CV review</span><span class="chip">Interview prep</span><span class="chip">Business</span></div>
           </div>
-          <a href="counselor-2.html" class="btn btn-outline btn-sm">View and book</a>
+          <a href="counselor.php?id=4" class="btn btn-outline btn-sm">View and book</a>
         </article>
               <article class="counselor" data-specialty="UI/UX|Portfolio review|Freelancing" data-rating="4.8">
           <div class="avatar">SM</div>
@@ -81,7 +81,7 @@
             <div class="small"><span class="stars">★★★★★</span> 4.8 (19 reviews)</div>
             <div class="chips"><span class="chip">UI/UX</span><span class="chip">Portfolio review</span><span class="chip">Freelancing</span></div>
           </div>
-          <a href="counselor-3.html" class="btn btn-outline btn-sm">View and book</a>
+          <a href="counselor.php?id=5" class="btn btn-outline btn-sm">View and book</a>
         </article>
               <article class="counselor" data-specialty="Engineering|Career change|Leadership" data-rating="4.3">
           <div class="avatar">KA</div>
@@ -91,7 +91,7 @@
             <div class="small"><span class="stars">★★★★☆</span> 4.3 (27 reviews)</div>
             <div class="chips"><span class="chip">Engineering</span><span class="chip">Career change</span><span class="chip">Leadership</span></div>
           </div>
-          <a href="counselor-4.html" class="btn btn-outline btn-sm">View and book</a>
+          <a href="counselor.php?id=6" class="btn btn-outline btn-sm">View and book</a>
         </article>
               <article class="counselor" data-specialty="Choosing a major|Career anxiety|Psychology" data-rating="4.7">
           <div class="avatar">MR</div>
@@ -101,7 +101,7 @@
             <div class="small"><span class="stars">★★★★★</span> 4.7 (36 reviews)</div>
             <div class="chips"><span class="chip">Choosing a major</span><span class="chip">Career anxiety</span><span class="chip">Psychology</span></div>
           </div>
-          <a href="counselor-5.html" class="btn btn-outline btn-sm">View and book</a>
+          <a href="counselor.php?id=7" class="btn btn-outline btn-sm">View and book</a>
         </article>
             <p id="no-results" class="muted" hidden>No counselors match these filters. Try a different specialty or a lower rating.</p>
     </section>

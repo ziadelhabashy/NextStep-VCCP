@@ -17,17 +17,17 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="counselor-dashboard.html" class="brand">
+    <a href="counselor-dashboard.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="counselor-dashboard.html" class="active">Dashboard</a>
-              <a href="counselor-dashboard.html#availability">Availability</a>
-              <a href="counselor-messages.html">Messages<span class="badge-count">1</span></a>
-              <a href="counselor-resources.html">Resources</a>
-              <a href="logout.html">Log out</a>
+              <a href="counselor-dashboard.php" class="active">Dashboard</a>
+              <a href="counselor-dashboard.php#availability">Availability</a>
+              <a href="counselor-messages.php">Messages<span class="badge-count">1</span></a>
+              <a href="counselor-resources.php">Resources</a>
+              <a href="logout.php">Log out</a>
                 </nav>
   </div>
 </header>

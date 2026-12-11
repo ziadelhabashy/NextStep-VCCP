@@ -6,7 +6,7 @@ NextStep helps students find a career direction: they take a RIASEC career asses
 
 ## Project status: Phase 2 (PHP + MySQL)
 
-- **Phase 1** (finished): the front end in plain HTML, CSS and JavaScript. The `.html` pages are still in the repository while they are converted.
+- **Phase 1** (finished): the front end in plain HTML, CSS and JavaScript. Its pages are now `.php` files with the same names (still static HTML until each owner adds the PHP), and the five counselor pages are one `counselor.php?id=` page.
 - **Phase 2** (in progress): every page becomes a PHP 8 page that reads and writes a MySQL database, running on XAMPP.
 
 **Task tracker:** see [TASKS.md](TASKS.md) for every member's tasks, test cases and documents. Tick your own boxes as you finish them.

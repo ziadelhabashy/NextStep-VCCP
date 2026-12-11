@@ -14,8 +14,8 @@
       Object.keys(sessionStorage).filter(function (k) { return k.indexOf("nextstep_") === 0; })
         .forEach(function (k) { sessionStorage.removeItem(k); });
     } catch (e) {}
-    window.location.replace("index.html");
+    window.location.replace("index.php");
   </script>
 </head>
-<body><p>Logging you out. <a href="index.html">Continue</a></p></body>
+<body><p>Logging you out. <a href="index.php">Continue</a></p></body>
 </html>

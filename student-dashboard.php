@@ -17,19 +17,19 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="student-dashboard.html" class="brand">
+    <a href="student-dashboard.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="student-dashboard.html" class="active">Dashboard</a>
-              <a href="assessment.html">Assessment</a>
-              <a href="counselors.html">Counselors</a>
-              <a href="bookings.html">My bookings</a>
-              <a href="messages.html">Messages<span class="badge-count">1</span></a>
-              <a href="resources.html">Resources</a>
-              <a href="logout.html">Log out</a>
+              <a href="student-dashboard.php" class="active">Dashboard</a>
+              <a href="assessment.php">Assessment</a>
+              <a href="counselors.php">Counselors</a>
+              <a href="bookings.php">My bookings</a>
+              <a href="messages.php">Messages<span class="badge-count">1</span></a>
+              <a href="resources.php">Resources</a>
+              <a href="logout.php">Log out</a>
                 </nav>
   </div>
 </header>
@@ -37,7 +37,7 @@
   <div class="wrap">
     <div class="page-head">
       <div><p class="muted" style="margin:0">Student</p><h1 data-user-name data-role="student">Yassin Elnaggar</h1></div>
-      <a href="counselors.html" class="btn btn-primary">Book a session</a>
+      <a href="counselors.php" class="btn btn-primary">Book a session</a>
     </div>
     <div class="grid-3" style="margin-bottom:24px">
       <div class="panel stat"><strong>2</strong>Upcoming sessions</div>
@@ -47,7 +47,7 @@
     <div class="grid-2">
       <div>
         <section class="panel">
-          <div class="panel-head"><h2>Upcoming sessions</h2><a href="bookings.html">View all</a></div>
+          <div class="panel-head"><h2>Upcoming sessions</h2><a href="bookings.php">View all</a></div>
           <ul class="rows">
             <li><div><strong>Dr. Nour Hassan</strong><div class="meta"><span data-day-offset="2"></span>, 6:00 PM · Choosing between data science and software</div></div><span class="status status-confirmed">Confirmed</span></li>
             <li><div><strong>Omar Fathy</strong><div class="meta"><span data-day-offset="3"></span>, 2:00 PM · CV review</div></div><span class="status status-pending">Pending</span></li>
@@ -64,8 +64,8 @@
           <h2>Latest assessment</h2>
           <p class="muted small">Taken on <span data-day-offset="-9"></span></p>
           <p>Your strongest areas are <strong>Investigative</strong>, <strong>Enterprising</strong> and <strong>Artistic</strong>.</p>
-          <a href="results.html" class="btn btn-outline btn-sm">See full results</a>
-          <a href="assessment.html" class="btn btn-ghost btn-sm">Retake</a>
+          <a href="results.php" class="btn btn-outline btn-sm">See full results</a>
+          <a href="assessment.php" class="btn btn-ghost btn-sm">Retake</a>
         </section>
         <section class="panel">
           <h2>Your profile</h2>

@@ -17,16 +17,16 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="index.html" class="brand">
+    <a href="index.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="index.html#how">How it works</a>
-              <a href="explore-counselors.html">Explore counselors</a>
-              <a href="login.html">Log in</a>
-                    <a href="register.html" class="btn btn-primary btn-sm" style="color:#fff;margin-left:8px">Get started</a>
+              <a href="index.php#how">How it works</a>
+              <a href="explore-counselors.php">Explore counselors</a>
+              <a href="login.php">Log in</a>
+                    <a href="register.php" class="btn btn-primary btn-sm" style="color:#fff;margin-left:8px">Get started</a>
           </nav>
   </div>
 </header>
@@ -67,7 +67,7 @@
           <div class="field-error"></div>
         </div>
             <button type="submit" class="btn btn-primary btn-block">Create account</button>
-      <p class="muted small" style="margin-top:16px">Already have an account? <a href="login.html">Log in</a></p>
+      <p class="muted small" style="margin-top:16px">Already have an account? <a href="login.php">Log in</a></p>
     </form>
   </div>
 </main>

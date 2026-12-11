@@ -17,25 +17,25 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="student-dashboard.html" class="brand">
+    <a href="student-dashboard.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="student-dashboard.html">Dashboard</a>
-              <a href="assessment.html">Assessment</a>
-              <a href="counselors.html" class="active">Counselors</a>
-              <a href="bookings.html">My bookings</a>
-              <a href="messages.html">Messages<span class="badge-count">1</span></a>
-              <a href="resources.html">Resources</a>
-              <a href="logout.html">Log out</a>
+              <a href="student-dashboard.php">Dashboard</a>
+              <a href="assessment.php">Assessment</a>
+              <a href="counselors.php" class="active">Counselors</a>
+              <a href="bookings.php">My bookings</a>
+              <a href="messages.php">Messages<span class="badge-count">1</span></a>
+              <a href="resources.php">Resources</a>
+              <a href="logout.php">Log out</a>
                 </nav>
   </div>
 </header>
 <main class="page">
   <div class="wrap">
-    <p><a href="counselors.html">Back to counselors</a></p>
+    <p><a href="counselors.php">Back to counselors</a></p>
     <div class="grid-2">
       <div>
         <section class="panel" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
@@ -63,7 +63,7 @@
       <aside>
         <form class="panel" id="booking-form" style="position:sticky;top:88px">
           <h2>Book a session</h2>
-          <div class="alert alert-success" id="booking-success" hidden>Request sent. You'll see it in <a href="bookings.html">My bookings</a> once the counselor confirms.</div>
+          <div class="alert alert-success" id="booking-success" hidden>Request sent. You'll see it in <a href="bookings.php">My bookings</a> once the counselor confirms.</div>
           <div id="slot-picker">
                           <div class="slot-day"><h3 data-day-offset="2"></h3><div class="slots">
                                   <button type="button" class="slot" data-day-offset="2" disabled title="Already booked">4:00 PM</button>

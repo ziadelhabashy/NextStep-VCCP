@@ -53,9 +53,9 @@ function savedScores() {
 
 const DEMO_PASSWORD = "password123";
 const DEMO_USERS = {
-  "admin@nextstep.test":  { name: "Platform Admin",  role: "admin",     home: "admin-dashboard.html" },
-  "nour@nextstep.test":   { name: "Dr. Nour Hassan", role: "counselor", home: "counselor-dashboard.html" },
-  "yassin@nextstep.test": { name: "Yassin Elnaggar", role: "student",   home: "student-dashboard.html" }
+  "admin@nextstep.test":  { name: "Platform Admin",  role: "admin",     home: "admin-dashboard.php" },
+  "nour@nextstep.test":   { name: "Dr. Nour Hassan", role: "counselor", home: "counselor-dashboard.php" },
+  "yassin@nextstep.test": { name: "Yassin Elnaggar", role: "student",   home: "student-dashboard.php" }
 };
 
 const session = {
@@ -170,23 +170,23 @@ function initForms() {
       if (user.role === "student" && session.get("nextstep_free_test")) {
         session.remove("nextstep_free_test");
         session.set("nextstep_flash", "Welcome back. Here is your score from the free test.");
-        window.location.href = "results.html";
+        window.location.href = "results.php";
         return;
       }
       window.location.href = user.home;
     } else if (kind === "register") {
       const role = (form.querySelector("[name=role]:checked") || {}).value;
-      if (role === "counselor") { window.location.href = "login.html?pending=1"; return; }
+      if (role === "counselor") { window.location.href = "login.php?pending=1"; return; }
       session.set("nextstep_name", val("full_name").trim());
       session.set("nextstep_role", "student");
       if (session.get("nextstep_free_test")) {
         session.remove("nextstep_free_test");
         session.set("nextstep_flash", "Welcome to NextStep. Here is your score from the free test.");
-        window.location.href = "results.html";
+        window.location.href = "results.php";
         return;
       }
       session.set("nextstep_flash", "Welcome to NextStep. Start with the career assessment to see which fields fit you.");
-      window.location.href = "student-dashboard.html";
+      window.location.href = "student-dashboard.php";
     } else if (kind === "reset") {
       const box = document.querySelector("#reset-sent");
       box.textContent = `If an account exists for ${email}, a reset link is on its way. Check your inbox and spam folder.`;

@@ -17,25 +17,25 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="student-dashboard.html" class="brand">
+    <a href="student-dashboard.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="student-dashboard.html">Dashboard</a>
-              <a href="assessment.html">Assessment</a>
-              <a href="counselors.html">Counselors</a>
-              <a href="bookings.html" class="active">My bookings</a>
-              <a href="messages.html">Messages<span class="badge-count">1</span></a>
-              <a href="resources.html">Resources</a>
-              <a href="logout.html">Log out</a>
+              <a href="student-dashboard.php">Dashboard</a>
+              <a href="assessment.php">Assessment</a>
+              <a href="counselors.php">Counselors</a>
+              <a href="bookings.php" class="active">My bookings</a>
+              <a href="messages.php">Messages<span class="badge-count">1</span></a>
+              <a href="resources.php">Resources</a>
+              <a href="logout.php">Log out</a>
                 </nav>
   </div>
 </header>
 <main class="page">
   <div class="wrap">
-    <div class="page-head"><h1>My bookings</h1><a href="counselors.html" class="btn btn-primary">Book a session</a></div>
+    <div class="page-head"><h1>My bookings</h1><a href="counselors.php" class="btn btn-primary">Book a session</a></div>
     <section class="panel" data-tabs>
       <div class="tabs">
         <button class="active" data-tab="upcoming">Upcoming (2)</button>

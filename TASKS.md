@@ -14,7 +14,7 @@ Legend: `- [ ]` not done · `- [x]` done
 ## Stages
 
 - [x] **Stage 1. Set up:** repository, XAMPP, database imported, helpers ready
-- [ ] Every Phase 1 page copied as a `.php` page with the same name
+- [x] Every Phase 1 page copied as a `.php` page with the same name (all links point to `.php`)
 - [ ] Every member can log in as each role on their own laptop
 - [ ] **Stage 2. Build:** every requirement works with real data
 - [ ] **Stage 3. Test and fix:** every test case has a result, demo rehearsed
@@ -25,7 +25,7 @@ Legend: `- [ ]` not done · `- [x]` done
 - [ ] Meeting link for FR-20: Google Calendar API (a) or the counselor pastes a link (b)
 - [ ] Emails: write to `logs/emails.log` and show the link in demo mode (b, suggested)
 - [ ] Where the demo runs: each laptop with XAMPP (a, suggested)
-- [ ] Page names: `.html` pages become `.php` with the same names, `counselor-1..5` become `counselor.php`
+- [x] Page names: `.html` pages become `.php` with the same names, `counselor-1..5` become `counselor.php?id=`
 - [ ] Specialties: comma-separated text in `counselor_profiles` (suggested)
 
 ## Shared functions (names agreed, do not rename)

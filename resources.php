@@ -17,17 +17,19 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="counselor-dashboard.html" class="brand">
+    <a href="student-dashboard.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="counselor-dashboard.html">Dashboard</a>
-              <a href="counselor-dashboard.html#availability">Availability</a>
-              <a href="counselor-messages.html">Messages<span class="badge-count">1</span></a>
-              <a href="counselor-resources.html" class="active">Resources</a>
-              <a href="logout.html">Log out</a>
+              <a href="student-dashboard.php">Dashboard</a>
+              <a href="assessment.php">Assessment</a>
+              <a href="counselors.php">Counselors</a>
+              <a href="bookings.php">My bookings</a>
+              <a href="messages.php">Messages<span class="badge-count">1</span></a>
+              <a href="resources.php" class="active">Resources</a>
+              <a href="logout.php">Log out</a>
                 </nav>
   </div>
 </header>

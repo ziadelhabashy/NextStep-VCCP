@@ -17,19 +17,19 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="student-dashboard.html" class="brand">
+    <a href="student-dashboard.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="student-dashboard.html">Dashboard</a>
-              <a href="assessment.html" class="active">Assessment</a>
-              <a href="counselors.html">Counselors</a>
-              <a href="bookings.html">My bookings</a>
-              <a href="messages.html">Messages<span class="badge-count">1</span></a>
-              <a href="resources.html">Resources</a>
-              <a href="logout.html">Log out</a>
+              <a href="student-dashboard.php">Dashboard</a>
+              <a href="assessment.php" class="active">Assessment</a>
+              <a href="counselors.php">Counselors</a>
+              <a href="bookings.php">My bookings</a>
+              <a href="messages.php">Messages<span class="badge-count">1</span></a>
+              <a href="resources.php">Resources</a>
+              <a href="logout.php">Log out</a>
                 </nav>
   </div>
 </header>
@@ -41,7 +41,7 @@
         <p class="muted" style="margin:6px 0 0">30 questions, about 10 minutes. There are no right answers; choose what fits you best.</p>
       </div>
     </div>
-    <form id="assessment-form" class="panel" action="results.html" novalidate>
+    <form id="assessment-form" class="panel" action="results.php" novalidate>
       <div style="position:sticky;top:64px;background:var(--surface);padding-top:8px;z-index:5">
         <span id="answered-count" class="muted small"></span>
         <div class="progress"><div></div></div>

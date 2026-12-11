@@ -17,19 +17,19 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="student-dashboard.html" class="brand">
+    <a href="student-dashboard.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="student-dashboard.html">Dashboard</a>
-              <a href="assessment.html" class="active">Assessment</a>
-              <a href="counselors.html">Counselors</a>
-              <a href="bookings.html">My bookings</a>
-              <a href="messages.html">Messages<span class="badge-count">1</span></a>
-              <a href="resources.html">Resources</a>
-              <a href="logout.html">Log out</a>
+              <a href="student-dashboard.php">Dashboard</a>
+              <a href="assessment.php" class="active">Assessment</a>
+              <a href="counselors.php">Counselors</a>
+              <a href="bookings.php">My bookings</a>
+              <a href="messages.php">Messages<span class="badge-count">1</span></a>
+              <a href="resources.php">Resources</a>
+              <a href="logout.php">Log out</a>
                 </nav>
   </div>
 </header>
@@ -40,7 +40,7 @@
         <p class="muted" style="margin:0">Your interest code</p>
         <h1 id="holland-code" style="font-size:3.5rem;letter-spacing:.06em">IEA</h1>
       </div>
-      <a href="counselors.html" class="btn btn-primary">Discuss with a counselor</a>
+      <a href="counselors.php" class="btn btn-primary">Discuss with a counselor</a>
     </div>
     <section class="panel">
       <h2>Your top three areas</h2>

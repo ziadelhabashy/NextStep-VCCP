@@ -17,17 +17,17 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="counselor-dashboard.html" class="brand">
+    <a href="counselor-dashboard.php" class="brand">
       <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
       <span>NextStep</span>
     </a>
     <button class="nav-toggle">Menu</button>
     <nav class="nav" id="main-nav">
-              <a href="counselor-dashboard.html">Dashboard</a>
-              <a href="counselor-dashboard.html#availability">Availability</a>
-              <a href="counselor-messages.html" class="active">Messages<span class="badge-count">1</span></a>
-              <a href="counselor-resources.html">Resources</a>
-              <a href="logout.html">Log out</a>
+              <a href="counselor-dashboard.php">Dashboard</a>
+              <a href="counselor-dashboard.php#availability">Availability</a>
+              <a href="counselor-messages.php" class="active">Messages<span class="badge-count">1</span></a>
+              <a href="counselor-resources.php">Resources</a>
+              <a href="logout.php">Log out</a>
                 </nav>
   </div>
 </header>
@@ -36,11 +36,11 @@
     <div class="page-head"><h1>Messages</h1></div>
     <div class="chat">
       <nav class="panel chat-list">
-                  <a href="counselor-messages.html" class="chat-contact active">
+                  <a href="counselor-messages.php" class="chat-contact active">
             <span class="avatar">YE</span>
             <span><strong>Yassin Elnaggar</strong><span class="muted small" style="display:block"><span data-day-offset="0"></span>, 6:57 AM</span></span>
           </a>
-                  <a href="counselor-messages.html" class="chat-contact">
+                  <a href="counselor-messages.php" class="chat-contact">
             <span class="avatar">KM</span>
             <span><strong>Khaled Mohamed</strong><span class="muted small" style="display:block">No messages yet</span></span>
           </a>
