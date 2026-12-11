@@ -55,9 +55,8 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 - [x] **Z4** `register.php`: server checks, errors next to fields, transaction, duplicate email, student logs in, counselor waits
 - [x] **Z5** `login.php` and `logout.php`: same message for wrong email or password, pending and inactive messages, `session_regenerate_id`
 - [ ] **Z6** Role restriction on every page: access matrix, check every page and action file, checklist
-- [ ] **Z7** Password reset and change password: `forgot-password.php`, `reset-password.php`, `change-password.php`
-- [ ] **Z8** Clean `main.js`: remove demo login and free-test flag, keep form checks, nav, tabs, dates, toast, filters, chat
-  - Done so far: demo accounts, fake login/register, demo scoring and the free-test sessionStorage flag removed; forms post to the server; the assessment progress works with the PHP pages. Still to do: forgot-password demo (after Z7), `initUserName`/`initFlash` sessionStorage, header comment.
+- [x] **Z7** Password reset and change password: `forgot-password.php`, `reset-password.php`, `change-password.php`
+- [x] **Z8** Clean `main.js`: remove demo login and free-test flag, keep form checks, nav, tabs, dates, toast, filters, chat
 - [ ] **Z9** Free test to account: call `save_free_test()` after student register and login
   - Done so far: `login_user()` keeps the waiting free test, so after sign-up or login the result is saved and the student lands on it (tested with Yassin's branch). Tick when Yassin's `save_free_test()` is on `main`.
 - [ ] **Z10** Security check of the whole project (Stage 3)
@@ -77,8 +76,8 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 - [ ] TC-Z11 Student opens `admin-dashboard.php`, gets 403
 - [ ] TC-Z12 Guest opens `bookings.php`, sent to login
 - [ ] TC-Z13 Session timeout (60 seconds for the test)
-- [ ] TC-Z14 Reset link used twice, expired link, unknown email
-- [ ] TC-Z15 Change password with a wrong current password
+- [x] TC-Z14 Reset link used twice, expired link, unknown email
+- [x] TC-Z15 Change password with a wrong current password
 - [x] TC-Z16 `' OR '1'='1` in the login email
 - [ ] TC-Z17 `<script>` as a name shown as text
   - Done so far: the name is shown as text on the register page; still to check on the admin users table (M6).

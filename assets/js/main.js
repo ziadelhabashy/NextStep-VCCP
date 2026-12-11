@@ -1,12 +1,17 @@
 /*
   By:     Ziad El-Habashy
-  Covers: FR-02, FR-03, FR-14, FR-15, FR-20, FR-21, FR-24, FR-26, FR-35, FR-41
+  Covers: FR-01, FR-02, FR-04 (instant form messages for register, login,
+          forgot, reset and change password), FR-09 (assessment
+          progress), FR-14, FR-15 (counselor filters), FR-20, FR-21, FR-24,
+          FR-26, FR-35, FR-41 (page helpers), NFR-08 (errors within one second)
+
+  Browser helpers only. Accounts, passwords, sessions and scores are handled
+  by the PHP pages; every check here is repeated on the server, so every form
+  also works with JavaScript turned off.
 */
 
 document.addEventListener("DOMContentLoaded", () => {
   initDates();
-  initUserName();
-  initFlash();
   initNav();
   initTabs();
   initForms();
@@ -42,19 +47,6 @@ function setError(field, message) {
   if (err) err.textContent = message || "";
 }
 
-const session = {
-  get(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } },
-  set(key, value) { try { sessionStorage.setItem(key, value); } catch (e) { } },
-  remove(key) { try { sessionStorage.removeItem(key); } catch (e) { } }
-};
-
-function initUserName() {
-  const name = session.get("nextstep_name"), role = session.get("nextstep_role");
-  document.querySelectorAll("[data-user-name]").forEach(el => {
-    if (name && role === el.dataset.role) el.textContent = name;
-  });
-}
-
 function initDates() {
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -70,20 +62,6 @@ function initDates() {
   const t = new Date();
   const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
   document.querySelectorAll("input[data-min-today]").forEach(input => { input.min = today; });
-}
-
-function initFlash() {
-  const message = session.get("nextstep_flash");
-  if (!message) return;
-  session.remove("nextstep_flash");
-  const box = document.createElement("div");
-  box.className = "wrap";
-  box.style.paddingTop = "20px";
-  const alert = document.createElement("div");
-  alert.className = "alert alert-success";
-  alert.textContent = message;
-  box.appendChild(alert);
-  document.querySelector(".site-header").after(box);
 }
 
 function initNav() {
@@ -130,23 +108,14 @@ function initForms() {
     };
     check("full_name", v => v.trim().length >= 3, "Enter your full name.");
     check("email", v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), "Enter a valid email address, like name@example.com.");
-    if (kind === "register") {
+    check("current_password", v => v.length > 0, "Enter your current password.");
+    if (kind === "login") {
+      check("password", v => v.length > 0, "Enter your password.");
+    } else {
       check("password", v => v.length >= 8, "Password must be at least 8 characters.");
       check("confirm_password", v => v === val("password"), "Passwords don't match.");
-    } else if (kind === "login") {
-      check("password", v => v.length > 0, "Enter your password.");
     }
-    if (!ok) { e.preventDefault(); return; }
-    if (kind === "login" || kind === "register") return; // valid: let the browser send it
-
-    // Forgot password: still the Phase 1 demo until forgot-password.php is built (task Z7).
-    e.preventDefault();
-    const email = val("email").trim().toLowerCase();
-    if (kind === "reset") {
-      const box = document.querySelector("#reset-sent");
-      box.textContent = `If an account exists for ${email}, a reset link is on its way. Check your inbox and spam folder.`;
-      box.hidden = false;
-    }
+    if (!ok) e.preventDefault(); // valid: let the browser send it
   });
 }
 
