@@ -75,7 +75,7 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 - [x] TC-Z10 Deactivated student can not log in
 - [ ] TC-Z11 Student opens `admin-dashboard.php`, gets 403
 - [ ] TC-Z12 Guest opens `bookings.php`, sent to login
-- [ ] TC-Z13 Session timeout (60 seconds for the test)
+- [x] TC-Z13 Session timeout (60 seconds for the test)
 - [x] TC-Z14 Reset link used twice, expired link, unknown email
 - [x] TC-Z15 Change password with a wrong current password
 - [x] TC-Z16 `' OR '1'='1` in the login email
