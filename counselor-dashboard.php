@@ -3,35 +3,10 @@
   Covers: FR-11, FR-18, FR-23, FR-26, FR-32, FR-34 (UR-15 to UR-19)
 -->
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Counselor dashboard | NextStep</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-<header class="site-header">
-  <div class="wrap">
-    <a href="counselor-dashboard.php" class="brand">
-      <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
-      <span>NextStep</span>
-    </a>
-    <button class="nav-toggle">Menu</button>
-    <nav class="nav" id="main-nav">
-              <a href="counselor-dashboard.php" class="active">Dashboard</a>
-              <a href="counselor-dashboard.php#availability">Availability</a>
-              <a href="counselor-messages.php">Messages<span class="badge-count">1</span></a>
-              <a href="counselor-resources.php">Resources</a>
-              <a href="logout.php">Log out</a>
-                </nav>
-  </div>
-</header>
-<main class="page">
+<?php
+$pageTitle = 'Counselor dashboard';
+require __DIR__ . '/includes/header.php';
+?>
   <div class="wrap">
     <div class="page-head"><div><p class="muted" style="margin:0">Counselor</p><h1 data-user-name data-role="counselor">Dr. Nour Hassan</h1></div></div>
     <div class="grid-3" style="margin-bottom:24px">
@@ -103,7 +78,4 @@
       </aside>
     </div>
   </div>
-</main>
-<script src="assets/js/main.js"></script>
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>
