@@ -20,7 +20,7 @@ require_once __DIR__ . '/../config/db.php';
 
 // Seconds without a request before a logged-in user is logged out (30 min).
 // For test TC-Z13 you may lower it to 60 on your laptop.
-const SESSION_TIMEOUT = 1800;
+const SESSION_TIMEOUT = 60;
 
 // The three flash message types. They match .alert-success, .alert-error and
 // .alert-warning in style.css.
