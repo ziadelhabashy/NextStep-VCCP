@@ -12,6 +12,30 @@ require_once __DIR__ . '/functions.php';
 
 const RESOURCE_CATEGORIES = ['Guide', 'Interview tips', 'Article'];
 
+// Checks a video link typed by the admin. Returns the cleaned link, '' when
+// the field was left empty, or null when it is not a YouTube link. Only
+// https links on youtube.com or youtu.be are accepted, so a resource can
+// never point to another site or to a javascript: link.
+// Example: youtube_url('https://youtu.be/abc') returns 'https://youtu.be/abc'
+function youtube_url(string $url): ?string
+{
+    $url = trim($url);
+    if ($url === '') {
+        return '';
+    }
+    if (strlen($url) > 255 || !filter_var($url, FILTER_VALIDATE_URL)) {
+        return null;
+    }
+    $parts = parse_url($url);
+    $host  = strtolower($parts['host'] ?? '');
+    $ok    = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'];
+    if (strtolower($parts['scheme'] ?? '') !== 'https' || !in_array($host, $ok, true)
+        || isset($parts['user']) || isset($parts['pass']) || isset($parts['port'])) {
+        return null;
+    }
+    return $url;
+}
+
 // (Named find_resources because get_resources is already a built-in PHP
 // function.) Returns the resources that match the search text (in the title or the
 // content) and the category, ordered by category, then newest first.
@@ -22,7 +46,7 @@ function find_resources(string $q = '', string $category = ''): array
 {
     global $pdo;
 
-    $sql = 'SELECT id, title, category, content, published_at FROM resources WHERE 1 = 1';
+    $sql = 'SELECT id, title, category, content, video_url, published_at FROM resources WHERE 1 = 1';
     $params = [];
 
     $q = trim($q);
@@ -73,6 +97,9 @@ function show_resources(string $action, string $q, string $category): void
           <details class="resource">
             <summary><strong><?= e($r['title']) ?></strong></summary>
             <p><?= nl2br(e($r['content'])) ?></p>
+            <?php if (!empty($r['video_url'])): ?>
+              <p><a class="btn btn-outline btn-sm" href="<?= e($r['video_url']) ?>" target="_blank" rel="noopener noreferrer">&#9654; <?= str_contains($r['video_url'], '/results?') ? 'Find videos on YouTube' : 'Watch on YouTube' ?></a></p>
+            <?php endif; ?>
           </details>
         <?php endforeach; ?>
       </section>

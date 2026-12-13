@@ -10,6 +10,7 @@
  * change the data, flash the result, go back to the dashboard.
  */
 require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/resources.php'; // youtube_url()
 if (is_file(__DIR__ . '/includes/reviews.php')) {
     require_once __DIR__ . '/includes/reviews.php'; // Youssef's recalculate_rating()
 }
@@ -123,15 +124,18 @@ switch ($action) {
         $title    = trim((string) ($_POST['title'] ?? ''));
         $category = (string) ($_POST['category'] ?? '');
         $content  = trim((string) ($_POST['content'] ?? ''));
+        $video    = youtube_url((string) ($_POST['video_url'] ?? ''));
         if ($title === '' || mb_strlen($title, 'UTF-8') > 200) {
             flash('error', 'The title must be 1 to 200 characters');
         } elseif (!in_array($category, ['Guide', 'Interview tips', 'Article'], true)) {
             flash('error', 'Choose a category');
         } elseif ($content === '') {
             flash('error', 'Write the content of the resource');
+        } elseif ($video === null) {
+            flash('error', 'The video link must be a YouTube link (https://www.youtube.com/... or https://youtu.be/...)');
         } else {
-            $pdo->prepare('INSERT INTO resources (title, category, content) VALUES (?, ?, ?)')
-                ->execute([$title, $category, $content]);
+            $pdo->prepare('INSERT INTO resources (title, category, content, video_url) VALUES (?, ?, ?, ?)')
+                ->execute([$title, $category, $content, $video === '' ? null : $video]);
             flash('success', 'Resource published');
         }
         break;

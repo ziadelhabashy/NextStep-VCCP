@@ -56,7 +56,7 @@ Field errors (shown next to one field, not as a flash) use the same wording as `
 | Reactivate user | admin-action.php | Account reactivated | This account can not be changed | ✅ |
 | Add question | admin-action.php | Question added | The question must be 1 to 255 characters / Choose one of the six categories | ✅ |
 | Hide or show question | admin-action.php | Question hidden / Question shown again | At least 30 questions must stay active | ✅ |
-| Publish resource | admin-action.php | Resource published | The title must be 1 to 200 characters / Choose a category / Write the content of the resource | ✅ |
+| Publish resource | admin-action.php | Resource published | The title must be 1 to 200 characters / Choose a category / Write the content of the resource / The video link must be a YouTube link (https://www.youtube.com/... or https://youtu.be/...) | ✅ |
 | Delete resource | admin-action.php | Resource deleted | Resource not found | ✅ |
 | Remove review | admin-action.php | Review removed and the rating updated | Review not found | ✅ |
 

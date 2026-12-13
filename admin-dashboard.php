@@ -54,7 +54,7 @@ $questions = $pdo->query('SELECT id, text, category, is_active FROM assessment_q
 $activeQuestions = count(array_filter($questions, fn ($q) => (int) $q['is_active'] === 1));
 
 $resources = $pdo->query(
-    "SELECT id, title, category, published_at FROM resources
+    "SELECT id, title, category, video_url, published_at FROM resources
       ORDER BY FIELD(category, 'Guide', 'Interview tips', 'Article'), published_at DESC, id DESC"
 )->fetchAll();
 $confirmResource = (int) ($_GET['confirm_resource'] ?? 0);
@@ -185,6 +185,7 @@ require __DIR__ . '/includes/header.php';
             <div class="field"><label for="rcat">Category</label><select id="rcat" name="category"><option>Guide</option><option>Interview tips</option><option>Article</option></select></div>
           </div>
           <div class="field"><label for="rcontent">Content</label><textarea id="rcontent" name="content" rows="3" required></textarea></div>
+          <div class="field"><label for="rvideo">YouTube link (optional)</label><input id="rvideo" name="video_url" type="url" maxlength="255" placeholder="https://www.youtube.com/watch?v=..."></div>
           <button type="submit" class="btn btn-outline btn-sm">Publish resource</button>
         </form>
         <?php if (!$resources): ?>
@@ -193,7 +194,7 @@ require __DIR__ . '/includes/header.php';
         <ul class="rows">
           <?php foreach ($resources as $r): ?>
             <li>
-              <div><strong><?= e($r['title']) ?></strong><div class="meta"><?= e($r['category']) ?> · <?= e(format_datetime((string) $r['published_at'], 'j M Y')) ?></div></div>
+              <div><strong><?= e($r['title']) ?></strong><div class="meta"><?= e($r['category']) ?> · <?= e(format_datetime((string) $r['published_at'], 'j M Y')) ?><?= !empty($r['video_url']) ? ' · &#9654; YouTube' : '' ?></div></div>
               <div class="row-actions">
                 <?php if ($confirmResource === (int) $r['id']): ?>
                   <span class="small">Delete this resource?</span>

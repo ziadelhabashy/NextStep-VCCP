@@ -233,6 +233,7 @@ CREATE TABLE resources (
     title        VARCHAR(200) NOT NULL,
     category     ENUM('Guide','Interview tips','Article') NOT NULL,
     content      TEXT NOT NULL,
+    video_url    VARCHAR(255) NULL,          -- optional YouTube link (youtube.com or youtu.be)
     published_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     KEY idx_resources_category (category, published_at)
