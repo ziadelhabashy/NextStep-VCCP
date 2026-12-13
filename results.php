@@ -99,6 +99,7 @@ $unreadStmt->execute([$studentId]);
 $unreadCount = (int) $unreadStmt->fetchColumn();
 
 $flashes = take_flashes();
+const SAFE_JSON_FLAGS = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -221,12 +222,12 @@ $flashes = take_flashes();
 </main>
 <script>
   window.RESULT_TYPES = {
-    R: { name: "Realistic", fields: <?= json_encode(!empty($careerFieldsByCat['R']) ? $careerFieldsByCat['R'] : DEFAULT_CAREER_FIELDS['R'], JSON_UNESCAPED_UNICODE) ?> },
-    I: { name: "Investigative", fields: <?= json_encode(!empty($careerFieldsByCat['I']) ? $careerFieldsByCat['I'] : DEFAULT_CAREER_FIELDS['I'], JSON_UNESCAPED_UNICODE) ?> },
-    A: { name: "Artistic", fields: <?= json_encode(!empty($careerFieldsByCat['A']) ? $careerFieldsByCat['A'] : DEFAULT_CAREER_FIELDS['A'], JSON_UNESCAPED_UNICODE) ?> },
-    S: { name: "Social", fields: <?= json_encode(!empty($careerFieldsByCat['S']) ? $careerFieldsByCat['S'] : DEFAULT_CAREER_FIELDS['S'], JSON_UNESCAPED_UNICODE) ?> },
-    E: { name: "Enterprising", fields: <?= json_encode(!empty($careerFieldsByCat['E']) ? $careerFieldsByCat['E'] : DEFAULT_CAREER_FIELDS['E'], JSON_UNESCAPED_UNICODE) ?> },
-    C: { name: "Conventional", fields: <?= json_encode(!empty($careerFieldsByCat['C']) ? $careerFieldsByCat['C'] : DEFAULT_CAREER_FIELDS['C'], JSON_UNESCAPED_UNICODE) ?> }
+    R: { name: "Realistic", fields: <?= json_encode(!empty($careerFieldsByCat['R']) ? $careerFieldsByCat['R'] : DEFAULT_CAREER_FIELDS['R'], SAFE_JSON_FLAGS) ?> },
+    I: { name: "Investigative", fields: <?= json_encode(!empty($careerFieldsByCat['I']) ? $careerFieldsByCat['I'] : DEFAULT_CAREER_FIELDS['I'], SAFE_JSON_FLAGS) ?> },
+    A: { name: "Artistic", fields: <?= json_encode(!empty($careerFieldsByCat['A']) ? $careerFieldsByCat['A'] : DEFAULT_CAREER_FIELDS['A'], SAFE_JSON_FLAGS) ?> },
+    S: { name: "Social", fields: <?= json_encode(!empty($careerFieldsByCat['S']) ? $careerFieldsByCat['S'] : DEFAULT_CAREER_FIELDS['S'], SAFE_JSON_FLAGS) ?> },
+    E: { name: "Enterprising", fields: <?= json_encode(!empty($careerFieldsByCat['E']) ? $careerFieldsByCat['E'] : DEFAULT_CAREER_FIELDS['E'], SAFE_JSON_FLAGS) ?> },
+    C: { name: "Conventional", fields: <?= json_encode(!empty($careerFieldsByCat['C']) ? $careerFieldsByCat['C'] : DEFAULT_CAREER_FIELDS['C'], SAFE_JSON_FLAGS) ?> }
   };
   window.LATEST_ASSESSMENT_RESULT = <?= json_encode($result ? [
       'id'             => (int) $result['id'],
@@ -234,7 +235,7 @@ $flashes = take_flashes();
       'max_score'      => (int) $result['max_score'],
       'scores'         => $scores,
       'top_categories' => $topCategoriesPayload,
-  ] : null, JSON_UNESCAPED_UNICODE) ?>;
+  ] : null, SAFE_JSON_FLAGS) ?>;
 </script>
 <script src="assets/js/main.js"></script>
 </body>

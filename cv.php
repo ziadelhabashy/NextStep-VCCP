@@ -25,7 +25,7 @@ if ($role === 'admin') {
     $allowed = true;
 } elseif ($role === 'counselor') {
     $checkStmt = $pdo->prepare(
-        'SELECT 1 FROM bookings WHERE counselor_id = ? AND student_id = ? LIMIT 1'
+        "SELECT 1 FROM bookings WHERE counselor_id = ? AND student_id = ? AND status IN ('pending', 'confirmed', 'completed') LIMIT 1"
     );
     $checkStmt->execute([$currentId, $targetStudentId]);
     $allowed = (bool) $checkStmt->fetchColumn();

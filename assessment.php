@@ -46,7 +46,7 @@ $flashes = take_flashes();
 $choices = [
     1 => 'Strongly disagree',
     2 => 'Disagree',
-    3 => 'Neutral',
+    3 => 'Not sure',
     4 => 'Agree',
     5 => 'Strongly agree',
 ];

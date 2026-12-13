@@ -8,21 +8,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/functions.php';
 
-$admin = current_user();
-if ($admin === null) {
-    $stmt = $pdo->prepare("SELECT id, full_name, email, role, status, created_at FROM users WHERE role = 'admin' ORDER BY id ASC LIMIT 1");
-    $stmt->execute();
-    $fallback = $stmt->fetch();
-    if ($fallback) {
-        $admin = $fallback;
-        $admin['id'] = (int) $admin['id'];
-    } else {
-        flash('warning', 'Please log in to continue');
-        redirect('login.php');
-    }
-} elseif ($admin['role'] !== 'admin') {
-    redirect(dashboard_for($admin['role']));
-}
+$admin = require_role('admin');
 
 $categoryLabelToCode = [
     'Realistic' => 'R',
@@ -97,7 +83,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     } elseif ($action === 'delete_question') {
         $qid = (int) ($_POST['question_id'] ?? 0);
         if ($qid > 0) {
-            $del = $pdo->prepare('DELETE FROM assessment_questions WHERE id = ?');
+            $del =$pdo->prepare('DELETE FROM assessment_questions WHERE id = ?');
             $del->execute([$qid]);
             flash('success', 'Question deleted.');
         }
@@ -106,52 +92,49 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $title = trim((string) ($_POST['title'] ?? ''));
         $category = trim((string) ($_POST['category'] ?? 'Guide'));
         $content = trim((string) ($_POST['content'] ?? ''));
-        if (!in_array($category, ['Guide', 'Interview tips', 'Article'], true)) {
-            $category = 'Guide';
+        if (!in_array($category, ['Guide', 'Interview tips', 'Article'], true)) {$category = 'Guide';
         }
-        if ($title !== '' && $content !== '') {
-            $ins = $pdo->prepare('INSERT INTO resources (title, category, content) VALUES (?, ?, ?)');
-            $ins->execute([mb_substr($title, 0, 200), $category, $content]);
+        if ($title !== '' &&$content !== '') {
+            $ins =$pdo->prepare('INSERT INTO resources (title, category, content) VALUES (?, ?, ?)');
+            $ins->execute([mb_substr($title, 0, 200), $category,$content]);
             flash('success', 'Resource published.');
         }
         redirect('admin-dashboard.php#users');
     } elseif ($action === 'delete_resource') {
         $rid = (int) ($_POST['resource_id'] ?? 0);
         if ($rid > 0) {
-            $del = $pdo->prepare('DELETE FROM resources WHERE id = ?');
+            $del =$pdo->prepare('DELETE FROM resources WHERE id = ?');
             $del->execute([$rid]);
             flash('success', 'Resource deleted.');
         }
         redirect('admin-dashboard.php#users');
     } elseif ($action === 'delete_review') {
         $revId = (int) ($_POST['review_id'] ?? 0);
-        if ($revId > 0) {
-            $pdo->beginTransaction();
-            $rStmt = $pdo->prepare(
+        if ($revId > 0) {$pdo->beginTransaction();
+            $rStmt =$pdo->prepare(
                 'SELECT r.id, b.counselor_id
                  FROM reviews r
                  JOIN bookings b ON b.id = r.booking_id
                  WHERE r.id = ?'
             );
             $rStmt->execute([$revId]);
-            $rev = $rStmt->fetch();
+            $rev =$rStmt->fetch();
             if ($rev) {
-                $counselorId = (int) $rev['counselor_id'];
-                $del = $pdo->prepare('DELETE FROM reviews WHERE id = ?');
+                $counselorId = (int)$rev['counselor_id'];
+                $del =$pdo->prepare('DELETE FROM reviews WHERE id = ?');
                 $del->execute([$revId]);
 
-                $statsStmt = $pdo->prepare(
+                $statsStmt =$pdo->prepare(
                     "SELECT COUNT(*) AS cnt, COALESCE(ROUND(AVG(r.rating), 1), 0.0) AS avg_r
                      FROM reviews r
                      JOIN bookings b ON b.id = r.booking_id
                      WHERE b.counselor_id = ?"
                 );
                 $statsStmt->execute([$counselorId]);
-                $stats = $statsStmt->fetch();
+                $stats =$statsStmt->fetch();
 
-                $updProfile = $pdo->prepare('UPDATE counselor_profiles SET avg_rating = ?, review_count = ? WHERE user_id = ?');
-                $updProfile->execute([(float) ($stats['avg_r'] ?? 0.0), (int) ($stats['cnt'] ?? 0), $counselorId]);
-                $pdo->commit();
+                $updProfile =$pdo->prepare('UPDATE counselor_profiles SET avg_rating = ?, review_count = ? WHERE user_id = ?');
+                $updProfile->execute([(float) ($stats['avg_r'] ?? 0.0), (int) ($stats['cnt'] ?? 0), $counselorId]);$pdo->commit();
                 flash('success', 'Review removed.');
             } else {
                 $pdo->rollBack();
@@ -161,20 +144,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 }
 
-$studentCount = (int) $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'student'")->fetchColumn();
-$counselorCount = (int) $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'counselor' AND status = 'active'")->fetchColumn();
-$pendingCounselorCount = (int) $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'counselor' AND status = 'pending'")->fetchColumn();
+$studentCount = (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'student'")->fetchColumn();
+$counselorCount = (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'counselor' AND status = 'active'")->fetchColumn();
+$pendingCounselorCount = (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'counselor' AND status = 'pending'")->fetchColumn();
 
-$monthStats = $pdo->query(
+$monthStats =$pdo->query(
     "SELECT COUNT(*) AS bookings_cnt
      FROM bookings
      WHERE created_at >= DATE_FORMAT(NOW(), '%Y-%m-01 00:00:00')"
 )->fetch();
 $bookingsThisMonth = (int) ($monthStats['bookings_cnt'] ?? 0);
 
-$avgRatingVal = (float) $pdo->query('SELECT COALESCE(ROUND(AVG(rating), 1), 0.0) FROM reviews')->fetchColumn();
+$avgRatingVal = (float)$pdo->query('SELECT COALESCE(ROUND(AVG(rating), 1), 0.0) FROM reviews')->fetchColumn();
 
-$pendingCounselors = $pdo->query(
+$pendingCounselors =$pdo->query(
     "SELECT u.id, u.full_name, u.email, u.status, u.created_at, cp.title, cp.experience_years
      FROM users u
      LEFT JOIN counselor_profiles cp ON cp.user_id = u.id
@@ -182,26 +165,26 @@ $pendingCounselors = $pdo->query(
      ORDER BY u.created_at ASC"
 )->fetchAll();
 
-$usersList = $pdo->query(
+$usersList =$pdo->query(
     'SELECT id, full_name, email, role, status
      FROM users
      ORDER BY id ASC
      LIMIT 50'
 )->fetchAll();
 
-$questionsList = $pdo->query(
+$questionsList =$pdo->query(
     'SELECT id, text, category, is_active
      FROM assessment_questions
      ORDER BY id ASC'
 )->fetchAll();
 
-$resourcesList = $pdo->query(
+$resourcesList =$pdo->query(
     'SELECT id, title, category, published_at
      FROM resources
      ORDER BY published_at DESC, id DESC'
 )->fetchAll();
 
-$reviewsList = $pdo->query(
+$reviewsList =$pdo->query(
     'SELECT r.id, r.rating, r.comment, r.created_at,
             stu.full_name AS student_name,
             cns.full_name AS counselor_name
@@ -242,7 +225,7 @@ $flashes = take_flashes();
 </header>
 <main class="page">
   <div class="wrap">
-    <?php foreach ($flashes as $f): ?>
+    <?php foreach ($flashes as$f): ?>
       <div class="alert alert-<?= e($f['type']) ?>"><?= e($f['message']) ?></div>
     <?php endforeach; ?>
 
@@ -257,14 +240,14 @@ $flashes = take_flashes();
       <h2>Counselors waiting for approval</h2>
       <?php if ($pendingCounselors): ?>
         <ul class="rows">
-          <?php foreach ($pendingCounselors as $c): ?>
+          <?php foreach ($pendingCounselors as$c): ?>
             <li>
               <div>
                 <strong><?= e($c['full_name']) ?></strong> <span class="status status-pending">Pending</span>
                 <div class="meta">
                   <?= e($c['email']) ?>
                   <?php if (!empty($c['title'])): ?> · <?= e($c['title']) ?><?php endif; ?>
-                  <?php if (isset($c['experience_years'])): ?> · <?= e((int) $c['experience_years']) ?> years<?php endif; ?>
+                  <?php if (isset($c['experience_years'])): ?> · <?= e((int)$c['experience_years']) ?> years<?php endif; ?>
                   · Applied <?= e(format_datetime((string) $c['created_at'], 'D j M')) ?>
                 </div>
               </div>
@@ -302,7 +285,7 @@ $flashes = take_flashes();
         <div class="table-wrap"><table>
           <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead>
           <tbody>
-            <?php foreach ($usersList as $u): ?>
+            <?php foreach ($usersList as$u): ?>
               <?php $isActive = ($u['status'] === 'active'); ?>
               <tr>
                 <td><?= e($u['full_name']) ?></td>
@@ -310,7 +293,7 @@ $flashes = take_flashes();
                 <td><?= e(ucfirst((string) $u['role'])) ?></td>
                 <td><span class="status <?= $isActive ? 'status-confirmed' : 'status-pending' ?>"><?= e(ucfirst((string) $u['status'])) ?></span></td>
                 <td>
-                  <?php if ((int) $u['id'] !== (int) $admin['id']): ?>
+                  <?php if ((int) $u['id'] !== (int)$admin['id']): ?>
                     <form method="post" style="display:inline">
                       <?= csrf_field() ?>
                       <input type="hidden" name="action" value="toggle_user_status">
@@ -352,8 +335,8 @@ $flashes = take_flashes();
         <div class="table-wrap"><table>
           <thead><tr><th>Question</th><th>Category</th><th>Status</th><th></th></tr></thead>
           <tbody id="question-rows">
-            <?php foreach ($questionsList as $q): ?>
-              <?php $qActive = ((int) $q['is_active'] === 1); ?>
+            <?php foreach ($questionsList as$q): ?>
+              <?php $qActive = ((int)$q['is_active'] === 1); ?>
               <tr>
                 <td><?= e($q['text']) ?></td>
                 <td><?= e($categoryCodeToLabel[$q['category']] ?? $q['category']) ?></td>
@@ -397,7 +380,7 @@ $flashes = take_flashes();
           <button type="submit" class="btn btn-outline btn-sm">Publish resource</button>
         </form>
         <ul class="rows">
-          <?php foreach ($resourcesList as $res): ?>
+          <?php foreach ($resourcesList as$res): ?>
             <li>
               <div><strong><?= e($res['title']) ?></strong><div class="meta"><?= e($res['category']) ?></div></div>
               <form method="post" style="display:inline">
@@ -413,7 +396,7 @@ $flashes = take_flashes();
 
       <div class="tab-panel" id="tab-reviews" hidden>
         <ul class="rows">
-          <?php foreach ($reviewsList as $rev): ?>
+          <?php foreach ($reviewsList as$rev): ?>
             <li>
               <div>
                 <span class="stars"><?= e(stars((float) $rev['rating'])) ?></span> for <strong><?= e($rev['counselor_name']) ?></strong> by <?= e($rev['student_name']) ?>

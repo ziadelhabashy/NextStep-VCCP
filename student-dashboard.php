@@ -135,7 +135,7 @@ $profile = $profileStmt->fetch() ?: [
 
 // Next 3 upcoming sessions (uses bookings_for_user() if Youssef has defined it)
 if (function_exists('bookings_for_user')) {
-    $allBookings = bookings_for_user($studentId, 'student');
+    $allBookings = bookings_for_user($user, 'upcoming');
     $upcomingSessions = array_slice(
         array_values(array_filter($allBookings, static fn(array $b): bool => in_array((string) ($b['status'] ?? ''), ['pending', 'confirmed'], true))),
         0,
@@ -143,7 +143,7 @@ if (function_exists('bookings_for_user')) {
     );
 } else {
     $upcomingStmt = $pdo->prepare(
-        "SELECT b.id, b.topic, b.status, s.start_time, u.full_name AS counselor_name
+        "SELECT b.id, b.topic, b.status, s.start_time, u.full_name AS other_name
          FROM bookings b
          JOIN availability_slots s ON s.id = b.slot_id
          JOIN users u ON u.id = b.counselor_id
@@ -240,7 +240,7 @@ $flashes = take_flashes();
                 <?php $status = (string) ($session['status'] ?? 'pending'); ?>
                 <li>
                   <div>
-                    <strong><?= e($session['counselor_name'] ?? 'Counselor') ?></strong>
+                    <strong><?= e($session['other_name'] ?? 'Counselor') ?></strong>
                     <div class="meta">
                       <?= e(format_datetime((string) ($session['start_time'] ?? 'now'))) ?>
                       <?php if (!empty($session['topic'])): ?> · <?= e($session['topic']) ?><?php endif; ?>
