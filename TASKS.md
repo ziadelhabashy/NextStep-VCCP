@@ -95,8 +95,7 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 FR-07, FR-09 to FR-12, FR-22, NFR-04
 
 ### Tasks
-- [ ] **Y1** Student profile form in `student-dashboard.php`
-  - Done so far: the profile form saves field of study with the CV upload; TC-Y01 (saved and shown after logging in again) still to check.
+- [x] **Y1** Student profile form in `student-dashboard.php`
 - [x] **Y2** CV upload and download (`cv.php`), 5 MB, real PDF check, random name, `.htaccess` in `uploads/cvs/`
 - [x] **Y3** `assessment.php`: show and check the answers
 - [x] **Y4** Scoring and saving (`score_answers`, tie-break R I A S E C)
@@ -109,7 +108,7 @@ FR-07, FR-09 to FR-12, FR-22, NFR-04
   - Done so far: next sessions, latest result and recommendations are shown; top counselors and empty states still to check, and the 4 pages still need the shared header and footer.
 
 ### Test cases
-- [ ] TC-Y01 Profile saved and shown after logging in again
+- [x] TC-Y01 Profile saved and shown after logging in again
 - [x] TC-Y02 Valid 1 MB PDF accepted
 - [x] TC-Y03 6 MB PDF refused
 - [x] TC-Y04 `.php` renamed to `.pdf` refused
