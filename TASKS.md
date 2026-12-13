@@ -33,14 +33,14 @@ Legend: `- [ ]` not done · `- [x]` done
 ## Shared functions (names agreed, do not rename)
 
 - [x] `require_role`, `current_user`, `verify_csrf`, `csrf_field`, `e`, `flash`, `take_flashes`, `redirect`, `dashboard_for` (Ziad)
-- [ ] `save_free_test($userId)` (Yassin)
-- [ ] `latest_result_for_counselor($counselorId, $studentId)` (Yassin)
-- [ ] `recommendations_for_student($studentId)` (Yassin)
+- [x] `save_free_test($userId)` (Yassin)
+- [x] `latest_result_for_counselor($counselorId, $studentId)` (Yassin)
+- [x] `recommendations_for_student($studentId)` (Yassin)
 - [ ] `bookings_for_user($user, $scope)`, `can_cancel()`, `can_join()` (Youssef)
 - [ ] `find_counselors($q, $specialty, $minRating)` (Youssef)
 - [ ] `recalculate_rating($counselorId)` (Youssef)
 - [ ] `unread_count($userId)` (Youssef)
-- [ ] `get_resources($q, $category)` (Marwan)
+- [x] `find_resources($q, $category)` (Marwan; `get_resources` is a built-in PHP name)
 
 ---
 
@@ -57,8 +57,7 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 - [ ] **Z6** Role restriction on every page: access matrix, check every page and action file, checklist
 - [x] **Z7** Password reset and change password: `forgot-password.php`, `reset-password.php`, `change-password.php`
 - [x] **Z8** Clean `main.js`: remove demo login and free-test flag, keep form checks, nav, tabs, dates, toast, filters, chat
-- [ ] **Z9** Free test to account: call `save_free_test()` after student register and login
-  - Done so far: `login_user()` keeps the waiting free test, so after sign-up or login the result is saved and the student lands on it (tested with Yassin's branch). Tick when Yassin's `save_free_test()` is on `main`.
+- [x] **Z9** Free test to account: call `save_free_test()` after student register and login
 - [ ] **Z10** Security check of the whole project (Stage 3)
 
 ### Test cases
@@ -97,30 +96,33 @@ FR-07, FR-09 to FR-12, FR-22, NFR-04
 
 ### Tasks
 - [ ] **Y1** Student profile form in `student-dashboard.php`
-- [ ] **Y2** CV upload and download (`cv.php`), 5 MB, real PDF check, random name, `.htaccess` in `uploads/cvs/`
-- [ ] **Y3** `assessment.php`: show and check the answers
-- [ ] **Y4** Scoring and saving (`score_answers`, tie-break R I A S E C)
-- [ ] **Y5** `results.php`: own results only, bars, career fields, past results
-- [ ] **Y6** `free-test.php` and `save_free_test()`
+  - Done so far: the profile form saves field of study with the CV upload; TC-Y01 (saved and shown after logging in again) still to check.
+- [x] **Y2** CV upload and download (`cv.php`), 5 MB, real PDF check, random name, `.htaccess` in `uploads/cvs/`
+- [x] **Y3** `assessment.php`: show and check the answers
+- [x] **Y4** Scoring and saving (`score_answers`, tie-break R I A S E C)
+- [x] **Y5** `results.php`: own results only, bars, career fields, past results
+- [x] **Y6** `free-test.php` and `save_free_test()`
 - [ ] **Y7** `latest_result_for_counselor()`
-- [ ] **Y8** `recommendations_for_student()` (never the private notes)
+  - Done so far: the function is on `main`; check it when Khaled's counselor pages use it (TC-Y15).
+- [x] **Y8** `recommendations_for_student()` (never the private notes)
 - [ ] **Y9** Student dashboard: next sessions, latest result, recommendations, top counselors, empty states
+  - Done so far: next sessions, latest result and recommendations are shown; top counselors and empty states still to check, and the 4 pages still need the shared header and footer.
 
 ### Test cases
 - [ ] TC-Y01 Profile saved and shown after logging in again
-- [ ] TC-Y02 Valid 1 MB PDF accepted
-- [ ] TC-Y03 6 MB PDF refused
-- [ ] TC-Y04 `.php` renamed to `.pdf` refused
-- [ ] TC-Y05 `.exe` renamed to `.pdf` refused
-- [ ] TC-Y06 CV access: other student 403, counselor without booking 403, with booking OK
-- [ ] TC-Y07 One empty question highlighted, nothing saved
-- [ ] TC-Y08 Answer of 9 refused
-- [ ] TC-Y09 Same score as Phase 1
-- [ ] TC-Y10 Equal scores give RIA
+- [x] TC-Y02 Valid 1 MB PDF accepted
+- [x] TC-Y03 6 MB PDF refused
+- [x] TC-Y04 `.php` renamed to `.pdf` refused
+- [x] TC-Y05 `.exe` renamed to `.pdf` refused
+- [x] TC-Y06 CV access: other student 403, counselor without booking 403, with booking OK
+- [x] TC-Y07 One empty question highlighted, nothing saved
+- [x] TC-Y08 Answer of 9 refused
+- [x] TC-Y09 Same score as Phase 1
+- [x] TC-Y10 Equal scores give RIA
 - [ ] TC-Y11 Submission under 2 seconds
-- [ ] TC-Y12 Two attempts listed, newest first
-- [ ] TC-Y13 Free test, sign up, result saved
-- [ ] TC-Y14 Another student's result id gives 403
+- [x] TC-Y12 Two attempts listed, newest first
+- [x] TC-Y13 Free test, sign up, result saved
+- [x] TC-Y14 Another student's result id gives 403
 - [ ] TC-Y15 Counselor sees results only with a booking
 - [ ] TC-Y16 Private note never in the student's page source
 
@@ -246,8 +248,7 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 - [x] TC-M10 Deactivating the admin by hand refused
 - [x] TC-M11 Admin numbers match `SELECT COUNT`
 - [x] TC-M12 Hiding the 30th active question refused
-- [ ] TC-M13 New question appears in the assessment
-  - Done so far: the new question is saved as active; check it in the assessment when Yassin's branch is merged.
+- [x] TC-M13 New question appears in the assessment
 - [x] TC-M14 Removing a review changes the average
 - [x] TC-M15 Backup restored with the same row counts
 - [ ] TC-M16 Load test: zero failures, pages under 3 seconds
