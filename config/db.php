@@ -39,6 +39,19 @@ define('DB_NAME', 'nextstep');
 define('DB_USER', getenv('NEXTSTEP_DB_USER') ?: 'root');
 define('DB_PASS', getenv('NEXTSTEP_DB_PASS') ?: '');
 
+// ---- Emails (password reset, task Z7)
+// There is no real mail service in the demo: every email is written to
+// logs/emails.log. While DEMO_MAIL is true the reset link is also shown on
+// the page. For a live system, send the email instead and set this to false.
+define('DEMO_MAIL', true);
+
+// Start of every link written in an email, for example
+// http://localhost/NextStep-VCCP. Taken from the folder the site runs in, not
+// from the Host header the browser sends, so nobody can make the site email
+// a link to another server. Set NEXTSTEP_APP_URL to change it.
+define('APP_URL', rtrim(getenv('NEXTSTEP_APP_URL') ?: 'http://localhost'
+    . str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/'));
+
 // Prints a small stand-alone page with only a title and one sentence, then
 // stops the script. Used when the database is down or an unexpected error
 // happens, so the visitor never sees the real error text.

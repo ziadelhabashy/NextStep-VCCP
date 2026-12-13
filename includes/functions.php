@@ -63,14 +63,21 @@ function start_session(): void
 
 // Logs a user in after the password was checked: gives the session a new id
 // (stops session fixation) and stores only the user id and last_seen.
+// The only thing kept from before the login is a waiting free test
+// ($_SESSION['free_answers']), so save_free_test() can still save it.
 // Example (login.php):  login_user((int) $user['id']);
 function login_user(int $userId): void
 {
+    $freeAnswers = $_SESSION['free_answers'] ?? null;
+
     session_regenerate_id(true);
     $_SESSION = [
         'user_id'   => $userId,
         'last_seen' => time(),
     ];
+    if (is_array($freeAnswers)) {
+        $_SESSION['free_answers'] = $freeAnswers;
+    }
 }
 
 // Ends the session completely: empties it, deletes the cookie and destroys

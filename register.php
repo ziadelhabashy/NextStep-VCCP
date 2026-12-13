@@ -47,11 +47,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $errors['email'] = 'Enter a valid email address, like name@example.com.';
     }
 
-    if (strlen($password) < 8) {
-        $errors['password'] = 'Password must be at least 8 characters.';
-    } elseif (strlen($password) > 72) {
-        // bcrypt only uses the first 72 bytes, so longer passwords are refused.
-        $errors['password'] = 'Password can be at most 72 characters.';
+    $passwordError = password_rule_error($password);
+    if ($passwordError !== null) {
+        $errors['password'] = $passwordError;
     }
 
     if ($confirm !== $password) {
