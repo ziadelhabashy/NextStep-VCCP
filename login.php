@@ -76,34 +76,13 @@ $flashes = take_flashes();
   Covers: FR-02, FR-05, FR-29
 -->
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Log in | NextStep</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-<header class="site-header">
-  <div class="wrap">
-    <a href="index.php" class="brand">
-      <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
-      <span>NextStep</span>
-    </a>
-    <button class="nav-toggle">Menu</button>
-    <nav class="nav" id="main-nav">
-              <a href="index.php#how">How it works</a>
-              <a href="explore-counselors.php">Explore counselors</a>
-              <a href="login.php" class="active">Log in</a>
-                    <a href="register.php" class="btn btn-primary btn-sm" style="color:#fff;margin-left:8px">Get started</a>
-          </nav>
-  </div>
-</header>
-<main class="auth">
+<?php
+$pageTitle = 'Log in';
+$mainClass = 'auth';
+$showFlashes = false; // this page shows them inside the form
+$showSiteFooter = false;
+require __DIR__ . '/includes/header.php';
+?>
   <div class="auth-side">
     <h2>Welcome back</h2>
     <p>Log in to see your upcoming sessions, assessment results and recommendations.</p>
@@ -131,7 +110,4 @@ $flashes = take_flashes();
       <p class="muted small" style="margin-top:16px">New here? <a href="register.php">Create an account</a></p>
     </form>
   </div>
-</main>
-<script src="assets/js/main.js"></script>
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>

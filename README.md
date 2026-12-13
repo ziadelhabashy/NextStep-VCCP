@@ -56,9 +56,13 @@ Run the import again whenever you want a clean database. The availability slots 
 | `database/schema.sql`, `database/seed.sql` | Database tables and demo data |
 | `assets/css`, `assets/js`, `assets/img`, `assets/fonts` | Style sheet, shared JavaScript, images, fonts |
 | `uploads/cvs/` | Uploaded CVs (not in Git) |
+| `includes/header.php`, `includes/footer.php` | The top and bottom of every page: menu by role, flash messages, footer |
 | `logs/` | `php-error.log` and `emails.log` (not in Git) |
+| `tools/` | `backup.php` and `backup.bat` (weekly database backup, see `docs/backup.md`) |
+| `backups/` | Backup files (not in Git) |
+| `docs/` | `messages.md` (text of every message), `backup.md` (backup, restore, load test) |
 
-The `config/`, `includes/`, `database/` and `logs/` folders have an `.htaccess` file so the browser cannot open them.
+The `config/`, `includes/`, `database/`, `logs/` and `tools/` folders have an `.htaccess` file so the browser cannot open them.
 
 ## Pages and owners
 
