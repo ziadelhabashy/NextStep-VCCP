@@ -1,17 +1,17 @@
 <?php
 /*
-- File:    includes/functions.php
-- Owner:   Ziad El-Habashy
-- Purpose: Shared helpers for every page: session and timeout, the logged-in
--          user, role checks, CSRF, escaping, flash messages and redirects.
-- Covers:  FR-03 (role restriction), NFR-02 (CSRF, XSS), NFR-03 (timeout).
+ * File:    includes/functions.php
+ * Owner:   Ziad El-Habashy
+ * Purpose: Shared helpers for every page: session and timeout, the logged-in
+ *          user, role checks, CSRF, escaping, flash messages and redirects.
+ * Covers:  FR-03 (role restriction), NFR-02 (CSRF, XSS), NFR-03 (timeout).
  *
-- Every page starts with:
--     require_once __DIR__ . '/includes/functions.php';
-- This also opens the database ($pdo, or db()) and starts the session.
+ * Every page starts with:
+ *     require_once __DIR__ . '/includes/functions.php';
+ * This also opens the database ($pdo, or db()) and starts the session.
  *
-- Shared names (do not rename): require_role, current_user, verify_csrf,
-- csrf_field, e, flash, take_flashes, redirect, dashboard_for.
+ * Shared names (do not rename): require_role, current_user, verify_csrf,
+ * csrf_field, e, flash, take_flashes, redirect, dashboard_for.
  */
 
 declare(strict_types=1);
@@ -359,4 +359,31 @@ function stars(float $rating): string
 function format_datetime(string $datetime, string $format = 'D j M, g:i A'): string
 {
     return (new DateTime($datetime, new DateTimeZone('Africa/Cairo')))->format($format);
+}
+
+// Checks a new password against the rules used everywhere (register, reset,
+// change password). Returns the message to show next to the field, or null
+// when the password is fine.
+// Example: if ($msg = password_rule_error($pw)) { $errors['password'] = $msg; }
+function password_rule_error(string $password): ?string
+{
+    if (strlen($password) < 8) {
+        return 'Password must be at least 8 characters.';
+    }
+    if (strlen($password) > 72) {
+        // bcrypt only uses the first 72 bytes, so longer passwords are refused.
+        return 'Password can be at most 72 characters.';
+    }
+    return null;
+}
+
+// "Sends" an email by adding it to logs/emails.log (there is no mail service
+// in the demo, see DEMO_MAIL in config/db.php). The logs folder is closed to
+// the browser, so the links in it stay private.
+// Example: log_email('yassin@nextstep.test', 'Reset your password', $body);
+function log_email(string $to, string $subject, string $body): void
+{
+    $entry = '==== ' . date('Y-m-d H:i:s') . "\nTo: " . $to . "\nSubject: " . $subject
+        . "\n\n" . $body . "\n\n";
+    file_put_contents(LOG_DIR . '/emails.log', $entry, FILE_APPEND | LOCK_EX);
 }
