@@ -3,34 +3,10 @@
   Covers: FR-19, FR-20, FR-21 (UR-08)
 -->
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Explore counselors | NextStep</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-<header class="site-header">
-  <div class="wrap">
-    <a href="index.php" class="brand">
-      <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
-      <span>NextStep</span>
-    </a>
-    <button class="nav-toggle">Menu</button>
-    <nav class="nav" id="main-nav">
-              <a href="index.php#how">How it works</a>
-              <a href="explore-counselors.php" class="active">Explore counselors</a>
-              <a href="login.php">Log in</a>
-                    <a href="register.php" class="btn btn-primary btn-sm" style="color:#fff;margin-left:8px">Get started</a>
-          </nav>
-  </div>
-</header>
-<main class="page">
+<?php
+$pageTitle = 'Explore counselors';
+require __DIR__ . '/includes/header.php';
+?>
   <div class="wrap">
     <div class="page-head"><div><h1>Explore counselors</h1><p class="muted" style="margin:6px 0 0">Browse our verified counselors. Create a free account to book a session.</p></div></div>
     <div class="filters">
@@ -111,7 +87,4 @@
       </div>
     </section>
   </div>
-</main>
-<script src="assets/js/main.js"></script>
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>
