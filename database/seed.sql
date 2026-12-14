@@ -18,6 +18,7 @@ SET NAMES utf8mb4;
 --  3 Nour   4 Omar   5 Salma   6 Karim   7 Mariam   (active counselors)
 --  8 Hana   9 Tarek                                 (pending counselors)
 -- 10 Admin
+-- 11 Laila  12 Mostafa  13 Nada  14 Ahmed        (students who wrote the demo reviews)
 -- ---------------------------------------------------------------------
 INSERT INTO users (id, full_name, email, password_hash, role, status, created_at) VALUES
 (1,  'Yassin Elnaggar', 'yassin@nextstep.test', '$2y$10$OtVskq.3xE4dBDosaageJOisiL1XIGmjYEmLhJ2VWT6FzpBcqdOC6', 'student',   'active',  NOW() - INTERVAL 40 DAY),
@@ -29,33 +30,42 @@ INSERT INTO users (id, full_name, email, password_hash, role, status, created_at
 (7,  'Mariam Refaat',   'mariam@nextstep.test', '$2y$10$UetzuB0aoHNQHSvs91eaouqiuar1C1KdY4lDQElEnpvp6BCEox8qK', 'counselor', 'active',  NOW() - INTERVAL 70 DAY),
 (8,  'Hana Samir',      'hana@nextstep.test',   '$2y$10$fFYPRv9dattpBPai0Xi7hefeDcCFxB92ayTFn91GEPRyeBgNVaOay', 'counselor', 'pending', NOW() - INTERVAL 2 DAY),
 (9,  'Tarek Ibrahim',   'tarek@nextstep.test',  '$2y$10$zImtVpBUGlKJfYHN8E0d8eTpOoNtRMOFGijrsrjF4YgJ8.loRTw5u', 'counselor', 'pending', NOW() - INTERVAL 1 DAY),
-(10, 'Admin',           'admin@nextstep.test',  '$2y$10$iciniRAdmwQh2VPiCX9saO6ayQUhW2E3aSHs29T.QWKqVye61bvua', 'admin',     'active',  NOW() - INTERVAL 120 DAY);
+(10, 'Admin',           'admin@nextstep.test',  '$2y$10$iciniRAdmwQh2VPiCX9saO6ayQUhW2E3aSHs29T.QWKqVye61bvua', 'admin',     'active',  NOW() - INTERVAL 120 DAY),
+(11, 'Laila Ahmed',     'laila@nextstep.test',   '$2y$10$uWevbew8pg0wtxv.Bh8Oj.Lf59Ww8X8gwHT.wu7LKTU2zS3CknbnS', 'student',   'active',  NOW() - INTERVAL 110 DAY),
+(12, 'Mostafa Kamal',   'mostafa@nextstep.test', '$2y$10$6qcNjovHTVgkHMX3svjEt.XUcwDtMbUs7FVuv6scLmrPp4QKUY0Sq', 'student',   'active',  NOW() - INTERVAL 105 DAY),
+(13, 'Nada Hesham',     'nada@nextstep.test',    '$2y$10$mqIwU8WtINCaUPVMlds3qeRuAuEMO60rXdK7F.u90HdKBUDRCoSf.', 'student',   'active',  NOW() - INTERVAL 100 DAY),
+(14, 'Ahmed Samy',      'ahmed@nextstep.test',   '$2y$10$P3jfvhEJLGEfnkCuGpiWl.yztNlzJDDg841ilfALigV3J4xsD.0l.', 'student',   'active',  NOW() - INTERVAL 95 DAY);
 
 -- ---------------------------------------------------------------------
 -- Profiles
 -- ---------------------------------------------------------------------
 INSERT INTO student_profiles (user_id, field_of_study, education_level, skills, interests, cv_path) VALUES
 (1, 'Computer Science',        'Undergraduate', 'Python, SQL, HTML and CSS',         'Data science, Software', NULL),
-(2, 'Business Administration', 'Undergraduate', 'Excel, presentations, teamwork',    'Marketing, Product management', NULL);
+(2, 'Business Administration', 'Undergraduate', 'Excel, presentations, teamwork',    'Marketing, Product management', NULL),
+(11, 'Software Engineering',    'Graduate',      'Java, Git, problem solving',         'Backend development', NULL),
+(12, 'Mechanical Engineering',  'Undergraduate', 'AutoCAD, MATLAB',                    'Career change into tech', NULL),
+(13, 'Graphic Design',          'Undergraduate', 'Figma, Illustrator',                 'UX design, Freelancing', NULL),
+(14, 'Commerce',                'High school',   'Communication, Excel',               'Choosing a major', NULL);
 
--- Ratings and review counts match the Phase 1 pages.
+-- avg_rating and review_count start at 0 and are calculated from the demo
+-- reviews further down, so they always match the reviews table.
 INSERT INTO counselor_profiles (user_id, title, bio, specialties, experience_years, qualifications, avg_rating, review_count) VALUES
 (3, 'Career counselor',
     'I help computer science and engineering students choose a direction, plan internships and prepare for graduate applications. I worked as a data analyst before moving into career counseling.',
     'Software,Data science,Graduate studies', 9,
-    'PhD in Educational Psychology · Certified Career Development Facilitator', 4.9, 42),
+    'PhD in Educational Psychology · Certified Career Development Facilitator', 0.0, 0),
 (4, 'HR manager and CV coach',
     'Ten years of hiring for multinationals. I review CVs and run mock interviews so you walk in prepared.',
-    'CV review,Interview prep,Business', 7, 'CIPD Level 5', 4.6, 31),
+    'CV review,Interview prep,Business', 7, 'CIPD Level 5', 0.0, 0),
 (5, 'Design lead',
     'I mentor junior designers on portfolios, freelancing and moving into UX.',
-    'UI/UX,Portfolio review,Freelancing', 6, 'BA Applied Arts', 4.8, 19),
+    'UI/UX,Portfolio review,Freelancing', 6, 'BA Applied Arts', 0.0, 0),
 (6, 'Engineering manager',
     'I have led engineering teams for over a decade and help people plan career changes into tech.',
-    'Engineering,Career change,Leadership', 12, 'MSc Computer Engineering', 4.3, 27),
+    'Engineering,Career change,Leadership', 12, 'MSc Computer Engineering', 0.0, 0),
 (7, 'Psychologist and career coach',
     'I help students who feel stuck choosing a major or worried about their first job.',
-    'Choosing a major,Career anxiety,Psychology', 8, 'MA Counseling Psychology', 4.7, 36),
+    'Choosing a major,Career anxiety,Psychology', 8, 'MA Counseling Psychology', 0.0, 0),
 (8, 'Recruitment specialist',
     'I have recruited graduates for five years and help students understand what employers look for.',
     'Recruitment,Interview prep', 5, 'BA Human Resources', 0.0, 0),
@@ -173,6 +183,65 @@ INSERT INTO bookings (id, student_id, counselor_id, slot_id, topic, status, meet
 (4, 2, 7,
     (SELECT id FROM availability_slots WHERE counselor_id = 7 AND start_time = TIMESTAMP(CURDATE() + INTERVAL 4 DAY, '16:00:00')),
     'Choosing a major', 'pending', NULL, NOW() - INTERVAL 1 DAY);
+
+-- ---------------------------------------------------------------------
+-- Demo reviews: past completed sessions of the students 11-14, so that
+-- each counselor's rating comes from real rows (Phase 1 ratings: Nour 4.9,
+-- Omar 4.6, Salma 4.8, Karim 4.3, Mariam 4.7). Booking 1 (Yassin + Nour)
+-- is left without a review so posting a review can be shown in the demo.
+-- ---------------------------------------------------------------------
+CREATE TEMPORARY TABLE demo_reviews (
+    counselor_id INT UNSIGNED, student_id INT UNSIGNED, days_ago INT, tm TIME,
+    topic VARCHAR(255), rating TINYINT UNSIGNED, comment VARCHAR(1000)
+);
+INSERT INTO demo_reviews VALUES
+(3, 11, 60, '10:00:00', 'Moving from Java to data engineering', 5, 'Clear plan for my first data projects. Very practical.'),
+(3, 12, 52, '13:00:00', 'Is a master''s degree worth it?', 5, 'She helped me compare programs honestly.'),
+(3, 13, 45, '10:00:00', 'Data science internships', 5, 'Great list of internships to apply for.'),
+(3, 14, 38, '13:00:00', 'Choosing between CS and IS', 4, 'Useful, but the session felt a bit short.'),
+(3, 11, 31, '10:00:00', 'Graduate school applications', 5, 'My statement of purpose is much stronger now.'),
+(3, 12, 24, '13:00:00', 'Learning Python as an engineer', 5, 'Exactly the roadmap I needed.'),
+(3, 13, 17, '10:00:00', 'Portfolio for data roles', 5, 'Very kind and very specific feedback.'),
+(4, 12, 58, '10:00:00', 'CV review', 5, 'My CV is one page and much clearer now.'),
+(4, 14, 50, '13:00:00', 'First job interview', 5, 'The mock interview made me far less nervous.'),
+(4, 11, 43, '10:00:00', 'LinkedIn profile', 5, 'Good tips on how recruiters search.'),
+(4, 13, 36, '13:00:00', 'Cover letters', 4, 'Helpful, I wanted more examples.'),
+(4, 12, 29, '10:00:00', 'Salary questions in interviews', 4, 'Good advice, session started late.'),
+(5, 13, 57, '13:00:00', 'Design portfolio review', 5, 'Honest portfolio feedback, exactly what I needed.'),
+(5, 11, 49, '10:00:00', 'Moving into UX', 5, 'Showed me how to present case studies.'),
+(5, 13, 42, '13:00:00', 'Freelancing basics', 5, 'Clear advice on pricing my first projects.'),
+(5, 14, 35, '10:00:00', 'Is design a good major?', 5, 'She answered all my questions patiently.'),
+(5, 12, 28, '13:00:00', 'UX for engineers', 4, 'Good session, some tools were new to me.'),
+(6, 12, 55, '10:00:00', 'Career change into software', 5, 'Realistic plan for switching to tech.'),
+(6, 11, 41, '13:00:00', 'Becoming a team lead', 4, 'Good insights on leadership.'),
+(6, 14, 27, '10:00:00', 'Engineering majors', 4, 'Helpful, but a lot of information at once.'),
+(7, 14, 54, '13:00:00', 'Choosing a major', 5, 'I finally feel calm about my choice.'),
+(7, 13, 40, '10:00:00', 'Anxiety about my first job', 5, 'Very supportive and practical.'),
+(7, 12, 26, '13:00:00', 'Feeling stuck in my studies', 4, 'Helpful exercises to try at home.');
+
+INSERT INTO availability_slots (counselor_id, start_time)
+SELECT counselor_id, TIMESTAMP(CURDATE() - INTERVAL days_ago DAY, tm) FROM demo_reviews;
+
+INSERT INTO bookings (student_id, counselor_id, slot_id, topic, status, created_at)
+SELECT d.student_id, d.counselor_id, s.id, d.topic, 'completed', s.start_time - INTERVAL 5 DAY
+FROM demo_reviews d
+JOIN availability_slots s ON s.counselor_id = d.counselor_id
+ AND s.start_time = TIMESTAMP(CURDATE() - INTERVAL d.days_ago DAY, d.tm)
+ORDER BY s.start_time;
+
+INSERT INTO reviews (booking_id, rating, comment, created_at)
+SELECT b.id, d.rating, d.comment, s.start_time + INTERVAL 1 DAY
+FROM demo_reviews d
+JOIN availability_slots s ON s.counselor_id = d.counselor_id
+ AND s.start_time = TIMESTAMP(CURDATE() - INTERVAL d.days_ago DAY, d.tm)
+JOIN bookings b ON b.slot_id = s.id;
+
+DROP TEMPORARY TABLE demo_reviews;
+
+-- Ratings from the reviews (same formula as recalculate_rating()).
+UPDATE counselor_profiles cp
+SET cp.avg_rating = (SELECT COALESCE(ROUND(AVG(r.rating), 1), 0) FROM reviews r JOIN bookings b ON b.id = r.booking_id WHERE b.counselor_id = cp.user_id),
+    cp.review_count = (SELECT COUNT(*) FROM reviews r JOIN bookings b ON b.id = r.booking_id WHERE b.counselor_id = cp.user_id);
 
 UPDATE availability_slots s
 JOIN bookings b ON b.slot_id = s.id AND b.status IN ('pending', 'confirmed', 'completed')

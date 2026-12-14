@@ -36,10 +36,10 @@ Legend: `- [ ]` not done · `- [x]` done
 - [x] `save_free_test($userId)` (Yassin)
 - [x] `latest_result_for_counselor($counselorId, $studentId)` (Yassin)
 - [x] `recommendations_for_student($studentId)` (Yassin)
-- [ ] `bookings_for_user($user, $scope)`, `can_cancel()`, `can_join()` (Youssef)
-- [ ] `find_counselors($q, $specialty, $minRating)` (Youssef)
-- [ ] `recalculate_rating($counselorId)` (Youssef)
-- [ ] `unread_count($userId)` (Youssef)
+- [x] `bookings_for_user($user, $scope)`, `can_cancel()`, `can_join()` (Youssef)
+- [x] `find_counselors($q, $specialty, $minRating)` (Youssef)
+- [x] `recalculate_rating($counselorId)` (Youssef)
+- [x] `unread_count($userId)` (Youssef)
 - [x] `find_resources($q, $category)` (Marwan; `get_resources` is a built-in PHP name)
 
 ---
@@ -73,7 +73,7 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 - [x] TC-Z09 Wrong password and unknown email give the same message
 - [x] TC-Z10 Deactivated student can not log in
 - [x] TC-Z11 Student opens `admin-dashboard.php`, gets 403
-- [ ] TC-Z12 Guest opens `bookings.php`, sent to login
+- [x] TC-Z12 Guest opens `bookings.php`, sent to login
 - [x] TC-Z13 Session timeout (60 seconds for the test)
 - [x] TC-Z14 Reset link used twice, expired link, unknown email
 - [x] TC-Z15 Change password with a wrong current password
@@ -177,34 +177,34 @@ FR-08, FR-14 to FR-17, FR-20 (link), FR-21, NFR-10
 FR-13, FR-18, FR-19, FR-20 (join button), FR-23 to FR-25
 
 ### Tasks
-- [ ] **J1** `find_counselors()`, `counselors.php` and `explore-counselors.php`
-- [ ] **J2** Explore counselors for visitors ("Sign up to book")
-- [ ] **J3** `includes/bookings.php`: `bookings_for_user()`, `can_cancel()`, `can_join()`
-- [ ] **J4** `bookings.php`: upcoming and past, buttons, recommendations, empty state
-- [ ] **J5** `booking-cancel.php`: 24-hour rule, frees the slot
-- [ ] **J6** Join button and `join.php` (10 minutes before to 60 minutes after)
-- [ ] **J7** Messages: contacts, thread, send, `unread_count()`
-- [ ] **J8** Reviews and `recalculate_rating()`
+- [x] **J1** `find_counselors()`, `counselors.php` and `explore-counselors.php`
+- [x] **J2** Explore counselors for visitors ("Sign up to book")
+- [x] **J3** `includes/bookings.php`: `bookings_for_user()`, `can_cancel()`, `can_join()`
+- [x] **J4** `bookings.php`: upcoming and past, buttons, recommendations, empty state
+- [x] **J5** `booking-cancel.php`: 24-hour rule, frees the slot
+- [x] **J6** Join button and `join.php` (10 minutes before to 60 minutes after)
+- [x] **J7** Messages: contacts, thread, send, `unread_count()`
+- [x] **J8** Reviews and `recalculate_rating()`
 
 ### Test cases
-- [ ] TC-J01 Pending and deactivated counselors not listed
-- [ ] TC-J02 Search "CV" finds Omar Fathy
-- [ ] TC-J03 Filter by "Software"
-- [ ] TC-J04 Minimum rating 4.5 and 5
-- [ ] TC-J05 `' OR 1=1 --` and `%` searches
-- [ ] TC-J06 Explore page as a guest
-- [ ] TC-J07 All five statuses on `bookings.php`
-- [ ] TC-J08 Cancel at 25 hours works, at 23 hours refused
-- [ ] TC-J09 Cancelled slot free again
-- [ ] TC-J10 Join off at 11 minutes, on at 10, off 61 minutes after
-- [ ] TC-J11 `join.php` outside the window refused
-- [ ] TC-J12 Messages with a non-contact, 403
-- [ ] TC-J13 Empty message refused, `<b>hi</b>` shown as text
-- [ ] TC-J14 Unread badge shows 1, then 0
-- [ ] TC-J15 Second review refused
-- [ ] TC-J16 Reviews 5 and 4 give 4.5 and count 2
-- [ ] TC-J17 Review of a session that is not completed refused
-- [ ] TC-J18 Review of another student's booking, 403
+- [x] TC-J01 Pending and deactivated counselors not listed
+- [x] TC-J02 Search "CV" finds Omar Fathy
+- [x] TC-J03 Filter by "Software"
+- [x] TC-J04 Minimum rating 4.5 and 5
+- [x] TC-J05 `' OR 1=1 --` and `%` searches
+- [x] TC-J06 Explore page as a guest
+- [x] TC-J07 All five statuses on `bookings.php`
+- [x] TC-J08 Cancel at 25 hours works, at 23 hours refused
+- [x] TC-J09 Cancelled slot free again
+- [x] TC-J10 Join off at 11 minutes, on at 10, off 61 minutes after
+- [x] TC-J11 `join.php` outside the window refused
+- [x] TC-J12 Messages with a non-contact, 403
+- [x] TC-J13 Empty message refused, `<b>hi</b>` shown as text
+- [x] TC-J14 Unread badge shows 1, then 0
+- [x] TC-J15 Second review refused
+- [x] TC-J16 Reviews 5 and 4 give 4.5 and count 2
+- [x] TC-J17 Review of a session that is not completed refused
+- [x] TC-J18 Review of another student's booking, 403
 
 ### Documents
 - [ ] SDD: ER diagram of messages and reviews, cancel and message sequence diagrams, search query design, cancel and join time rules
@@ -222,7 +222,7 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 - [x] **M2** `index.php`: top 3 counselors, no sign-up buttons for logged-in users
 - [x] **M3** Resources: `find_resources()` (`get_resources` is a built-in PHP name), `resources.php`, `counselor-resources.php`
 - [ ] **M4** `docs/messages.md` and every action ends with a flash message
-  - Done so far: `docs/messages.md` lists every action; the admin and account actions are checked. The booking, message and review actions are checked when Khaled and Youssef build them.
+  - Done so far: `docs/messages.md` lists every action. Checked: admin, account, cancel, message and review messages (they show since Youssef's pages use the shared header). Still to check: Khaled's booking, accept, decline, slot and notes actions.
 - [x] **M5** Admin dashboard numbers
 - [x] **M6** Admin: approve, reject, deactivate, reactivate
 - [x] **M7** Admin: questions (at least 30 active), resources, remove reviews
@@ -239,9 +239,8 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 - [x] TC-M04 Published resource appears under its category
 - [x] TC-M05 Search finds a word inside the content
 - [ ] TC-M06 Every action in `docs/messages.md` shows the right message
-  - Done so far: admin and account messages checked; the rest when the booking, message and review actions exist.
-- [ ] TC-M07 Approved counselor can log in and appears in search
-  - Done so far: approved counselor logs in; "appears in search" is checked when Youssef's search page reads the database.
+  - Done so far: admin, account, cancel, message and review messages checked; the rest when Khaled's actions exist.
+- [x] TC-M07 Approved counselor can log in and appears in search
 - [x] TC-M08 Rejected counselor can not log in
 - [x] TC-M09 Deactivated student logged out at the next click
 - [x] TC-M10 Deactivating the admin by hand refused

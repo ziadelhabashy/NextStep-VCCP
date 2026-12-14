@@ -46,6 +46,9 @@ Run the import again whenever you want a clean database. The availability slots 
 | hana@nextstep.test | Counselor (Hana Samir) | Pending approval |
 | tarek@nextstep.test | Counselor (Tarek Ibrahim) | Pending approval |
 | admin@nextstep.test | Admin | Active |
+| laila@nextstep.test, mostafa@nextstep.test, nada@nextstep.test, ahmed@nextstep.test | Student (wrote the demo reviews) | Active |
+
+The counselor ratings (Nour 4.9, Omar 4.6, Salma 4.8, Karim 4.3, Mariam 4.7) are calculated from 23 demo reviews written by the four extra students, so they stay correct when a review is added or removed.
 
 ## Folder structure
 
