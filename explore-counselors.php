@@ -1,90 +1,32 @@
-<!--
-  By:     Youssef Wael
-  Covers: FR-19, FR-20, FR-21 (UR-08)
--->
-
 <?php
+/*
+ * By:     Youssef Wael
+ * Covers: FR-19, FR-20, FR-21 (UR-08)
+ */
+require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/counselors.php';
+$user = current_user();
+// Students search on counselors.php (it lets them book). Guests, counselors
+// and the admin stay here.
+if ($user && $user['role'] === 'student') redirect('counselors.php');
+$q = trim((string)($_GET['q'] ?? ''));
+$specialty = trim((string)($_GET['specialty'] ?? ''));
+$minRating = isset($_GET['min_rating']) ? (float)$_GET['min_rating'] : 0;
+$counselors = find_counselors($q, $specialty, $minRating);
+$specialties = counselor_specialties();
+
+
 $pageTitle = 'Explore counselors';
 require __DIR__ . '/includes/header.php';
 ?>
-  <div class="wrap">
-    <div class="page-head"><div><h1>Explore counselors</h1><p class="muted" style="margin:6px 0 0">Browse our verified counselors. Create a free account to book a session.</p></div></div>
-    <div class="filters">
-      <div class="field"><label for="search">Search</label><input id="search" type="search" placeholder="Name or topic, e.g. CV review"></div>
-      <div class="field"><label for="specialty">Specialty</label>
-        <select id="specialty"><option value="">All specialties</option>
-          <option>Business</option><option>CV review</option><option>Career anxiety</option><option>Career change</option><option>Choosing a major</option><option>Data science</option><option>Engineering</option><option>Freelancing</option><option>Graduate studies</option><option>Interview prep</option><option>Leadership</option><option>Portfolio review</option><option>Psychology</option><option>Software</option><option>UI/UX</option>        </select></div>
-      <div class="field"><label for="rating">Minimum rating</label>
-        <select id="rating">
-          <option value="0">Any rating</option>
-          <option value="1">1 star and up</option>
-          <option value="2">2 stars and up</option>
-          <option value="3">3 stars and up</option>
-          <option value="4">4 stars and up</option>
-          <option value="4.5">4.5 stars and up</option>
-          <option value="5">5 stars</option>
-        </select></div>
-    </div>
-    <section class="panel" id="counselor-list">
-              <article class="counselor" data-specialty="Software|Data science|Graduate studies" data-rating="4.9">
-          <div class="avatar">NH</div>
-          <div>
-            <h3 style="margin:0">Dr. Nour Hassan</h3>
-            <div class="muted small">Career counselor · 9 years</div>
-            <div class="small"><span class="stars">★★★★★</span> 4.9 (42 reviews)</div>
-            <div class="chips"><span class="chip">Software</span><span class="chip">Data science</span><span class="chip">Graduate studies</span></div>
-          </div>
-          <a href="register.php" class="btn btn-outline btn-sm">Sign up to book</a>
-        </article>
-              <article class="counselor" data-specialty="CV review|Interview prep|Business" data-rating="4.6">
-          <div class="avatar">OF</div>
-          <div>
-            <h3 style="margin:0">Omar Fathy</h3>
-            <div class="muted small">HR manager and CV coach · 7 years</div>
-            <div class="small"><span class="stars">★★★★★</span> 4.6 (31 reviews)</div>
-            <div class="chips"><span class="chip">CV review</span><span class="chip">Interview prep</span><span class="chip">Business</span></div>
-          </div>
-          <a href="register.php" class="btn btn-outline btn-sm">Sign up to book</a>
-        </article>
-              <article class="counselor" data-specialty="UI/UX|Portfolio review|Freelancing" data-rating="4.8">
-          <div class="avatar">SM</div>
-          <div>
-            <h3 style="margin:0">Salma Mostafa</h3>
-            <div class="muted small">Design lead · 6 years</div>
-            <div class="small"><span class="stars">★★★★★</span> 4.8 (19 reviews)</div>
-            <div class="chips"><span class="chip">UI/UX</span><span class="chip">Portfolio review</span><span class="chip">Freelancing</span></div>
-          </div>
-          <a href="register.php" class="btn btn-outline btn-sm">Sign up to book</a>
-        </article>
-              <article class="counselor" data-specialty="Engineering|Career change|Leadership" data-rating="4.3">
-          <div class="avatar">KA</div>
-          <div>
-            <h3 style="margin:0">Karim Adel</h3>
-            <div class="muted small">Engineering manager · 12 years</div>
-            <div class="small"><span class="stars">★★★★☆</span> 4.3 (27 reviews)</div>
-            <div class="chips"><span class="chip">Engineering</span><span class="chip">Career change</span><span class="chip">Leadership</span></div>
-          </div>
-          <a href="register.php" class="btn btn-outline btn-sm">Sign up to book</a>
-        </article>
-              <article class="counselor" data-specialty="Choosing a major|Career anxiety|Psychology" data-rating="4.7">
-          <div class="avatar">MR</div>
-          <div>
-            <h3 style="margin:0">Mariam Refaat</h3>
-            <div class="muted small">Psychologist and career coach · 8 years</div>
-            <div class="small"><span class="stars">★★★★★</span> 4.7 (36 reviews)</div>
-            <div class="chips"><span class="chip">Choosing a major</span><span class="chip">Career anxiety</span><span class="chip">Psychology</span></div>
-          </div>
-          <a href="register.php" class="btn btn-outline btn-sm">Sign up to book</a>
-        </article>
-            <p id="no-results" class="muted" hidden>No counselors match these filters. Try a different specialty or a lower rating.</p>
-    </section>
-    <section class="panel gate">
-      <h2>Not sure who to pick?</h2>
-      <p>Take the free test first. Your counselor can then see your results before your session.</p>
-      <div class="gate-actions">
-        <a href="free-test.php" class="btn btn-primary">Take a free test</a>
-        <a href="register.php" class="btn btn-outline">Create a free account</a>
-      </div>
-    </section>
-  </div>
+<div class="wrap"><div class="page-head"><h1>Explore counselors</h1></div>
+<form class="panel filters" method="get"><div class="field"><label for="q">Search</label><input id="q" name="q" value="<?= e($q) ?>" placeholder="Name, specialty or keyword"></div>
+<div class="field"><label for="specialty">Specialty</label><select id="specialty" name="specialty"><option value="">All specialties</option><?php foreach ($specialties as $item): ?><option value="<?= e($item) ?>" <?= $specialty === $item ? 'selected' : '' ?>><?= e($item) ?></option><?php endforeach; ?></select></div>
+<div class="field"><label for="min_rating">Minimum rating</label><select id="min_rating" name="min_rating"><?php foreach ([0,4,4.5,5] as $rating): ?><option value="<?= e($rating) ?>" <?= $minRating == $rating ? 'selected' : '' ?>><?= $rating == 0 ? 'Any rating' : e(number_format($rating,1)) . '+' ?></option><?php endforeach; ?></select></div>
+<button class="btn btn-primary">Search</button><a class="btn btn-outline" href="explore-counselors.php">Clear</a></form>
+<section class="rows" style="margin-top:20px"><?php foreach ($counselors as $c): $specs=array_filter(array_map('trim',explode(',',(string)$c['specialties']))); ?>
+<article class="counselor" data-specialty="<?= e(implode('|',$specs)) ?>" data-rating="<?= e($c['avg_rating']) ?>"><div class="avatar"><?= e(initials($c['full_name'])) ?></div><div><h3 style="margin:0"><?= e($c['full_name']) ?></h3><div class="muted small"><?= e($c['title'] ?: 'Career counselor') ?> · <?= e($c['experience_years']) ?> years</div><div class="small"><span class="stars"><?= e(stars((float)$c['avg_rating'])) ?></span> <?= e(number_format((float)$c['avg_rating'],1)) ?> (<?= e($c['review_count']) ?> reviews)</div><div class="chips"><?php foreach($specs as $sp): ?><span class="chip"><?= e($sp) ?></span><?php endforeach; ?></div></div><a href="register.php" class="btn btn-outline btn-sm">Sign up to book</a></article>
+<?php endforeach; ?><?php if(!$counselors): ?><p class="muted">No counselors match these filters. Try a different search.</p><?php endif; ?></section>
+<section class="panel gate"><h2>Not sure who to pick?</h2><p>Take the free test first. Your counselor can then see your results before your session.</p><div class="gate-actions"><a href="free-test.php" class="btn btn-primary">Take a free test</a><a href="register.php" class="btn btn-outline">Create a free account</a></div></section>
+</div>
 <?php require __DIR__ . '/includes/footer.php'; ?>
