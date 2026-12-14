@@ -110,19 +110,26 @@ INSERT INTO career_fields (name, category) VALUES
 ('Accounting', 'C'), ('Financial analysis', 'C'), ('Data administration', 'C'), ('Quality assurance', 'C');
 
 -- ---------------------------------------------------------------------
--- Resources: 5 (same as Phase 1)
+-- Resources: 5 (same as Phase 1), each with one YouTube video on its topic
+-- (checked to exist on 13 Dec 2026). The admin can publish more resources
+-- with their own video on the admin dashboard.
 -- ---------------------------------------------------------------------
-INSERT INTO resources (title, category, content, published_at) VALUES
+INSERT INTO resources (title, category, content, video_url, published_at) VALUES
 ('How to write your first CV', 'Guide',
- 'Keep it to one page, lead with projects, and tailor it to each role you apply for.', NOW() - INTERVAL 30 DAY),
+ 'Keep it to one page, lead with projects, and tailor it to each role you apply for.',
+ 'https://www.youtube.com/watch?v=aArb68OBFPg', NOW() - INTERVAL 30 DAY),
 ('Building a portfolio as a student', 'Guide',
- 'Pick three projects you can explain end to end. For each, show the problem, what you did, and the result.', NOW() - INTERVAL 25 DAY),
+ 'Pick three projects you can explain end to end. For each, show the problem, what you did, and the result.',
+ 'https://www.youtube.com/watch?v=nlSgxeT2_dc', NOW() - INTERVAL 25 DAY),
 ('10 questions to expect in a tech interview', 'Interview tips',
- 'Prepare a short story for each project on your CV, and practise explaining one technical decision you would make differently.', NOW() - INTERVAL 20 DAY),
+ 'Prepare a short story for each project on your CV, and practise explaining one technical decision you would make differently.',
+ 'https://www.youtube.com/watch?v=1t1_a1BZ04o', NOW() - INTERVAL 20 DAY),
 ('Answering "Tell me about yourself"', 'Interview tips',
- 'Use present, past, future: what you do now, what led you here, and why this role is the next step.', NOW() - INTERVAL 15 DAY),
+ 'Use present, past, future: what you do now, what led you here, and why this role is the next step.',
+ 'https://www.youtube.com/watch?v=es7XtrloDIQ', NOW() - INTERVAL 15 DAY),
 ('What does a data analyst do all day?', 'Article',
- 'Most of the work is cleaning data, building reports and explaining findings to people who are not analysts.', NOW() - INTERVAL 10 DAY);
+ 'Most of the work is cleaning data, building reports and explaining findings to people who are not analysts.',
+ 'https://www.youtube.com/watch?v=uSTtLpstV-o', NOW() - INTERVAL 10 DAY);
 
 -- ---------------------------------------------------------------------
 -- Availability slots

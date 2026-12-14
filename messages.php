@@ -1,4 +1,8 @@
 <?php
+/*
+ * By:     Youssef Wael
+ * Covers: FR-35, FR-36 (UR-12)
+ */
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/messages.php';
 $user = require_role('student');
@@ -31,14 +35,11 @@ if ($contact) {
     db()->prepare('UPDATE messages SET is_read=1 WHERE sender_id=? AND receiver_id=? AND is_read=0')->execute([$with,(int)$user['id']]);
 }
 
+
+$pageTitle = 'Messages';
+require __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Messages | NextStep</title><link rel="icon" href="assets/img/favicon.svg"><link rel="stylesheet" href="assets/css/style.css"></head><body>
-<header class="site-header"><div class="wrap">
-<a href="student-dashboard.php" class="brand"><img src="assets/img/logo-icon.svg" alt="" width="40" height="40"><span>NextStep</span></a>
-<button class="nav-toggle">Menu</button><nav class="nav" id="main-nav">
-<a href="student-dashboard.php">Dashboard</a><a href="assessment.php">Assessment</a><a href="counselors.php">Counselors</a><a href="bookings.php">My bookings</a><a href="messages.php">Messages<?php $unread = function_exists('unread_count') ? unread_count((int)$user['id']) : 0; if ($unread): ?><span class="badge-count"><?= e($unread) ?></span><?php endif; ?></a><a href="resources.php">Resources</a><a href="logout.php">Log out</a>
-</nav></div></header>
-<main class="page"><div class="wrap"><div class="page-head"><h1>Messages</h1></div><div class="chat">
+<div class="wrap"><div class="page-head"><h1>Messages</h1></div><div class="chat">
 <nav class="panel chat-list">
 <?php foreach($contacts as $person): ?><a href="<?= e($base) ?>?with=<?= (int)$person['id'] ?>" class="chat-contact <?= (int)$person['id']===$with?'active':'' ?>"><span class="avatar"><?= e(initials($person['full_name'])) ?></span><span><strong><?= e($person['full_name']) ?></strong><span class="muted small" style="display:block"><?= $person['last_message'] ? e(format_datetime($person['last_message'])) : 'No messages yet' ?><?php if((int)$person['unread']>0): ?> · <?= (int)$person['unread'] ?> unread<?php endif; ?></span></span></a><?php endforeach; ?>
 <?php if(!$contacts): ?><p class="muted">You can message people connected to one of your bookings.</p><?php endif; ?>
@@ -48,4 +49,5 @@ if ($contact) {
 <div class="bubbles" id="bubbles"><?php foreach($thread as $message): ?><div class="bubble <?= (int)$message['sender_id']===(int)$user['id']?'mine':'' ?>"><?= nl2br(e($message['body'])) ?><span class="bubble-time"><?= e(format_datetime($message['sent_at'])) ?></span></div><?php endforeach; ?><?php if(!$thread): ?><p class="muted">No messages yet. Start the conversation.</p><?php endif; ?></div>
 <form class="chat-form" method="post" action="<?= e($base) ?>?with=<?= (int)$with ?>"><input type="hidden" name="receiver_id" value="<?= (int)$with ?>"><?= csrf_field() ?><label for="body" class="sr-only">Message</label><textarea id="body" name="body" rows="2" maxlength="2000" required placeholder="Write a message"></textarea><button class="btn btn-primary">Send</button></form>
 <?php else: ?><p class="muted">No conversations available yet.</p><?php endif; ?>
-</section></div></div></main><script src="assets/js/main.js"></script></body></html>
+</section></div></div>
+<?php require __DIR__ . '/includes/footer.php'; ?>

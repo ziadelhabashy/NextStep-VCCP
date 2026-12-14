@@ -1,4 +1,3 @@
-
 <?php
 
 function bookings_for_user(array $user, string $scope = 'all'): array

@@ -33,14 +33,14 @@ Legend: `- [ ]` not done · `- [x]` done
 ## Shared functions (names agreed, do not rename)
 
 - [x] `require_role`, `current_user`, `verify_csrf`, `csrf_field`, `e`, `flash`, `take_flashes`, `redirect`, `dashboard_for` (Ziad)
-- [ ] `save_free_test($userId)` (Yassin)
-- [ ] `latest_result_for_counselor($counselorId, $studentId)` (Yassin)
-- [ ] `recommendations_for_student($studentId)` (Yassin)
+- [x] `save_free_test($userId)` (Yassin)
+- [x] `latest_result_for_counselor($counselorId, $studentId)` (Yassin)
+- [x] `recommendations_for_student($studentId)` (Yassin)
 - [ ] `bookings_for_user($user, $scope)`, `can_cancel()`, `can_join()` (Youssef)
 - [ ] `find_counselors($q, $specialty, $minRating)` (Youssef)
 - [ ] `recalculate_rating($counselorId)` (Youssef)
 - [ ] `unread_count($userId)` (Youssef)
-- [ ] `get_resources($q, $category)` (Marwan)
+- [x] `find_resources($q, $category)` (Marwan; `get_resources` is a built-in PHP name)
 
 ---
 
@@ -57,8 +57,7 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 - [ ] **Z6** Role restriction on every page: access matrix, check every page and action file, checklist
 - [x] **Z7** Password reset and change password: `forgot-password.php`, `reset-password.php`, `change-password.php`
 - [x] **Z8** Clean `main.js`: remove demo login and free-test flag, keep form checks, nav, tabs, dates, toast, filters, chat
-- [ ] **Z9** Free test to account: call `save_free_test()` after student register and login
-  - Done so far: `login_user()` keeps the waiting free test, so after sign-up or login the result is saved and the student lands on it (tested with Yassin's branch). Tick when Yassin's `save_free_test()` is on `main`.
+- [x] **Z9** Free test to account: call `save_free_test()` after student register and login
 - [ ] **Z10** Security check of the whole project (Stage 3)
 
 ### Test cases
@@ -73,7 +72,7 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 - [x] TC-Z08 Each role lands on its own dashboard
 - [x] TC-Z09 Wrong password and unknown email give the same message
 - [x] TC-Z10 Deactivated student can not log in
-- [ ] TC-Z11 Student opens `admin-dashboard.php`, gets 403
+- [x] TC-Z11 Student opens `admin-dashboard.php`, gets 403
 - [ ] TC-Z12 Guest opens `bookings.php`, sent to login
 - [x] TC-Z13 Session timeout (60 seconds for the test)
 - [x] TC-Z14 Reset link used twice, expired link, unknown email
@@ -96,31 +95,33 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 FR-07, FR-09 to FR-12, FR-22, NFR-04
 
 ### Tasks
-- [ ] **Y1** Student profile form in `student-dashboard.php`
-- [ ] **Y2** CV upload and download (`cv.php`), 5 MB, real PDF check, random name, `.htaccess` in `uploads/cvs/`
-- [ ] **Y3** `assessment.php`: show and check the answers
-- [ ] **Y4** Scoring and saving (`score_answers`, tie-break R I A S E C)
-- [ ] **Y5** `results.php`: own results only, bars, career fields, past results
-- [ ] **Y6** `free-test.php` and `save_free_test()`
+- [x] **Y1** Student profile form in `student-dashboard.php`
+- [x] **Y2** CV upload and download (`cv.php`), 5 MB, real PDF check, random name, `.htaccess` in `uploads/cvs/`
+- [x] **Y3** `assessment.php`: show and check the answers
+- [x] **Y4** Scoring and saving (`score_answers`, tie-break R I A S E C)
+- [x] **Y5** `results.php`: own results only, bars, career fields, past results
+- [x] **Y6** `free-test.php` and `save_free_test()`
 - [ ] **Y7** `latest_result_for_counselor()`
-- [ ] **Y8** `recommendations_for_student()` (never the private notes)
+  - Done so far: the function is on `main`; check it when Khaled's counselor pages use it (TC-Y15).
+- [x] **Y8** `recommendations_for_student()` (never the private notes)
 - [ ] **Y9** Student dashboard: next sessions, latest result, recommendations, top counselors, empty states
+  - Done so far: next sessions, latest result and recommendations are shown; top counselors and empty states still to check, and the 4 pages still need the shared header and footer.
 
 ### Test cases
-- [ ] TC-Y01 Profile saved and shown after logging in again
-- [ ] TC-Y02 Valid 1 MB PDF accepted
-- [ ] TC-Y03 6 MB PDF refused
-- [ ] TC-Y04 `.php` renamed to `.pdf` refused
-- [ ] TC-Y05 `.exe` renamed to `.pdf` refused
-- [ ] TC-Y06 CV access: other student 403, counselor without booking 403, with booking OK
-- [ ] TC-Y07 One empty question highlighted, nothing saved
-- [ ] TC-Y08 Answer of 9 refused
-- [ ] TC-Y09 Same score as Phase 1
-- [ ] TC-Y10 Equal scores give RIA
+- [x] TC-Y01 Profile saved and shown after logging in again
+- [x] TC-Y02 Valid 1 MB PDF accepted
+- [x] TC-Y03 6 MB PDF refused
+- [x] TC-Y04 `.php` renamed to `.pdf` refused
+- [x] TC-Y05 `.exe` renamed to `.pdf` refused
+- [x] TC-Y06 CV access: other student 403, counselor without booking 403, with booking OK
+- [x] TC-Y07 One empty question highlighted, nothing saved
+- [x] TC-Y08 Answer of 9 refused
+- [x] TC-Y09 Same score as Phase 1
+- [x] TC-Y10 Equal scores give RIA
 - [ ] TC-Y11 Submission under 2 seconds
-- [ ] TC-Y12 Two attempts listed, newest first
-- [ ] TC-Y13 Free test, sign up, result saved
-- [ ] TC-Y14 Another student's result id gives 403
+- [x] TC-Y12 Two attempts listed, newest first
+- [x] TC-Y13 Free test, sign up, result saved
+- [x] TC-Y14 Another student's result id gives 403
 - [ ] TC-Y15 Counselor sees results only with a booking
 - [ ] TC-Y16 Private note never in the student's page source
 
@@ -217,34 +218,38 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 
 ### Tasks
 - [ ] **M1** Shared `header.php` and `footer.php`: menu by role, flash messages, no copied headers
-- [ ] **M2** `index.php`: top 3 counselors, no sign-up buttons for logged-in users
-- [ ] **M3** Resources: `get_resources()`, `resources.php`, `counselor-resources.php`
+  - Done so far: `includes/header.php` and `includes/footer.php` are used by every page except Yassin's four (assessment, results, student-dashboard, free-test), which he switches on his branch to avoid merge conflicts.
+- [x] **M2** `index.php`: top 3 counselors, no sign-up buttons for logged-in users
+- [x] **M3** Resources: `find_resources()` (`get_resources` is a built-in PHP name), `resources.php`, `counselor-resources.php`
 - [ ] **M4** `docs/messages.md` and every action ends with a flash message
-- [ ] **M5** Admin dashboard numbers
-- [ ] **M6** Admin: approve, reject, deactivate, reactivate
-- [ ] **M7** Admin: questions (at least 30 active), resources, remove reviews
+  - Done so far: `docs/messages.md` lists every action; the admin and account actions are checked. The booking, message and review actions are checked when Khaled and Youssef build them.
+- [x] **M5** Admin dashboard numbers
+- [x] **M6** Admin: approve, reject, deactivate, reactivate
+- [x] **M7** Admin: questions (at least 30 active), resources, remove reviews
 - [ ] **M8** Backup script, weekly schedule, restore guide, load test
-  - Done so far: `backups/` is in `.gitignore`.
+  - Done so far: `tools/backup.php`, `tools/backup.bat` and `docs/backup.md` (schedule, restore, load test). Backup and restore tested. Still to do: create the weekly task on the laptop and run the 10-minute load test.
 - [ ] **M9** Repository: shared repo, `.gitignore`, README (install, import, demo accounts, folders, pages and owners)
   - Done so far: everything except protecting `main` on GitHub (pull requests, one reviewer).
 - [ ] **M10** Join the documents: template, requirement against test case table, final report
 
 ### Test cases
-- [ ] TC-M01 Each role sees only its own menu
-- [ ] TC-M02 One menu change shows on five pages
-- [ ] TC-M03 Guest sees sign-up buttons, student does not
-- [ ] TC-M04 Published resource appears under its category
-- [ ] TC-M05 Search finds a word inside the content
+- [x] TC-M01 Each role sees only its own menu
+- [x] TC-M02 One menu change shows on five pages
+- [x] TC-M03 Guest sees sign-up buttons, student does not
+- [x] TC-M04 Published resource appears under its category
+- [x] TC-M05 Search finds a word inside the content
 - [ ] TC-M06 Every action in `docs/messages.md` shows the right message
+  - Done so far: admin and account messages checked; the rest when the booking, message and review actions exist.
 - [ ] TC-M07 Approved counselor can log in and appears in search
-- [ ] TC-M08 Rejected counselor can not log in
-- [ ] TC-M09 Deactivated student logged out at the next click
-- [ ] TC-M10 Deactivating the admin by hand refused
-- [ ] TC-M11 Admin numbers match `SELECT COUNT`
-- [ ] TC-M12 Hiding the 30th active question refused
-- [ ] TC-M13 New question appears in the assessment
-- [ ] TC-M14 Removing a review changes the average
-- [ ] TC-M15 Backup restored with the same row counts
+  - Done so far: approved counselor logs in; "appears in search" is checked when Youssef's search page reads the database.
+- [x] TC-M08 Rejected counselor can not log in
+- [x] TC-M09 Deactivated student logged out at the next click
+- [x] TC-M10 Deactivating the admin by hand refused
+- [x] TC-M11 Admin numbers match `SELECT COUNT`
+- [x] TC-M12 Hiding the 30th active question refused
+- [x] TC-M13 New question appears in the assessment
+- [x] TC-M14 Removing a review changes the average
+- [x] TC-M15 Backup restored with the same row counts
 - [ ] TC-M16 Load test: zero failures, pages under 3 seconds
 
 ### Documents
