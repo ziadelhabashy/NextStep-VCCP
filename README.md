@@ -75,7 +75,7 @@ Only edit the files you own. If you need a change in someone else's file, ask th
 | --- | --- |
 | Ziad El-Habashy | `register.php`, `login.php`, `logout.php`, `forgot-password.php`, `reset-password.php`, `change-password.php`, `config/db.php`, `includes/functions.php`, `database/`, `assets/js/main.js` |
 | Yassin Elnaggar | `student-dashboard.php`, `assessment.php`, `results.php`, `free-test.php`, `cv.php`, `includes/assessment.php`, `uploads/cvs/` |
-| Khaled Mohamed | `counselor-dashboard.php`, `counselor.php` (one page for every counselor: `counselor.php?id=`), `book.php`, `booking-action.php`, `slot-action.php`, `notes-save.php` |
+| Khaled Mohamed | `counselor-dashboard.php`, `counselor.php` (one page for every counselor: `counselor.php?id=`), `book.php`, `booking-action.php`, `notes-save.php` |
 | Youssef Wael | `counselors.php`, `explore-counselors.php`, `bookings.php`, `booking-cancel.php`, `join.php`, `messages.php`, `counselor-messages.php`, `review.php`, `includes/counselors.php`, `includes/bookings.php`, `includes/reviews.php` |
 | Marwan Farag | `index.php`, `resources.php`, `counselor-resources.php`, `admin-dashboard.php`, `admin-action.php`, `includes/header.php`, `includes/footer.php`, `includes/resources.php`, `assets/css/style.css`, `tools/`, `docs/` |
 

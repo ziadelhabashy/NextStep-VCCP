@@ -28,23 +28,23 @@ Field errors (shown next to one field, not as a flash) use the same wording as `
 
 | Action | File | Success | Error | Status |
 | --- | --- | --- | --- | --- |
-| Save profile | student-dashboard.php | Profile saved | Field errors | ⬜ (on Yassin's branch) |
-| Upload CV | student-dashboard.php | Profile saved | CV file must be 5 MB or smaller. / Invalid file: please upload a real PDF document. | ⬜ (on Yassin's branch) |
-| Submit assessment | assessment.php | Assessment completed! Your interest code is ABC. | Answer every question to see your results | ⬜ (on Yassin's branch) |
+| Save profile | student-dashboard.php | Profile saved | Field errors | ✅ |
+| Upload CV | student-dashboard.php | Profile saved | CV file must be 5 MB or smaller. / Invalid file: please upload a real PDF document. | ✅ |
+| Submit assessment | assessment.php | Assessment completed! Your interest code is ABC. | Answer every question to see your results | ✅ |
 
 ## Bookings and sessions (Khaled, Youssef)
 
 | Action | File | Success | Error | Status |
 | --- | --- | --- | --- | --- |
-| Book a session | book.php | Booking requested. The counselor will confirm it. | This time was just taken, please choose another | ⬜ |
-| Accept booking | booking-action.php | Booking confirmed. A meeting link was sent to the student. | This booking was already answered | ⬜ |
-| Decline booking | booking-action.php | Booking declined. The slot is free again. | This booking was already answered | ⬜ |
-| Cancel booking | booking-cancel.php | Booking cancelled. | This booking can no longer be cancelled | ⬜ |
-| Add slot | slot-action.php | Slot added. | Choose a date and time in the future. | ⬜ |
-| Remove slot | slot-action.php | Slot removed. | A booked slot can not be removed | ⬜ |
-| Save notes | notes-save.php | Notes saved. The session is marked completed and the student can see your recommendations. | Write the recommendations for the student | ⬜ |
-| Send message | messages.php / counselor-messages.php | Message sent | Write a message first | ⬜ |
-| Review a session | review.php | Thanks, your review was posted. | You can only review a completed session once | ⬜ |
+| Book a session | book.php | Booking requested. The counselor will confirm it. | This time was just taken, please choose another | ✅ |
+| Accept booking | booking-action.php | Booking confirmed. A meeting link was sent to the student. | This booking was already answered | ✅ |
+| Decline booking | booking-action.php | Booking declined. The slot is free again. | This booking was already answered | ✅ |
+| Cancel booking | booking-cancel.php | Booking cancelled. | Bookings can only be cancelled up to 24 hours before the session | ✅ |
+| Add slot | counselor-dashboard.php | Slot added. | Choose a date and time in the future. | ✅ |
+| Remove slot | counselor-dashboard.php | Slot removed. | A booked slot can not be removed | ✅ |
+| Save notes | notes-save.php | Notes saved. The session is marked completed and the student can see your recommendations. | Write the recommendations for the student | ✅ |
+| Send message | messages.php / counselor-messages.php | Message sent | Write a message first | ✅ |
+| Review a session | review.php | Thanks, your review was posted. | You can only review a completed session once | ✅ |
 
 ## Admin (Marwan)
 
