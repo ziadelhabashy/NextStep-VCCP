@@ -101,8 +101,7 @@ FR-07, FR-09 to FR-12, FR-22, NFR-04
 - [x] **Y6** `free-test.php` and `save_free_test()`
 - [x] **Y7** `latest_result_for_counselor()`
 - [x] **Y8** `recommendations_for_student()` (never the private notes)
-- [ ] **Y9** Student dashboard: next sessions, latest result, recommendations, top counselors, empty states
-  - Done so far: next sessions, latest result and recommendations are shown; top counselors and empty states still to check, and the 4 pages still need the shared header and footer.
+- [x] **Y9** Student dashboard: next sessions, latest result, recommendations, top counselors, empty states
 
 ### Test cases
 - [x] TC-Y01 Profile saved and shown after logging in again
@@ -115,7 +114,7 @@ FR-07, FR-09 to FR-12, FR-22, NFR-04
 - [x] TC-Y08 Answer of 9 refused
 - [x] TC-Y09 Same score as Phase 1
 - [x] TC-Y10 Equal scores give RIA
-- [ ] TC-Y11 Submission under 2 seconds
+- [x] TC-Y11 Submission under 2 seconds (see `docs/performance.md`)
 - [x] TC-Y12 Two attempts listed, newest first
 - [x] TC-Y13 Free test, sign up, result saved
 - [x] TC-Y14 Another student's result id gives 403
@@ -213,8 +212,7 @@ FR-13, FR-18, FR-19, FR-20 (join button), FR-23 to FR-25
 FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 
 ### Tasks
-- [ ] **M1** Shared `header.php` and `footer.php`: menu by role, flash messages, no copied headers
-  - Done so far: `includes/header.php` and `includes/footer.php` are used by every page except Yassin's four (assessment, results, student-dashboard, free-test), which he switches on his branch to avoid merge conflicts.
+- [x] **M1** Shared `header.php` and `footer.php`: menu by role, flash messages, no copied headers
 - [x] **M2** `index.php`: top 3 counselors, no sign-up buttons for logged-in users
 - [x] **M3** Resources: `find_resources()` (`get_resources` is a built-in PHP name), `resources.php`, `counselor-resources.php`
 - [x] **M4** `docs/messages.md` and every action ends with a flash message
@@ -222,10 +220,11 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 - [x] **M6** Admin: approve, reject, deactivate, reactivate
 - [x] **M7** Admin: questions (at least 30 active), resources, remove reviews
 - [ ] **M8** Backup script, weekly schedule, restore guide, load test
-  - Done so far: `tools/backup.php`, `tools/backup.bat` and `docs/backup.md` (schedule, restore, load test). Backup and restore tested. Still to do: create the weekly task on the laptop and run the 10-minute load test.
+  - Done so far: `tools/backup.php`, `tools/backup.bat`, `tools/schedule-backup.bat` and `docs/backup.md` (schedule, restore, load test). Backup, restore and the 10-minute load test done. Still to do: double-click `tools/schedule-backup.bat` on the demo laptop to create the weekly task, then tick M8.
 - [ ] **M9** Repository: shared repo, `.gitignore`, README (install, import, demo accounts, folders, pages and owners)
-  - Done so far: everything except protecting `main` on GitHub (pull requests, one reviewer).
+  - Done so far: everything except protecting `main` on GitHub (steps in README, "Protection of `main`").
 - [ ] **M10** Join the documents: template, requirement against test case table, final report
+  - Done so far: `docs/final/` has the template, a draft requirement against test case table and outlines of the SRS, SDD, Testing document and final report. Waiting for each member's document parts (search `docs/final` for `TODO`).
 
 ### Test cases
 - [x] TC-M01 Each role sees only its own menu
@@ -243,7 +242,7 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 - [x] TC-M13 New question appears in the assessment
 - [x] TC-M14 Removing a review changes the average
 - [x] TC-M15 Backup restored with the same row counts
-- [ ] TC-M16 Load test: zero failures, pages under 3 seconds
+- [x] TC-M16 Load test: zero failures, pages under 3 seconds (see `docs/backup.md`)
 
 ### Documents
 - [ ] SDD: architecture diagram, deployment view, folder structure, admin design, shared functions list

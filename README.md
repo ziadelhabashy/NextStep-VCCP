@@ -59,11 +59,12 @@ The counselor ratings (Nour 4.9, Omar 4.6, Salma 4.8, Karim 4.3, Mariam 4.7) are
 | `database/schema.sql`, `database/seed.sql` | Database tables and demo data |
 | `assets/css`, `assets/js`, `assets/img`, `assets/fonts` | Style sheet, shared JavaScript, images, fonts |
 | `uploads/cvs/` | Uploaded CVs (not in Git) |
-| `includes/header.php`, `includes/footer.php` | The top and bottom of every page: menu by role, flash messages, footer |
+| `includes/header.php`, `includes/footer.php` | The top and bottom of every page: menu by role, flash messages, footer. Every page uses them |
 | `logs/` | `php-error.log` and `emails.log` (not in Git) |
-| `tools/` | `backup.php` and `backup.bat` (weekly database backup, see `docs/backup.md`) |
+| `tools/` | `backup.php`, `backup.bat` and `schedule-backup.bat` (weekly database backup, see `docs/backup.md`) |
 | `backups/` | Backup files (not in Git) |
-| `docs/` | `messages.md` (text of every message), `backup.md` (backup, restore, load test) |
+| `docs/` | `messages.md` (text of every message), `backup.md` (backup, restore, load test), `security.md` (access matrix, security check), `performance.md` (assessment speed test) |
+| `docs/final/` | The joined documents: template, requirement against test case table, SRS, SDD, Testing document and final report outlines |
 
 The `config/`, `includes/`, `database/`, `logs/` and `tools/` folders have an `.htaccess` file so the browser cannot open them.
 
@@ -242,6 +243,15 @@ If someone changed `database/schema.sql` or `seed.sql`, import both files again.
 3. The reviewer pulls your branch, tests it, and approves it or asks for changes.
 4. After approval press **Merge pull request** on GitHub.
 5. Everyone then pulls `main` (see above).
+
+### Protection of `main`
+
+`main` only changes through a pull request with one approval. The repository owner sets this once on
+GitHub: **Settings > Rules > Rulesets > New ruleset > New branch ruleset**, name `protect main`,
+Enforcement **Active**, Target branches **Add target > Include default branch**, tick
+**Restrict deletions**, **Require a pull request before merging** (Required approvals: 1) and
+**Block force pushes**, then **Create**. (On a private repository this needs GitHub Pro, which is free
+with the GitHub Student Developer Pack. Without it, the rule above is a team agreement.)
 
 ### Rules
 

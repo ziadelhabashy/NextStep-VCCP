@@ -48,7 +48,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 }
 
-$flashes = take_flashes();
 $choices = [
     1 => 'Strongly disagree',
     2 => 'Disagree',
@@ -56,39 +55,11 @@ $choices = [
     4 => 'Agree',
     5 => 'Strongly agree',
 ];
+
+$pageTitle = 'Free career test';
+require __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free career test | NextStep</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-<header class="site-header">
   <div class="wrap">
-    <a href="index.php" class="brand">
-      <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
-      <span>NextStep</span>
-    </a>
-    <button class="nav-toggle">Menu</button>
-    <nav class="nav" id="main-nav">
-      <a href="index.php">Home</a>
-      <a href="free-test.php" class="active">Free test</a>
-      <a href="login.php">Log in</a>
-      <a href="register.php">Create a free account</a>
-    </nav>
-  </div>
-</header>
-<main class="page">
-  <div class="wrap">
-    <?php foreach ($flashes as $f): ?>
-      <div class="alert alert-<?= e($f['type']) ?>"><?= e($f['message']) ?></div>
-    <?php endforeach; ?>
 
     <div class="page-head">
       <div>
@@ -145,7 +116,4 @@ $choices = [
       </form>
     <?php endif; ?>
   </div>
-</main>
-<script src="assets/js/main.js"></script>
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>

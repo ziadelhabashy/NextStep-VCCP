@@ -7,6 +7,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/assessment.php';
+require_once __DIR__ . '/includes/bookings.php';
+require_once __DIR__ . '/includes/messages.php';
 
 $user = require_role('student');
 $studentId = (int) $user['id'];
@@ -133,31 +135,13 @@ $profile = $profileStmt->fetch() ?: [
     'cv_path'         => null,
 ];
 
-// Next 3 upcoming sessions (uses bookings_for_user() if Youssef has defined it)
-if (function_exists('bookings_for_user')) {
-    $allBookings = bookings_for_user($user, 'upcoming');
-    $upcomingSessions = array_slice(
-        array_values(array_filter($allBookings, static fn(array $b): bool => in_array((string) ($b['status'] ?? ''), ['pending', 'confirmed'], true))),
-        0,
-        3
-    );
-} else {
-    $upcomingStmt = $pdo->prepare(
-        "SELECT b.id, b.topic, b.status, s.start_time, u.full_name AS other_name
-         FROM bookings b
-         JOIN availability_slots s ON s.id = b.slot_id
-         JOIN users u ON u.id = b.counselor_id
-         WHERE b.student_id = ? AND b.status IN ('pending', 'confirmed')
-         ORDER BY s.start_time ASC
-         LIMIT 3"
-    );
-    $upcomingStmt->execute([$studentId]);
-    $upcomingSessions = $upcomingStmt->fetchAll();
-}
+// Upcoming sessions: pending or confirmed, not yet over (Youssef's bookings_for_user()).
+// The stat shows how many there are; the list shows the next 3.
+$allUpcoming = bookings_for_user($user, 'upcoming');
+$upcomingCount = count($allUpcoming);
+$upcomingSessions = array_slice($allUpcoming, 0, 3);
 
-$unreadStmt = $pdo->prepare('SELECT COUNT(*) FROM messages WHERE receiver_id = ? AND is_read = 0');
-$unreadStmt->execute([$studentId]);
-$unreadCount = (int) $unreadStmt->fetchColumn();
+$unreadCount = unread_count($studentId);
 
 $latestResultStmt = $pdo->prepare(
     'SELECT id, top_codes, taken_at
@@ -181,43 +165,11 @@ $topCounselorsStmt = $pdo->query(
 );
 $topCounselors = $topCounselorsStmt->fetchAll();
 
-$flashes = take_flashes();
+
+$pageTitle = 'Dashboard';
+require __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard | NextStep</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-<header class="site-header">
   <div class="wrap">
-    <a href="student-dashboard.php" class="brand">
-      <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
-      <span>NextStep</span>
-    </a>
-    <button class="nav-toggle">Menu</button>
-    <nav class="nav" id="main-nav">
-      <a href="student-dashboard.php" class="active">Dashboard</a>
-      <a href="assessment.php">Assessment</a>
-      <a href="counselors.php">Counselors</a>
-      <a href="bookings.php">My bookings</a>
-      <a href="messages.php">Messages<?php if ($unreadCount > 0): ?><span class="badge-count"><?= e($unreadCount) ?></span><?php endif; ?></a>
-      <a href="resources.php">Resources</a>
-      <a href="logout.php">Log out</a>
-    </nav>
-  </div>
-</header>
-<main class="page">
-  <div class="wrap">
-    <?php foreach ($flashes as $f): ?>
-      <div class="alert alert-<?= e($f['type']) ?>"><?= e($f['message']) ?></div>
-    <?php endforeach; ?>
 
     <div class="page-head">
       <div><p class="muted" style="margin:0">Student</p><h1 data-user-name data-role="student"><?= e($user['full_name']) ?></h1></div>
@@ -225,7 +177,7 @@ $flashes = take_flashes();
     </div>
 
     <div class="grid-3" style="margin-bottom:24px">
-      <div class="panel stat"><strong><?= e(count($upcomingSessions)) ?></strong>Upcoming sessions</div>
+      <div class="panel stat"><strong><?= e($upcomingCount) ?></strong>Upcoming session<?= $upcomingCount === 1 ? '' : 's' ?></div>
       <div class="panel stat mustard"><strong data-holland-code><?= e($latestResult ? $latestResult['top_codes'] : '---') ?></strong>Your interest code</div>
       <div class="panel stat ink"><strong><?= e($unreadCount) ?></strong>Unread message<?= $unreadCount === 1 ? '' : 's' ?></div>
     </div>
@@ -251,7 +203,7 @@ $flashes = take_flashes();
               <?php endforeach; ?>
             </ul>
           <?php else: ?>
-            <p class="muted small">No upcoming sessions yet.</p>
+            <p class="muted small">You have no upcoming sessions. Book one with a counselor to talk about your results.</p>
             <a href="counselors.php" class="btn btn-outline btn-sm">Find a counselor</a>
           <?php endif; ?>
         </section>
@@ -271,7 +223,7 @@ $flashes = take_flashes();
               <?php endforeach; ?>
             </ul>
           <?php else: ?>
-            <p class="muted small">No recommendations yet.</p>
+            <p class="muted small">No recommendations yet. Your counselor's advice appears here after a completed session.</p>
             <a href="bookings.php" class="btn btn-outline btn-sm">View your sessions</a>
           <?php endif; ?>
         </section>
@@ -286,8 +238,12 @@ $flashes = take_flashes();
                     <strong><?= e($c['full_name']) ?></strong>
                     <div class="meta">
                       <?php if (!empty($c['title'])): ?><?= e($c['title']) ?> · <?php endif; ?>
-                      <span class="stars"><?= e(stars((float) ($c['avg_rating'] ?? 0))) ?></span>
-                      (<?= e(number_format((float) ($c['avg_rating'] ?? 0), 1)) ?>)
+                      <?php if ((int) ($c['review_count'] ?? 0) > 0): ?>
+                        <span class="stars"><?= e(stars((float) $c['avg_rating'])) ?></span>
+                        <?= e(number_format((float) $c['avg_rating'], 1)) ?> (<?= e((int) $c['review_count']) ?> review<?= (int) $c['review_count'] === 1 ? '' : 's' ?>)
+                      <?php else: ?>
+                        No reviews yet
+                      <?php endif; ?>
                     </div>
                   </div>
                   <a href="counselor.php?id=<?= e((int) $c['id']) ?>" class="btn btn-outline btn-sm">View profile</a>
@@ -295,7 +251,7 @@ $flashes = take_flashes();
               <?php endforeach; ?>
             </ul>
           <?php else: ?>
-            <p class="muted small">No counselors available yet.</p>
+            <p class="muted small">No counselors available yet. Please check again later.</p>
           <?php endif; ?>
         </section>
       </div>
@@ -306,10 +262,11 @@ $flashes = take_flashes();
           <?php if ($latestResult): ?>
             <p class="muted small">Taken on <?= e(format_datetime((string) $latestResult['taken_at'], 'D j M')) ?></p>
             <p>Your interest code: <strong><?= e($latestResult['top_codes']) ?></strong></p>
+            <p class="small muted"><?= e(implode(', ', array_map(static fn(string $l): string => HOLLAND_NAMES[$l] ?? $l, str_split((string) $latestResult['top_codes'])))) ?></p>
             <a href="results.php?id=<?= e((int) $latestResult['id']) ?>" class="btn btn-outline btn-sm">See full results</a>
             <a href="assessment.php" class="btn btn-ghost btn-sm">Retake</a>
           <?php else: ?>
-            <p class="muted small">No assessment result yet.</p>
+            <p class="muted small">You have not taken the assessment yet. It takes about 10 minutes and gives you your interest code.</p>
             <a href="assessment.php" class="btn btn-primary btn-sm">Take assessment</a>
           <?php endif; ?>
         </section>
@@ -356,7 +313,4 @@ $flashes = take_flashes();
       </aside>
     </div>
   </div>
-</main>
-<script src="assets/js/main.js"></script>
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>
