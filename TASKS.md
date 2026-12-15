@@ -54,11 +54,11 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 - [x] **Z3** `includes/functions.php`: safe cookies, 30-minute timeout, status read every request, CSRF, `require_role`, `e()`, flash types
 - [x] **Z4** `register.php`: server checks, errors next to fields, transaction, duplicate email, student logs in, counselor waits
 - [x] **Z5** `login.php` and `logout.php`: same message for wrong email or password, pending and inactive messages, `session_regenerate_id`
-- [ ] **Z6** Role restriction on every page: access matrix, check every page and action file, checklist
+- [x] **Z6** Role restriction on every page: access matrix, check every page and action file, checklist (see `docs/security.md`)
 - [x] **Z7** Password reset and change password: `forgot-password.php`, `reset-password.php`, `change-password.php`
 - [x] **Z8** Clean `main.js`: remove demo login and free-test flag, keep form checks, nav, tabs, dates, toast, filters, chat
 - [x] **Z9** Free test to account: call `save_free_test()` after student register and login
-- [ ] **Z10** Security check of the whole project (Stage 3)
+- [x] **Z10** Security check of the whole project (Stage 3) (see `docs/security.md`)
 
 ### Test cases
 - [x] TC-Z01 Register a valid student, hash starts with `$2y$`
@@ -66,8 +66,7 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 - [x] TC-Z03 Email `abc@`
 - [x] TC-Z04 7-character password
 - [x] TC-Z05 Two different passwords
-- [ ] TC-Z06 Arabic name shown correctly
-  - Done so far: the Arabic name is saved and read back correctly; still to check on the admin users table (M6).
+- [x] TC-Z06 Arabic name shown correctly
 - [x] TC-Z07 Counselor registers, login refused (pending)
 - [x] TC-Z08 Each role lands on its own dashboard
 - [x] TC-Z09 Wrong password and unknown email give the same message
@@ -78,8 +77,7 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 - [x] TC-Z14 Reset link used twice, expired link, unknown email
 - [x] TC-Z15 Change password with a wrong current password
 - [x] TC-Z16 `' OR '1'='1` in the login email
-- [ ] TC-Z17 `<script>` as a name shown as text
-  - Done so far: the name is shown as text on the register page; still to check on the admin users table (M6).
+- [x] TC-Z17 `<script>` as a name shown as text
 - [x] TC-Z18 POST to `register.php` without CSRF token, 403
 
 ### Documents

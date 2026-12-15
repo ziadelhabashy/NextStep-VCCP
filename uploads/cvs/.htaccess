@@ -1,5 +1,5 @@
+# CVs are personal data (NFR-05). They are only downloaded through cv.php,
+# which checks who is asking, so nobody may open these files directly.
 Options -Indexes
-<FilesMatch "\.(php|phtml|php3|php4|php5|php7|php8|phar|exe|sh|bat|cmd|pl|py|cgi)$">
-    Require all denied
-</FilesMatch>
+Require all denied
 php_flag engine off

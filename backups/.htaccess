@@ -1,0 +1,3 @@
+# Database backups (tools/backup.php) hold every table, password hashes
+# included. Nobody may open files in this folder from the browser.
+Require all denied

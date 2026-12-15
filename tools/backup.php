@@ -29,6 +29,11 @@ if (!is_dir($backupDir) && !mkdir($backupDir, 0775, true)) {
     fwrite(STDERR, "Could not create the backups folder\n");
     exit(1);
 }
+// The backups hold the whole database, so the folder must stay closed to the
+// browser even if its .htaccess was deleted (task Z10).
+if (!is_file($backupDir . '/.htaccess')) {
+    file_put_contents($backupDir . '/.htaccess', "Require all denied\n");
+}
 
 // mysqldump comes with XAMPP. Set NEXTSTEP_MYSQLDUMP if it is somewhere else.
 $mysqldump = getenv('NEXTSTEP_MYSQLDUMP')
