@@ -1,0 +1,10 @@
+# NextStep: rules for the whole site (Apache / XAMPP). Task Z10.
+#
+# 1. No folder listings: opening a folder without an index page gives 403
+#    instead of a list of its files (for example assets/img/ or backups/).
+Options -Indexes
+
+# 2. Hidden files and folders (.git, .gitignore, .env ...) are never served.
+#    If the project was cloned straight into htdocs, this stops anyone from
+#    downloading the Git history.
+RedirectMatch 404 "(^|/)\."

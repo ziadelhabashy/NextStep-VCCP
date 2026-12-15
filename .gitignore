@@ -10,8 +10,9 @@
 !/logs/.gitkeep
 !/logs/.htaccess
 
-# Database backups made by tools/backup.php
-/backups/
+# Database backups made by tools/backup.php: keep the folder's .htaccess, never the files.
+/backups/*
+!/backups/.htaccess
 
 # Google API secrets (meeting links)
 /config/google.php
