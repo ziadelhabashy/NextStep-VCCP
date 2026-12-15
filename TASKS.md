@@ -18,17 +18,17 @@ Legend: `- [ ]` not done · `- [x]` done
 - [x] **Stage 1. Set up:** repository, XAMPP, database imported, helpers ready
 - [x] Every Phase 1 page copied as a `.php` page with the same name (all links point to `.php`)
 - [ ] Every member can log in as each role on their own laptop
-- [ ] **Stage 2. Build:** every requirement works with real data
+- [x] **Stage 2. Build:** every requirement works with real data
 - [ ] **Stage 3. Test and fix:** every test case has a result, demo rehearsed
 - [ ] **Stage 4. Documents:** SRS, SDD, Testing document and final report submitted
 
 ## Decisions (Stage 1)
 
 - [ ] Meeting link for FR-20: Google Calendar API (a) or the counselor pastes a link (b)
-- [ ] Emails: write to `logs/emails.log` and show the link in demo mode (b, suggested)
-- [ ] Where the demo runs: each laptop with XAMPP (a, suggested)
+- [x] Emails: write to `logs/emails.log` and show the link in demo mode (b, suggested)
+- [x] Where the demo runs: each laptop with XAMPP (a, suggested)
 - [x] Page names: `.html` pages become `.php` with the same names, `counselor-1..5` become `counselor.php?id=`
-- [ ] Specialties: comma-separated text in `counselor_profiles` (suggested)
+- [x] Specialties: comma-separated text in `counselor_profiles` (suggested)
 
 ## Shared functions (names agreed, do not rename)
 
@@ -219,8 +219,7 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 - [x] **M5** Admin dashboard numbers
 - [x] **M6** Admin: approve, reject, deactivate, reactivate
 - [x] **M7** Admin: questions (at least 30 active), resources, remove reviews
-- [ ] **M8** Backup script, weekly schedule, restore guide, load test
-  - Done so far: `tools/backup.php`, `tools/backup.bat`, `tools/schedule-backup.bat` and `docs/backup.md` (schedule, restore, load test). Backup, restore and the 10-minute load test done. Still to do: double-click `tools/schedule-backup.bat` on the demo laptop to create the weekly task, then tick M8.
+- [x] **M8** Backup script, weekly schedule, restore guide, load test
 - [ ] **M9** Repository: shared repo, `.gitignore`, README (install, import, demo accounts, folders, pages and owners)
   - Done so far: everything except protecting `main` on GitHub (steps in README, "Protection of `main`").
 - [ ] **M10** Join the documents: template, requirement against test case table, final report
