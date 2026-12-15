@@ -94,48 +94,12 @@ foreach ($topLetters as $letter) {
     ];
 }
 
-$unreadStmt = $pdo->prepare('SELECT COUNT(*) FROM messages WHERE receiver_id = ? AND is_read = 0');
-$unreadStmt->execute([$studentId]);
-$unreadCount = (int) $unreadStmt->fetchColumn();
-
-$flashes = take_flashes();
 const SAFE_JSON_FLAGS = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+
+$pageTitle = 'Assessment results';
+require __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Assessment results | NextStep</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-<header class="site-header">
   <div class="wrap">
-    <a href="student-dashboard.php" class="brand">
-      <img src="assets/img/logo-icon.svg" alt="" width="40" height="40">
-      <span>NextStep</span>
-    </a>
-    <button class="nav-toggle">Menu</button>
-    <nav class="nav" id="main-nav">
-      <a href="student-dashboard.php">Dashboard</a>
-      <a href="assessment.php" class="active">Assessment</a>
-      <a href="counselors.php">Counselors</a>
-      <a href="bookings.php">My bookings</a>
-      <a href="messages.php">Messages<?php if ($unreadCount > 0): ?><span class="badge-count"><?= e($unreadCount) ?></span><?php endif; ?></a>
-      <a href="resources.php">Resources</a>
-      <a href="logout.php">Log out</a>
-    </nav>
-  </div>
-</header>
-<main class="page">
-  <div class="wrap">
-    <?php foreach ($flashes as $f): ?>
-      <div class="alert alert-<?= e($f['type']) ?>"><?= e($f['message']) ?></div>
-    <?php endforeach; ?>
 
     <?php if (!$result): ?>
       <div class="page-head">
@@ -219,7 +183,6 @@ const SAFE_JSON_FLAGS = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | J
       </section>
     <?php endif; ?>
   </div>
-</main>
 <script>
   window.RESULT_TYPES = {
     R: { name: "Realistic", fields: <?= json_encode(!empty($careerFieldsByCat['R']) ? $careerFieldsByCat['R'] : DEFAULT_CAREER_FIELDS['R'], SAFE_JSON_FLAGS) ?> },
@@ -237,6 +200,4 @@ const SAFE_JSON_FLAGS = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | J
       'top_categories' => $topCategoriesPayload,
   ] : null, SAFE_JSON_FLAGS) ?>;
 </script>
-<script src="assets/js/main.js"></script>
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>
