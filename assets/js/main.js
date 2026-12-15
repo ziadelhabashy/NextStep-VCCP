@@ -17,7 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initForms();
   initAssessment();
   initCounselorFilters();
-  initSlots();
   initDemoForms();
   initRowActions();
   initSlotForm();
@@ -173,29 +172,6 @@ function initCounselorFilters() {
     document.querySelector("#no-results").hidden = shown > 0;
   };
   [search, spec, rating].forEach(el => el.addEventListener("input", apply));
-}
-
-function initSlots() {
-  const wrap = document.querySelector("#slot-picker");
-  if (!wrap) return;
-  const btn = document.querySelector("#book-btn"), chosen = document.querySelector("#chosen-slot");
-  wrap.addEventListener("click", e => {
-    const slot = e.target.closest(".slot");
-    if (!slot || slot.disabled) return;
-    wrap.querySelectorAll(".slot").forEach(s => s.classList.remove("selected"));
-    slot.classList.add("selected");
-    chosen.textContent = `${slot.dataset.day}, ${slot.textContent}`;
-    btn.disabled = false;
-  });
-  document.querySelector("#booking-form").addEventListener("submit", e => {
-    e.preventDefault();
-    const sel = wrap.querySelector(".slot.selected");
-    if (!sel) return;
-    sel.disabled = true; sel.classList.remove("selected");
-    btn.disabled = true; chosen.textContent = "None";
-    document.querySelector("#booking-success").hidden = false;
-    toast("Booking requested. The counselor will confirm it.");
-  });
 }
 
 function initDemoForms() {
