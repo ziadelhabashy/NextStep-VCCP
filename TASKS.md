@@ -101,8 +101,7 @@ FR-07, FR-09 to FR-12, FR-22, NFR-04
 - [x] **Y4** Scoring and saving (`score_answers`, tie-break R I A S E C)
 - [x] **Y5** `results.php`: own results only, bars, career fields, past results
 - [x] **Y6** `free-test.php` and `save_free_test()`
-- [ ] **Y7** `latest_result_for_counselor()`
-  - Done so far: the function is on `main`; check it when Khaled's counselor pages use it (TC-Y15).
+- [x] **Y7** `latest_result_for_counselor()`
 - [x] **Y8** `recommendations_for_student()` (never the private notes)
 - [ ] **Y9** Student dashboard: next sessions, latest result, recommendations, top counselors, empty states
   - Done so far: next sessions, latest result and recommendations are shown; top counselors and empty states still to check, and the 4 pages still need the shared header and footer.
@@ -122,8 +121,8 @@ FR-07, FR-09 to FR-12, FR-22, NFR-04
 - [x] TC-Y12 Two attempts listed, newest first
 - [x] TC-Y13 Free test, sign up, result saved
 - [x] TC-Y14 Another student's result id gives 403
-- [ ] TC-Y15 Counselor sees results only with a booking
-- [ ] TC-Y16 Private note never in the student's page source
+- [x] TC-Y15 Counselor sees results only with a booking
+- [x] TC-Y16 Private note never in the student's page source
 
 ### Documents
 - [ ] SDD: scoring flowchart and tie-break, free test sequence diagram, ER diagram of assessment tables, upload design
@@ -137,33 +136,32 @@ FR-07, FR-09 to FR-12, FR-22, NFR-04
 FR-08, FR-14 to FR-17, FR-20 (link), FR-21, NFR-10
 
 ### Tasks
-- [ ] **K1** Counselor profile editor in `counselor-dashboard.php`
-- [ ] **K2** `counselor.php?id=` (replaces `counselor-1..5.html`), reviews, free slots, booking form
-  - Done so far: `counselor.php` created, `counselor-1..5.html` deleted, list links use `counselor.php?id=3..7`. Still to do: load the counselor from the database.
-- [ ] **K3** Slots: add (future only, no duplicates), list, remove (not booked, own only)
-- [ ] **K4** `book.php`: transaction with locked row, no double booking
-- [ ] **K5** `booking-action.php`: accept and decline
-- [ ] **K6** Meeting link (decision a or b), unique per booking
-- [ ] **K7** `notes-save.php`: only after the start time, booking becomes completed
-- [ ] **K8** Counselor dashboard: requests, upcoming, needs notes, past, student results
+- [x] **K1** Counselor profile editor in `counselor-dashboard.php`
+- [x] **K2** `counselor.php?id=` (replaces `counselor-1..5.html`), reviews, free slots, booking form
+- [x] **K3** Slots: add (future only, no duplicates), list, remove (not booked, own only)
+- [x] **K4** `book.php`: transaction with locked row, no double booking
+- [x] **K5** `booking-action.php`: accept and decline
+- [x] **K6** Meeting link (decision a or b), unique per booking
+- [x] **K7** `notes-save.php`: only after the start time, booking becomes completed
+- [x] **K8** Counselor dashboard: requests, upcoming, needs notes, past, student results
 
 ### Test cases
-- [ ] TC-K01 Profile change shown on `counselor.php`
-- [ ] TC-K02 2000-character bio and 8 specialties refused
-- [ ] TC-K03 Unknown id and pending counselor give not found
-- [ ] TC-K04 Slot in the past refused
-- [ ] TC-K05 Same slot twice refused
-- [ ] TC-K06 Remove a booked slot or another counselor's slot refused
-- [ ] TC-K07 Two bookings of one slot at once: one wins
-- [ ] TC-K08 Failure halfway leaves nothing saved
-- [ ] TC-K09 Accept gives Confirmed and a meeting link
-- [ ] TC-K10 Decline frees the slot
-- [ ] TC-K11 Accept another counselor's booking, 403
-- [ ] TC-K12 Accept twice quickly, second ignored
-- [ ] TC-K13 Notes before the start time refused
-- [ ] TC-K14 Notes after the start time, completed, student sees recommendations
-- [ ] TC-K15 Two confirmed bookings have different links
-- [ ] TC-K16 Results only for the counselor's own students
+- [x] TC-K01 Profile change shown on `counselor.php`
+- [x] TC-K02 2000-character bio and 8 specialties refused
+- [x] TC-K03 Unknown id and pending counselor give not found
+- [x] TC-K04 Slot in the past refused
+- [x] TC-K05 Same slot twice refused
+- [x] TC-K06 Remove a booked slot or another counselor's slot refused
+- [x] TC-K07 Two bookings of one slot at once: one wins
+- [x] TC-K08 Failure halfway leaves nothing saved
+- [x] TC-K09 Accept gives Confirmed and a meeting link
+- [x] TC-K10 Decline frees the slot
+- [x] TC-K11 Accept another counselor's booking, 403
+- [x] TC-K12 Accept twice quickly, second ignored
+- [x] TC-K13 Notes before the start time refused
+- [x] TC-K14 Notes after the start time, completed, student sees recommendations
+- [x] TC-K15 Two confirmed bookings have different links
+- [x] TC-K16 Results only for the counselor's own students
 
 ### Documents
 - [ ] SDD: booking status diagram, booking and accept sequence diagrams, ER diagram, double-booking design
@@ -221,8 +219,7 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
   - Done so far: `includes/header.php` and `includes/footer.php` are used by every page except Yassin's four (assessment, results, student-dashboard, free-test), which he switches on his branch to avoid merge conflicts.
 - [x] **M2** `index.php`: top 3 counselors, no sign-up buttons for logged-in users
 - [x] **M3** Resources: `find_resources()` (`get_resources` is a built-in PHP name), `resources.php`, `counselor-resources.php`
-- [ ] **M4** `docs/messages.md` and every action ends with a flash message
-  - Done so far: `docs/messages.md` lists every action. Checked: admin, account, cancel, message and review messages (they show since Youssef's pages use the shared header). Still to check: Khaled's booking, accept, decline, slot and notes actions.
+- [x] **M4** `docs/messages.md` and every action ends with a flash message
 - [x] **M5** Admin dashboard numbers
 - [x] **M6** Admin: approve, reject, deactivate, reactivate
 - [x] **M7** Admin: questions (at least 30 active), resources, remove reviews
@@ -238,8 +235,7 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 - [x] TC-M03 Guest sees sign-up buttons, student does not
 - [x] TC-M04 Published resource appears under its category
 - [x] TC-M05 Search finds a word inside the content
-- [ ] TC-M06 Every action in `docs/messages.md` shows the right message
-  - Done so far: admin, account, cancel, message and review messages checked; the rest when Khaled's actions exist.
+- [x] TC-M06 Every action in `docs/messages.md` shows the right message
 - [x] TC-M07 Approved counselor can log in and appears in search
 - [x] TC-M08 Rejected counselor can not log in
 - [x] TC-M09 Deactivated student logged out at the next click
