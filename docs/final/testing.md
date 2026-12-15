@@ -79,14 +79,15 @@ results in the full table format from `template.md`.
 | TC-K06 | Remove a booked slot or another counselor's slot refused | Passed |
 | TC-K07 | Two bookings of one slot at once: one wins | Passed |
 | TC-K08 | Failure halfway leaves nothing saved | Passed |
-| TC-K09 | Accept gives Confirmed and a meeting link | Passed |
+| TC-K09 | Accept with a pasted link gives Confirmed and the student sees the link | Passed |
 | TC-K10 | Decline frees the slot | Passed |
 | TC-K11 | Accept another counselor's booking, 403 | Passed |
 | TC-K12 | Accept twice quickly, second ignored | Passed |
 | TC-K13 | Notes before the start time refused | Passed |
 | TC-K14 | Notes after the start time, completed, student sees recommendations | Passed |
-| TC-K15 | Two confirmed bookings have different links | Passed |
+| TC-K15 | Two confirmed bookings have different links (pasting a link already used is refused) | Passed |
 | TC-K16 | Results only for the counselor's own students | Passed |
+| TC-K17 | Accept with an empty, non-https or invalid link refused | Passed |
 
 > TODO (Khaled): full table with steps, data and actual results.
 

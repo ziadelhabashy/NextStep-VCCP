@@ -29,7 +29,7 @@ FR-37). Fill "Result" from the Testing document.
 | FR-17 | Counselor accepts or declines a booking | Khaled | TC-K09, TC-K10, TC-K11, TC-K12 | |
 | FR-18 | My bookings page | Youssef | TC-J07 | |
 | FR-19 | Cancel a booking (24-hour rule) | Youssef | TC-J08, TC-J09 | |
-| FR-20 | Meeting link and join button | Khaled, Youssef | TC-K09, TC-K15, TC-J10, TC-J11 | |
+| FR-20 | Meeting link (pasted by the counselor) and join button | Khaled, Youssef | TC-K09, TC-K15, TC-K17, TC-J10, TC-J11 | |
 | FR-21 | Session notes after the session | Khaled | TC-K13, TC-K14 | |
 | FR-22 | Student sees the counselor's recommendations | Yassin | TC-K14, TC-Y16 | |
 | FR-23 | Send and read messages | Youssef | TC-J12, TC-J13 | |

@@ -24,7 +24,7 @@ Legend: `- [ ]` not done · `- [x]` done
 
 ## Decisions (Stage 1)
 
-- [ ] Meeting link for FR-20: Google Calendar API (a) or the counselor pastes a link (b)
+- [x] Meeting link for FR-20: Google Calendar API (a) or the counselor pastes a link (b) → **(b)**: the counselor pastes a https link when accepting and can change it on the dashboard
 - [ ] Emails: write to `logs/emails.log` and show the link in demo mode (b, suggested)
 - [ ] Where the demo runs: each laptop with XAMPP (a, suggested)
 - [x] Page names: `.html` pages become `.php` with the same names, `counselor-1..5` become `counselor.php?id=`
@@ -138,7 +138,7 @@ FR-08, FR-14 to FR-17, FR-20 (link), FR-21, NFR-10
 - [x] **K3** Slots: add (future only, no duplicates), list, remove (not booked, own only)
 - [x] **K4** `book.php`: transaction with locked row, no double booking
 - [x] **K5** `booking-action.php`: accept and decline
-- [x] **K6** Meeting link (decision a or b), unique per booking
+- [x] **K6** Meeting link (decision b: counselor pastes it), unique per booking
 - [x] **K7** `notes-save.php`: only after the start time, booking becomes completed
 - [x] **K8** Counselor dashboard: requests, upcoming, needs notes, past, student results
 
@@ -151,18 +151,19 @@ FR-08, FR-14 to FR-17, FR-20 (link), FR-21, NFR-10
 - [x] TC-K06 Remove a booked slot or another counselor's slot refused
 - [x] TC-K07 Two bookings of one slot at once: one wins
 - [x] TC-K08 Failure halfway leaves nothing saved
-- [x] TC-K09 Accept gives Confirmed and a meeting link
+- [x] TC-K09 Accept with a pasted link gives Confirmed and the student sees the link
 - [x] TC-K10 Decline frees the slot
 - [x] TC-K11 Accept another counselor's booking, 403
 - [x] TC-K12 Accept twice quickly, second ignored
 - [x] TC-K13 Notes before the start time refused
 - [x] TC-K14 Notes after the start time, completed, student sees recommendations
-- [x] TC-K15 Two confirmed bookings have different links
+- [x] TC-K15 Two confirmed bookings have different links (pasting a link already used is refused)
 - [x] TC-K16 Results only for the counselor's own students
+- [x] TC-K17 Accept with an empty, non-https or invalid link refused
 
 ### Documents
 - [ ] SDD: booking status diagram, booking and accept sequence diagrams, ER diagram, double-booking design
-- [ ] Testing: TC-K01 to TC-K16 with results, TC-K07 commands
+- [ ] Testing: TC-K01 to TC-K17 with results, TC-K07 commands
 - [ ] SRS: FR-20 wording if option b
 
 ---
