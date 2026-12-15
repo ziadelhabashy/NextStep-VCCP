@@ -40,8 +40,8 @@ Field errors (shown next to one field, not as a flash) use the same wording as `
 | Accept booking | booking-action.php | Booking confirmed. A meeting link was sent to the student. | This booking was already answered | ⬜ |
 | Decline booking | booking-action.php | Booking declined. The slot is free again. | This booking was already answered | ⬜ |
 | Cancel booking | booking-cancel.php | Booking cancelled. | This booking can no longer be cancelled | ⬜ |
-| Add slot | slot-action.php | Slot added. | Choose a date and time in the future. | ⬜ |
-| Remove slot | slot-action.php | Slot removed. | A booked slot can not be removed | ⬜ |
+| Add slot | counselor-dashboard.php | Slot added. | Choose a date and time in the future. | ⬜ |
+| Remove slot | counselor-dashboard.php | Slot removed. | A booked slot can not be removed | ⬜ |
 | Save notes | notes-save.php | Notes saved. The session is marked completed and the student can see your recommendations. | Write the recommendations for the student | ⬜ |
 | Send message | messages.php / counselor-messages.php | Message sent | Write a message first | ⬜ |
 | Review a session | review.php | Thanks, your review was posted. | You can only review a completed session once | ⬜ |

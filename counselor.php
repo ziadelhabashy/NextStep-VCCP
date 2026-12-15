@@ -1,4 +1,3 @@
-
 <?php
 /*
   File:   counselor.php

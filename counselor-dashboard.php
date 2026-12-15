@@ -444,4 +444,30 @@ require __DIR__ . '/includes/header.php';
               <?= csrf_field() ?>
               <input type="hidden" name="form_action" value="save_profile">
               <div class="field">
-                <label for="title">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" maxlength="120" value="<?= e($profile['title'] ?? '') ?>">
+              </div>
+              <div class="field">
+                <label for="bio">Bio</label>
+                <textarea id="bio" name="bio" rows="5" maxlength="1500"><?= e($profile['bio'] ?? '') ?></textarea>
+              </div>
+              <div class="field">
+                <label for="specialties">Specialties (comma separated, at most 6)</label>
+                <input type="text" id="specialties" name="specialties" value="<?= e($profile['specialties'] ?? '') ?>">
+              </div>
+              <div class="field">
+                <label for="experience_years">Years of experience</label>
+                <input type="number" id="experience_years" name="experience_years" min="0" max="60" value="<?= e((int) ($profile['experience_years'] ?? 0)) ?>">
+              </div>
+              <div class="field">
+                <label for="qualifications">Qualifications</label>
+                <input type="text" id="qualifications" name="qualifications" maxlength="255" value="<?= e($profile['qualifications'] ?? '') ?>">
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Save profile</button>
+            </form>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+<?php require __DIR__ . '/includes/footer.php'; ?>
