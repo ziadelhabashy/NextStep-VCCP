@@ -89,3 +89,35 @@ function can_join(array $booking): bool
 
     return $delta >= -600 && $delta <= 3600;
 }
+
+/**
+ * FR-20 (option b): the counselor pastes the meeting link.
+ * Returns the cleaned link, or null with $error set when it is not acceptable.
+ */
+function clean_meeting_link(string $raw, ?string &$error = null): ?string
+{
+    $link = trim($raw);
+    $error = null;
+
+    if ($link === '') {
+        $error = 'Paste the meeting link (for example a Google Meet, Zoom or Teams link).';
+    } elseif (strlen($link) > 255) {
+        $error = 'The meeting link is too long (255 characters at most).';
+    } elseif (preg_match('/\s/', $link) || !filter_var($link, FILTER_VALIDATE_URL)) {
+        $error = 'The meeting link is not a valid web address.';
+    } elseif (strtolower((string) parse_url($link, PHP_URL_SCHEME)) !== 'https') {
+        $error = 'The meeting link must start with https://';
+    } elseif (parse_url($link, PHP_URL_USER) !== null || parse_url($link, PHP_URL_PASS) !== null) {
+        $error = 'The meeting link must not contain a user name or password.';
+    } elseif (!preg_match('/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i', (string) parse_url($link, PHP_URL_HOST))) {
+        $error = 'The meeting link must use a normal domain name (like meet.google.com).';
+    }
+
+    return $error === null ? $link : null;
+}
+
+/** Short label for a meeting link, e.g. "meet.google.com". */
+function meeting_link_host(?string $link): string
+{
+    return strtolower((string) parse_url((string) $link, PHP_URL_HOST));
+}

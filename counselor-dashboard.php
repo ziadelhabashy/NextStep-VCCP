@@ -271,10 +271,13 @@ require __DIR__ . '/includes/header.php';
                     </div>
                   </div>
                   <div class="row-actions">
-                    <form method="post" action="booking-action.php" style="display:inline">
+                    <form method="post" action="booking-action.php" style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">
                       <?= csrf_field() ?>
                       <input type="hidden" name="booking_id" value="<?= e((int) $req['id']) ?>">
                       <input type="hidden" name="action" value="accept">
+                      <input type="url" aria-label="Meeting link" name="meeting_link" required maxlength="255"
+                             pattern="https://.+" placeholder="Paste meeting link (https://...)"
+                             title="A https:// link to your Google Meet, Zoom or Teams meeting" style="min-width:240px">
                       <button type="submit" class="btn btn-primary btn-sm">Accept</button>
                     </form>
                     <form method="post" action="booking-action.php" style="display:inline">
@@ -313,6 +316,16 @@ require __DIR__ . '/includes/header.php';
                         · <a href="cv.php?student=<?= e($sid) ?>">Download CV</a>
                       <?php endif; ?>
                     </div>
+                    <form method="post" action="booking-action.php" class="meta" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px">
+                      <?= csrf_field() ?>
+                      <input type="hidden" name="booking_id" value="<?= e((int) $up['id']) ?>">
+                      <input type="hidden" name="action" value="set_link">
+                      <label for="uplink-<?= e((int) $up['id']) ?>">Meeting link:</label>
+                      <input type="url" id="uplink-<?= e((int) $up['id']) ?>" name="meeting_link" required maxlength="255"
+                             pattern="https://.+" value="<?= e((string) ($up['meeting_link'] ?? '')) ?>"
+                             placeholder="Paste meeting link (https://...)" style="min-width:240px">
+                      <button type="submit" class="btn btn-outline btn-sm">Save link</button>
+                    </form>
                   </div>
                   <div class="row-actions">
                     <?php if (can_join($up)): ?>
