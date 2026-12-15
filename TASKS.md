@@ -164,9 +164,10 @@ FR-08, FR-14 to FR-17, FR-20 (link), FR-21, NFR-10
 - [x] TC-K16 Results only for the counselor's own students
 
 ### Documents
-- [ ] SDD: booking status diagram, booking and accept sequence diagrams, ER diagram, double-booking design
-- [ ] Testing: TC-K01 to TC-K16 with results, TC-K07 commands
+- [x] SDD: booking status diagram, booking and accept sequence diagrams, ER diagram, double-booking design (`docs/sdd-booking.md`)
+- [x] Testing: TC-K01 to TC-K16 with results, TC-K07 commands (`docs/testing-booking.md`)
 - [ ] SRS: FR-20 wording if option b
+  - Done so far: waiting on the FR-20 decision. The code makes a Meet-style link that opens no real call, which is neither (a) nor (b); see `docs/sdd-booking.md` section 7.
 
 ---
 
