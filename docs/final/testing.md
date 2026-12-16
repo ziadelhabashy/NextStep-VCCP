@@ -12,12 +12,12 @@
   TC-K12), performance tests (TC-Y11, TC-M16) and the backup and restore test (TC-M15).
 - **Pass rule:** a test passes when the actual result matches the expected result. A failed test gets
   a fix and is run again; both runs are written down.
-- **Format:** the test case table in `template.md`.
+- **Format:** each test case has an id, steps, expected result, actual result and pass or fail.
 
 ## 2. Test cases and results
 
 The ids and names below are from `TASKS.md`. "Passed" means the box is ticked there (or, for TC-Y11 and TC-M16, the results in `docs/performance.md` and `docs/backup.md`). Each owner fills in the steps, data, expected and actual
-results in the full table format from `template.md`.
+results in the same table format.
 
 ### 2.1 Ziad El-Habashy
 
