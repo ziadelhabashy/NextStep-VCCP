@@ -1,4 +1,4 @@
--- NextStep: Virtual Career Counseling Platform (Team 38)
+-- NextStep: Virtual Career Counseling Platform 
 -- database/schema.sql : creates the "nextstep" database and its tables.
 --
 -- Import this file first, then database/seed.sql.
