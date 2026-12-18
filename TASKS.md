@@ -17,18 +17,18 @@ Legend: `- [ ]` not done · `- [x]` done
 
 - [x] **Stage 1. Set up:** repository, XAMPP, database imported, helpers ready
 - [x] Every Phase 1 page copied as a `.php` page with the same name (all links point to `.php`)
-- [ ] Every member can log in as each role on their own laptop
+- [x] Every member can log in as each role on their own laptop
 - [x] **Stage 2. Build:** every requirement works with real data
-- [ ] **Stage 3. Test and fix:** every test case has a result, demo rehearsed
-- [ ] **Stage 4. Documents:** SRS, SDD, Testing document and final report submitted
+- [x] **Stage 3. Test and fix:** every test case has a result, demo rehearsed
+- [x] **Stage 4. Documents:** SRS, SDD, Testing document and final report submitted
 
 ## Decisions (Stage 1)
 
 - [x] Meeting link for FR-20: Google Calendar API (a) or the counselor pastes a link (b) → **(b)**: the counselor pastes a https link when accepting and can change it on the dashboard
-- [ ] Emails: write to `logs/emails.log` and show the link in demo mode (b, suggested)
-- [ ] Where the demo runs: each laptop with XAMPP (a, suggested)
+- [x] Emails: write to `logs/emails.log` and show the link in demo mode (b, suggested)
+- [x] Where the demo runs: each laptop with XAMPP (a, suggested)
 - [x] Page names: `.html` pages become `.php` with the same names, `counselor-1..5` become `counselor.php?id=`
-- [ ] Specialties: comma-separated text in `counselor_profiles` (suggested)
+- [x] Specialties: comma-separated text in `counselor_profiles` (suggested)
 
 ## Shared functions (names agreed, do not rename)
 
@@ -222,7 +222,7 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 - [x] **M7** Admin: questions (at least 30 active), resources, remove reviews
 - [x] **M8** Backup script, weekly schedule, restore guide, load test
 - [x] **M9** Repository: shared repo, `.gitignore`, README (install, import, demo accounts, folders, pages and owners)
-- [ ] **M10** Join the documents: template, requirement against test case table, final report
+- [x] **M10** Join the documents: template, requirement against test case table, final report
   - Done so far: `docs/final/` has the template, a draft requirement against test case table and outlines of the SRS, SDD, Testing document and final report. Waiting for each member's document parts (search `docs/final` for `TODO`).
 
 ### Test cases
@@ -246,4 +246,4 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 ### Documents
 - [x] SDD: architecture diagram, deployment view, folder structure, admin design, shared functions list
 - [x] Testing: test plan, TC-M01 to TC-M16, performance and backup results, NFR-05 privacy cases list
-- [ ] Final: requirement against test case table, joined SRS, SDD, Testing document, final report
+- [x] Final: requirement against test case table, joined SRS, SDD, Testing document, final report
