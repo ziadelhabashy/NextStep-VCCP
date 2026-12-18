@@ -3,9 +3,11 @@
 
 require_once __DIR__ . '/includes/functions.php';
 
+// any logged-in user can change their password
 $user = require_role('student', 'counselor', 'admin');
 $fieldErrors = [];
 
+// the form was sent
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     verify_csrf();
 
@@ -13,10 +15,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $password = (string) ($_POST['password'] ?? '');
     $confirm  = (string) ($_POST['confirm_password'] ?? '');
 
+    // get the current password hash to compare with
     $stmt = $pdo->prepare('SELECT password_hash FROM users WHERE id = ?');
     $stmt->execute([(int) $user['id']]);
     $hash = (string) $stmt->fetchColumn();
 
+    // check the current password and the new one
     if ($current === '') {
         $fieldErrors['current_password'] = 'Enter your current password.';
     } elseif (!password_verify($current, $hash)) {
@@ -33,6 +37,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $fieldErrors['confirm_password'] = "Passwords don't match.";
     }
 
+    // save the new password and delete old reset links
     if (!$fieldErrors) {
         $pdo->beginTransaction();
         $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')
@@ -43,6 +48,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
         session_regenerate_id(true);
         flash('success', 'Your password has been changed');
+        // back to the dashboard
         redirect(dashboard_for($user['role']));
     }
 }

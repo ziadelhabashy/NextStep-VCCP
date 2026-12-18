@@ -4,6 +4,7 @@
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/bookings.php';
 require_once __DIR__ . '/includes/messages.php';
+// only students see this page
 $user = require_role('student');
 $upcoming = bookings_for_user($user, 'upcoming');
 $past = bookings_for_user($user, 'past');

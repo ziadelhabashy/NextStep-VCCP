@@ -5,6 +5,7 @@ require_once __DIR__ . '/includes/functions.php';
 
 $viewer = current_user();
 
+// the three best-rated active counselors for the home page
 $stmt = $pdo->prepare(
     "SELECT u.id, u.full_name, cp.title, cp.experience_years, cp.specialties,
             cp.avg_rating, cp.review_count

@@ -15,17 +15,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     verify_csrf();
     $formAction = (string) ($_POST['form_action'] ?? '');
 
+    // add a new free slot
     if ($formAction === 'add_slot') {
         $date    = trim((string) ($_POST['slot_date'] ?? ''));
         $rawTime = trim((string) ($_POST['slot_time'] ?? ''));
         $time    = strlen($rawTime) >= 5 ? substr($rawTime, 0, 5) : $rawTime;
 
+        // the slot must be in the future
         $dt = DateTime::createFromFormat('Y-m-d H:i', $date . ' ' . $time, $tz);
         if (!$dt || $dt <= $now) {
             flash('error', 'Choose a date and time in the future.');
             redirect('counselor-dashboard.php?tab=availability#manage');
         }
 
+        // save the slot (the same time twice is refused by the database)
         try {
             $stmt = $pdo->prepare(
                 'INSERT INTO availability_slots (counselor_id, start_time, is_booked) VALUES (?, ?, 0)'
@@ -43,6 +46,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         redirect('counselor-dashboard.php?tab=availability#manage');
     }
 
+    // remove a free slot (only if nobody booked it)
     if ($formAction === 'remove_slot') {
         $slotId = (int) ($_POST['slot_id'] ?? 0);
         $stmt = $pdo->prepare(
@@ -58,6 +62,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         redirect('counselor-dashboard.php?tab=availability#manage');
     }
 
+    // save the profile form
     if ($formAction === 'save_profile') {
         $title          = trim((string) ($_POST['title'] ?? ''));
         $bio            = trim((string) ($_POST['bio'] ?? ''));
@@ -66,6 +71,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $qualifications = trim((string) ($_POST['qualifications'] ?? ''));
         $backUrl        = 'counselor-dashboard.php?tab=profile#manage';
 
+        // check the length of each field
         if (mb_strlen($title, 'UTF-8') > 120) {
             flash('error', 'Title must be 120 characters or fewer.');
             redirect($backUrl);
@@ -85,6 +91,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
         $cleanSpecs = [];
         $seenLower  = [];
+        // clean the specialties list: trim, no duplicates, at most 6
         foreach (explode(',', $rawSpecialties) as $part) {
             $item = trim($part);
             if ($item === '') {
@@ -106,6 +113,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         }
 
         $specialtiesStr = implode(',', $cleanSpecs);
+        // save the profile
         $stmt = $pdo->prepare(
             'INSERT INTO counselor_profiles (user_id, title, bio, specialties, experience_years, qualifications)
              VALUES (?, ?, ?, ?, ?, ?)
@@ -158,6 +166,7 @@ $needsNotes       = [];
 $pastSessions     = [];
 $next7Count       = 0;
 
+// put each booking in the right list: requests, upcoming, needs notes or past
 foreach ($allBookings as $b) {
     $status = (string) $b['status'];
     $start  = new DateTime((string) $b['start_time'], $tz);
@@ -206,6 +215,7 @@ if ($allStudentIds) {
 }
 
 // Counselor's future availability slots
+// the counselor's free slots in the future
 $slotStmt = $pdo->prepare(
     'SELECT id, start_time, is_booked
        FROM availability_slots
@@ -215,6 +225,7 @@ $slotStmt = $pdo->prepare(
 $slotStmt->execute([$counselorId, $now->format('Y-m-d H:i:s')]);
 $mySlots = $slotStmt->fetchAll();
 
+// short text with a student's assessment result for the requests list
 function format_student_assessment(?array $res): string
 {
     if (!$res) {

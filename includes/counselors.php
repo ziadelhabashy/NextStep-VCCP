@@ -5,10 +5,12 @@
 function find_counselors(string $q = '', string $specialty = '', float $minRating = 0): array
 {
     $pdo = db();
+    // build the WHERE part step by step
     $where = ["u.role = 'counselor'", "u.status = 'active'"];
     $params = [];
 
     $q = trim($q);
+    // search text (the ! escapes % and _ typed by the user)
     if ($q !== '') {
         $where[] = "(u.full_name LIKE ? ESCAPE '!' OR cp.title LIKE ? ESCAPE '!' OR cp.bio LIKE ? ESCAPE '!' OR cp.specialties LIKE ? ESCAPE '!')";
         $literal = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q);
@@ -17,12 +19,14 @@ function find_counselors(string $q = '', string $specialty = '', float $minRatin
     }
 
     $specialty = trim($specialty);
+    // filter by one specialty
     if ($specialty !== '') {
         // specialties are comma-separated in the agreed schema.
         $where[] = "FIND_IN_SET(?, REPLACE(cp.specialties, ', ', ',')) > 0";
         $params[] = $specialty;
     }
 
+    // minimum rating
     $where[] = "cp.avg_rating >= ?";
     $params[] = max(0, min(5, $minRating));
 
@@ -37,6 +41,7 @@ function find_counselors(string $q = '', string $specialty = '', float $minRatin
     return $stmt->fetchAll();
 }
 
+// all specialties of active counselors, for the filter list
 function counselor_specialties(): array
 {
     $rows = db()->query("SELECT specialties FROM counselor_profiles cp

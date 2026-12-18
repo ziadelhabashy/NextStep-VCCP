@@ -6,10 +6,12 @@ function bookings_for_user(array $user, string $scope = 'all'): array
     $role = $user['role'] ?? '';
     $id = (int) ($user['id'] ?? 0);
 
+    // only students and counselors have bookings
     if (!in_array($role, ['student', 'counselor'], true) || $id < 1) {
         return [];
     }
 
+    // students see the counselor's name, counselors see the student's
     $ownerColumn = $role === 'student' ? 'b.student_id' : 'b.counselor_id';
     $otherName = $role === 'student' ? 'c.full_name' : 's.full_name';
 
@@ -36,6 +38,7 @@ function bookings_for_user(array $user, string $scope = 'all'): array
 
     $params = [$id, $id];
 
+    // upcoming: pending or confirmed and not finished yet
     if ($scope === 'upcoming') {
         $sql .= " AND b.status IN ('pending', 'confirmed')
                   AND sl.start_time >= DATE_SUB(NOW(), INTERVAL 1 HOUR)";
@@ -56,6 +59,7 @@ function bookings_for_user(array $user, string $scope = 'all'): array
     return $stmt->fetchAll();
 }
 
+// a booking can be cancelled up to 24 hours before the start
 function can_cancel(array $booking): bool
 {
     if (!in_array($booking['status'] ?? '', ['pending', 'confirmed'], true)) {
@@ -73,6 +77,7 @@ function can_cancel(array $booking): bool
     return ($start->getTimestamp() - $now->getTimestamp()) >= 24 * 60 * 60;
 }
 
+// the meeting can be joined from 10 minutes before to 60 minutes after the start
 function can_join(array $booking): bool
 {
     if (

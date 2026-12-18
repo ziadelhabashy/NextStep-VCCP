@@ -5,25 +5,30 @@ require_once __DIR__ . '/includes/assessment.php';
 require_once __DIR__ . '/includes/bookings.php';
 require_once __DIR__ . '/includes/messages.php';
 
+// only students see this page
 $user = require_role('student');
 $studentId = (int) $user['id'];
 
 $uploadDir = __DIR__ . '/uploads/cvs';
+// folder for uploaded CVs
 if (!is_dir($uploadDir)) {
     mkdir($uploadDir, 0775, true);
 }
 
 $allowedEducationLevels = ['High school', 'Undergraduate', 'Graduate', 'Postgraduate', 'Other'];
 
+// the profile form was sent
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     verify_csrf();
     $action = (string) ($_POST['action'] ?? 'save_profile');
 
+    // save the profile and the CV
     if ($action === 'save_profile') {
         $fieldOfStudy = trim((string) ($_POST['field_of_study'] ?? ''));
         $educationLevel = trim((string) ($_POST['education_level'] ?? ''));
         $skills = trim((string) ($_POST['skills'] ?? ''));
 
+        // check the length of each field
         if (mb_strlen($fieldOfStudy, 'UTF-8') > 100) {
             flash('error', 'Field of study must be 100 characters or fewer.');
             redirect('student-dashboard.php');
@@ -37,16 +42,19 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             redirect('student-dashboard.php');
         }
 
+        // the CV we already have (kept if no new file)
         $existingStmt = $pdo->prepare('SELECT cv_path FROM student_profiles WHERE user_id = ?');
         $existingStmt->execute([$studentId]);
         $existingProfile = $existingStmt->fetch();
         $newCvName = $existingProfile['cv_path'] ?? null;
 
+        // a new CV was uploaded
         if (!empty($_FILES['cv']['name']) || (isset($_FILES['cv']['error']) && (int) $_FILES['cv']['error'] !== UPLOAD_ERR_NO_FILE)) {
             $err = (int) ($_FILES['cv']['error'] ?? UPLOAD_ERR_NO_FILE);
             $size = (int) ($_FILES['cv']['size'] ?? 0);
             $tmpName = (string) ($_FILES['cv']['tmp_name'] ?? '');
 
+            // at most 5 MB
             if ($size > 5 * 1024 * 1024 || $err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) {
                 flash('error', 'CV file must be 5 MB or smaller.');
                 redirect('student-dashboard.php');
@@ -56,6 +64,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 redirect('student-dashboard.php');
             }
 
+            // it must really be a PDF (type and first bytes)
             $finfo = new finfo(FILEINFO_MIME_TYPE);
             $mime = $finfo->file($tmpName);
             $fh = fopen($tmpName, 'rb');
@@ -69,6 +78,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 redirect('student-dashboard.php');
             }
 
+            // save it with a random name so nobody can guess it
             $generatedName = bin2hex(random_bytes(16)) . '.pdf';
             $targetPath = $uploadDir . '/' . $generatedName;
             if (!move_uploaded_file($tmpName, $targetPath)) {
@@ -76,6 +86,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 redirect('student-dashboard.php');
             }
 
+            // delete the old CV file
             if (!empty($newCvName)) {
                 $oldPath = $uploadDir . '/' . basename((string) $newCvName);
                 if (is_file($oldPath)) {
@@ -85,6 +96,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $newCvName = $generatedName;
         }
 
+        // insert the profile, or update it if it exists
         $upsert = $pdo->prepare(
             'INSERT INTO student_profiles (user_id, field_of_study, education_level, skills, cv_path)
              VALUES (?, ?, ?, ?, ?)
@@ -105,6 +117,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         flash('success', 'Profile saved');
         redirect('student-dashboard.php');
     } elseif ($action === 'delete_cv') {
+        // remove the CV: delete the file and clear it in the database
         $existingStmt = $pdo->prepare('SELECT cv_path FROM student_profiles WHERE user_id = ?');
         $existingStmt->execute([$studentId]);
         $existingProfile = $existingStmt->fetch();
@@ -121,6 +134,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 }
 
+// load the profile for the form
 $profileStmt = $pdo->prepare('SELECT field_of_study, education_level, skills, cv_path FROM student_profiles WHERE user_id = ?');
 $profileStmt->execute([$studentId]);
 $profile = $profileStmt->fetch() ?: [
@@ -138,6 +152,7 @@ $upcomingSessions = array_slice($allUpcoming, 0, 3);
 
 $unreadCount = unread_count($studentId);
 
+// the latest assessment result
 $latestResultStmt = $pdo->prepare(
     'SELECT id, top_codes, taken_at
      FROM assessment_results
@@ -150,6 +165,7 @@ $latestResult = $latestResultStmt->fetch() ?: null;
 
 $recommendations = recommendations_for_student($studentId, 3);
 
+// the three best-rated counselors
 $topCounselorsStmt = $pdo->query(
     "SELECT u.id, u.full_name, cp.title, cp.avg_rating, cp.review_count
      FROM users u

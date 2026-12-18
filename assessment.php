@@ -3,15 +3,18 @@
 
 require_once __DIR__ . '/includes/assessment.php';
 
+// only students take the assessment
 $user = require_role('student');
 $studentId = (int) $user['id'];
 
+// load the active questions
 $qStmt = $pdo->query('SELECT id, text, category FROM assessment_questions WHERE is_active = 1 ORDER BY id ASC');
 $questions = $qStmt->fetchAll();
 
 $postedAnswers = [];
 $missingIds = [];
 
+// the answers were sent
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     verify_csrf();
 
@@ -22,6 +25,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $postedAnswers = $rawAnswers;
 
     $validation = validate_assessment_answers($questions, $rawAnswers);
+    // some questions are not answered: show the form again
     if (!$validation['valid']) {
         $missingIds = $validation['missing_ids'];
         flash('error', 'Answer every question to see your results');
@@ -29,10 +33,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $scored = score_answers($questions, $validation['answers']);
         $newResultId = insert_assessment_result($pdo, $studentId, $scored);
         flash('success', 'Assessment completed! Your interest code is ' . $scored['top_codes'] . '.');
+        // all answered: the result was saved, show it
         redirect('results.php?id=' . $newResultId);
     }
 }
 
+// the five answer choices
 $choices = [
     1 => 'Strongly disagree',
     2 => 'Disagree',

@@ -3,12 +3,14 @@
 
 require_once __DIR__ . '/includes/assessment.php';
 
+// only students see their results
 $user = require_role('student');
 $studentId = (int) $user['id'];
 
 $requestedId = (int) ($_GET['id'] ?? 0);
 $result = null;
 
+// a result id in the link: it must belong to this student
 if ($requestedId > 0) {
     $resStmt = $pdo->prepare(
         'SELECT id, student_id, score_r, score_i, score_a, score_s, score_e, score_c, max_score, top_codes, taken_at
@@ -27,6 +29,7 @@ if ($requestedId > 0) {
     }
     $result = $found;
 } else {
+    // no id: show the latest result
     $resStmt = $pdo->prepare(
         'SELECT id, student_id, score_r, score_i, score_a, score_s, score_e, score_c, max_score, top_codes, taken_at
          FROM assessment_results
@@ -38,6 +41,7 @@ if ($requestedId > 0) {
     $result = $resStmt->fetch() ?: null;
 }
 
+// all past results of this student
 $historyStmt = $pdo->prepare(
     'SELECT id, top_codes, max_score, taken_at
      FROM assessment_results
@@ -47,6 +51,7 @@ $historyStmt = $pdo->prepare(
 $historyStmt->execute([$studentId]);
 $allResults = $historyStmt->fetchAll();
 
+// career fields for each Holland type
 $careerFieldsByCat = ['R' => [], 'I' => [], 'A' => [], 'S' => [], 'E' => [], 'C' => []];
 $cfStmt = $pdo->query('SELECT name, category FROM career_fields ORDER BY id ASC');
 foreach ($cfStmt->fetchAll() as $row) {
@@ -56,6 +61,7 @@ foreach ($cfStmt->fetchAll() as $row) {
     }
 }
 
+// the six scores of this result
 $scores = [
     'R' => $result ? (int) $result['score_r'] : 0,
     'I' => $result ? (int) $result['score_i'] : 0,
@@ -68,6 +74,7 @@ $maxScore = $result ? max(1, (int) $result['max_score']) : 25;
 $hollandCode = $result ? (string) $result['top_codes'] : '---';
 
 $topLetters = array_slice(str_split($hollandCode), 0, 3);
+// make sure we always have three top letters
 foreach (HOLLAND_ORDER as $fallbackLetter) {
     if (count($topLetters) >= 3) {
         break;
@@ -77,6 +84,7 @@ foreach (HOLLAND_ORDER as $fallbackLetter) {
     }
 }
 
+// data for the chart and the career fields
 $topCategoriesPayload = [];
 foreach ($topLetters as $letter) {
     $fields = !empty($careerFieldsByCat[$letter]) ? $careerFieldsByCat[$letter] : DEFAULT_CAREER_FIELDS[$letter];

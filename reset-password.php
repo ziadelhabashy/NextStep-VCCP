@@ -11,9 +11,11 @@ header('Cache-Control: no-store');
 // the same link can not be used twice at the same moment.
 function find_reset(PDO $pdo, string $token, bool $lock = false): ?array
 {
+    // the token must be 64 hex characters
     if (!preg_match('/^[0-9a-f]{64}$/', $token)) {
         return null;
     }
+    // find the token by its hash (not used and not expired)
     $stmt = $pdo->prepare('SELECT id, user_id FROM password_resets
                            WHERE token_hash = ? AND used_at IS NULL AND expires_at > NOW()'
                            . ($lock ? ' FOR UPDATE' : ''));
@@ -25,6 +27,7 @@ function find_reset(PDO $pdo, string $token, bool $lock = false): ?array
 $token = (string) ($_POST['token'] ?? $_GET['token'] ?? '');
 $fieldErrors = [];
 
+// the form was sent
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     verify_csrf();
 
@@ -32,6 +35,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $confirm  = (string) ($_POST['confirm_password'] ?? '');
 
     $passwordError = password_rule_error($password);
+    // check the new password
     if ($passwordError !== null) {
         $fieldErrors['password'] = $passwordError;
     }
@@ -39,6 +43,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $fieldErrors['confirm_password'] = "Passwords don't match.";
     }
 
+    // save the new password, mark the link as used and delete other links
     if (!$fieldErrors) {
         $pdo->beginTransaction();
         $reset = find_reset($pdo, $token, true);

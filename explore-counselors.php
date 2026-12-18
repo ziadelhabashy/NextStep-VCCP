@@ -2,6 +2,7 @@
 // explore-counselors.php - counselors page for visitors (Youssef)
 
 require_once __DIR__ . '/includes/functions.php';
+// guests can see the counselors, but must sign up to book
 require_once __DIR__ . '/includes/counselors.php';
 $user = current_user();
 // Students search on counselors.php (it lets them book). Guests, counselors

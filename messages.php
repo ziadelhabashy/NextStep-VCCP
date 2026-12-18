@@ -3,14 +3,17 @@
 
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/messages.php';
+// only students use this page
 $user = require_role('student');
 $base = 'messages.php';
 $contacts = message_contacts($user);
 $with = filter_input(INPUT_GET, 'with', FILTER_VALIDATE_INT) ?: 0;
 $contact = null;
+// find the person the chat is open with (first contact by default)
 foreach ($contacts as $item) { if ((int)$item['id'] === $with) { $contact = $item; break; } }
 if (!$contact && $contacts) { $contact = $contacts[0]; $with = (int)$contact['id']; }
 if ($with && !$contact) error_page(403, 'Access denied', 'You can only message someone linked to one of your bookings.', $base, 'Back to messages');
+// send a new message
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     $receiver = filter_input(INPUT_POST, 'receiver_id', FILTER_VALIDATE_INT);
@@ -20,11 +23,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         flash('error', 'Message must contain between 1 and 2000 characters.');
         redirect($base . '?with=' . (int)$receiver);
     }
+    // save the message
     $stmt = db()->prepare('INSERT INTO messages (sender_id, receiver_id, body) VALUES (?, ?, ?)');
     $stmt->execute([(int)$user['id'], (int)$receiver, $body]);
     flash('success', 'Message sent');
     redirect($base . '?with=' . (int)$receiver);
 }
+// load the conversation with this person
 $thread = [];
 if ($contact) {
     $stmt = db()->prepare('SELECT id, sender_id, receiver_id, body, is_read, sent_at FROM messages WHERE (sender_id=? AND receiver_id=?) OR (sender_id=? AND receiver_id=?) ORDER BY sent_at ASC, id ASC');

@@ -3,6 +3,7 @@
 
 function unread_count(int $userId): int
 {
+    // number of unread messages for the menu badge
     $stmt = db()->prepare('SELECT COUNT(*) FROM messages WHERE receiver_id = ? AND is_read = 0');
     $stmt->execute([$userId]);
     return (int) $stmt->fetchColumn();
@@ -12,6 +13,7 @@ function unread_count(int $userId): int
 function message_contacts(array $user): array
 {
     $id = (int)$user['id'];
+    // students talk to their counselors, counselors to their students
     if (($user['role'] ?? '') === 'student') {
         $sql = "SELECT DISTINCT u.id, u.full_name,
                 (SELECT MAX(m.sent_at) FROM messages m WHERE
@@ -36,6 +38,7 @@ function message_contacts(array $user): array
     return $stmt->fetchAll();
 }
 
+// true if the two users have a booking together, so they can message each other
 function is_message_contact(int $userId, int $otherId): bool
 {
     $stmt = db()->prepare("SELECT 1 FROM bookings
