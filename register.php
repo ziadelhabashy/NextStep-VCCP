@@ -1,17 +1,6 @@
 <?php
-/*
- * File:    register.php
- * Owner:   Ziad El-Habashy
- * Covers:  FR-01, FR-05, NFR-01, NFR-02, NFR-13 (tasks Z4, Z9)
- *
- * - Checks every field on the server (the checks in main.js are only a help).
- * - Saves the user and an empty profile row in one transaction, with the
- *   password stored by password_hash().
- * - Student: active, logged in at once, then dashboard (or results when a
- *   free test was waiting).
- * - Counselor: pending, not logged in, sent to the login page with
- *   "Your application is waiting for admin approval".
- */
+// register.php - sign up as a student or counselor (Ziad)
+
 require_once __DIR__ . '/includes/functions.php';
 
 const ALLOWED_ROLES = ['student', 'counselor'];
@@ -114,13 +103,7 @@ function error_class(array $errors, string $field): string
 {
     return isset($errors[$field]) ? ' has-error' : '';
 }
-?>
-<!--
-  By:     Ziad El-Habashy
-  Covers: FR-01, FR-05, NFR-01
--->
 
-<?php
 $pageTitle = 'Create an account';
 $mainClass = 'auth';
 $showFlashes = false; // this page shows them inside the form

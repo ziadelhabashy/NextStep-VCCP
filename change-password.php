@@ -1,16 +1,6 @@
 <?php
-/*
- * File:    change-password.php
- * Owner:   Ziad El-Habashy
- * Covers:  FR-04, NFR-02 (task Z7)
- *
- * - For every logged-in user (student, counselor, admin).
- * - Asks for the current password and checks it with password_verify.
- * - The new password follows the registration rules, must be different from
- *   the current one, and must be typed twice.
- * - On success: the new hash is saved, waiting reset links are deleted, the
- *   session gets a new id and the user goes back to their dashboard.
- */
+// change-password.php - change password for any logged-in user (Ziad)
+
 require_once __DIR__ . '/includes/functions.php';
 
 $user = require_role('student', 'counselor', 'admin');
@@ -58,13 +48,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 }
 
 $flashes = take_flashes();
-?>
-<!--
-  By:     Ziad El-Habashy
-  Covers: FR-04
--->
 
-<?php
 $pageTitle = 'Change password';
 $mainClass = 'auth';
 $showFlashes = false; // this page shows them inside the form

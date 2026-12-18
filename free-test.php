@@ -1,10 +1,5 @@
 <?php
-/*
-  By:     Yassin Elnaggar
-  Covers: FR-09, FR-10, FR-11
-*/
-
-declare(strict_types=1);
+// free-test.php - free assessment for visitors (Yassin)
 
 require_once __DIR__ . '/includes/assessment.php';
 

@@ -1,14 +1,5 @@
-/*
-  By:     Ziad El-Habashy
-  Covers: FR-01, FR-02, FR-04 (instant form messages for register, login,
-          forgot, reset and change password), FR-09 (assessment
-          progress), FR-14, FR-15 (counselor filters), FR-20, FR-21, FR-24,
-          FR-26, FR-35, FR-41 (page helpers), NFR-08 (errors within one second)
-
-  Browser helpers only. Accounts, passwords, sessions and scores are handled
-  by the PHP pages; every check here is repeated on the server, so every form
-  also works with JavaScript turned off.
-*/
+// main.js - browser helpers (Ziad). Every check here is done again in PHP,
+// so the forms also work with JavaScript turned off.
 
 document.addEventListener("DOMContentLoaded", () => {
   initDates();
@@ -25,6 +16,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initQuestions();
 });
 
+let toastTimer;
+
 function toast(message) {
   let el = document.querySelector(".toast");
   if (!el) {
@@ -34,8 +27,8 @@ function toast(message) {
   }
   el.textContent = message;
   el.classList.add("show");
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove("show"), 2800);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
 }
 
 function setError(field, message) {
@@ -86,7 +79,10 @@ function initForms() {
   if (!form) return;
   const kind = form.dataset.validate;
   const params = new URLSearchParams(location.search);
-  const val = name => (form.querySelector(`[name=${name}]`) || {}).value || "";
+  const val = name => {
+    const field = form.querySelector(`[name=${name}]`);
+    return field ? field.value : "";
+  };
 
   if (kind === "register" && params.get("role") === "counselor") form.querySelector("input[value=counselor]").checked = true;
 

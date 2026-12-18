@@ -1,10 +1,5 @@
 <?php
-/*
-  File:   notes-save.php
-  Owner:  Khaled Mohamed
-  Covers: FR-21, NFR-02, NFR-05, NFR-10 (Task K7)
-*/
-declare(strict_types=1);
+// notes-save.php - counselor saves session notes (Khaled)
 
 require_once __DIR__ . '/includes/functions.php';
 
@@ -15,7 +10,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 verify_csrf();
 
 $counselorId     = (int) $counselor['id'];
-$bookingId       = filter_input(INPUT_POST, 'booking_id', FILTER_VALIDATE_INT) ?: 0;
+$bookingId       = (int) ($_POST['booking_id'] ?? 0);
 $notes           = trim((string) ($_POST['notes'] ?? ''));
 $recommendations = trim((string) ($_POST['recommendations'] ?? ''));
 

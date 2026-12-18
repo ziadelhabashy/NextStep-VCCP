@@ -1,12 +1,5 @@
 <?php
-/*
-  File:   booking-action.php
-  Owner:  Khaled Mohamed
-  Covers: FR-17, FR-20, NFR-02, NFR-05, NFR-10 (Tasks K5, K6)
-  FR-20 decision (b): the counselor pastes the meeting link when accepting,
-  and can change it later while the booking is confirmed (action set_link).
-*/
-declare(strict_types=1);
+// booking-action.php - counselor accepts or declines a booking, or edits the meeting link (Khaled)
 
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/bookings.php';
@@ -17,14 +10,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 }
 verify_csrf();
 
-$bookingId = filter_input(INPUT_POST, 'booking_id', FILTER_VALIDATE_INT) ?: 0;
+$bookingId = (int) ($_POST['booking_id'] ?? 0);
 $action    = (string) ($_POST['action'] ?? '');
 
 if ($bookingId <= 0 || !in_array($action, ['accept', 'decline', 'set_link'], true)) {
     error_page(400, 'Invalid request', 'Invalid booking action.', 'counselor-dashboard.php', 'Back to dashboard');
 }
 
-// Accept and set_link need a pasted meeting link (FR-20, option b).
+// Accept and set_link need a pasted meeting link.
 $meetingLink = null;
 if ($action !== 'decline') {
     $meetingLink = clean_meeting_link((string) ($_POST['meeting_link'] ?? ''), $linkError);
@@ -58,7 +51,7 @@ try {
     }
 
     if ($meetingLink !== null) {
-        // Each booking gets its own link (K6, TC-K15). The UNIQUE key on
+        // Each booking gets its own link. The UNIQUE key on
         // bookings.meeting_link also enforces this if two requests race.
         $chk = $pdo->prepare('SELECT 1 FROM bookings WHERE meeting_link = ? AND id <> ? LIMIT 1');
         $chk->execute([$meetingLink, $bookingId]);

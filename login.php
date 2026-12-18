@@ -1,23 +1,7 @@
 <?php
-/*
- * File:    login.php
- * Owner:   Ziad El-Habashy
- * Covers:  FR-02, FR-05, FR-29, NFR-02 (tasks Z5, Z9)
- *
- * - Finds the user by lower-case email and checks the password with
- *   password_verify. A wrong email and a wrong password give the same
- *   message, so nobody can learn which emails exist.
- * - Only after the password is right it checks the status (pending,
- *   inactive).
- * - On success: new session id, only user_id and last_seen stored, then the
- *   user's dashboard (a student with a waiting free test goes to results).
- * - A user who is already logged in is sent to their dashboard.
- */
-require_once __DIR__ . '/includes/functions.php';
+// login.php - login page (Ziad)
 
-// A real bcrypt hash of a random string. Checked when the email is unknown so
-// a wrong email takes as long as a wrong password.
-const DUMMY_HASH = '$2y$10$NLYMglucL8QBWfGUzJwPQ.VSzVw8kDzLj09EuaKh9DcRdJ3zzmVjO';
+require_once __DIR__ . '/includes/functions.php';
 
 $current = current_user();
 if ($current !== null) {
@@ -46,9 +30,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $stmt->execute([$email]);
         $user = $stmt->fetch();
 
-        $passwordOk = password_verify($password, $user ? $user['password_hash'] : DUMMY_HASH);
-
-        if (!$user || !$passwordOk) {
+        // Same message for a wrong email and a wrong password, so nobody can
+        // find out which emails have an account.
+        if (!$user || !password_verify($password, $user['password_hash'])) {
             $formError = 'Email or password is not correct';
         } elseif ($user['status'] === 'pending') {
             $formError = 'Your counselor account is waiting for approval';
@@ -57,12 +41,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         } else {
             $userId = (int) $user['id'];
 
-            // Upgrade the hash if PHP's default algorithm or cost changed.
-            if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
-                $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')
-                    ->execute([password_hash($password, PASSWORD_DEFAULT), $userId]);
-            }
-
             login_user($userId);
             redirect($user['role'] === 'student' ? student_landing_page($userId) : dashboard_for($user['role']));
         }
@@ -70,13 +48,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 }
 
 $flashes = take_flashes();
-?>
-<!--
-  By:     Ziad El-Habashy
-  Covers: FR-02, FR-05, FR-29
--->
 
-<?php
 $pageTitle = 'Log in';
 $mainClass = 'auth';
 $showFlashes = false; // this page shows them inside the form

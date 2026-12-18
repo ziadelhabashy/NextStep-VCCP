@@ -1,10 +1,5 @@
 <?php
-/*
-  By:     Yassin Elnaggar
-  Covers: FR-09, FR-10, FR-11, NFR-06
-*/
-
-declare(strict_types=1);
+// assessment.php - the career assessment for students (Yassin)
 
 require_once __DIR__ . '/includes/assessment.php';
 

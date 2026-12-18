@@ -1,15 +1,10 @@
 <?php
-/*
-  File:   counselor.php
-  Owner:  Khaled Mohamed
-  Covers: FR-14, FR-16, NFR-02, NFR-05 (Task K2)
-*/
-declare(strict_types=1);
+// counselor.php - one counselor's profile and free slots (Khaled)
 
 require_once __DIR__ . '/includes/functions.php';
 
 $viewer = current_user();
-$counselorId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: 0;
+$counselorId = (int) ($_GET['id'] ?? 0);
 
 if ($counselorId <= 0) {
     $backLink = ($viewer && $viewer['role'] === 'student') ? 'counselors.php' : 'explore-counselors.php';

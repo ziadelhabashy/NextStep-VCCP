@@ -1,10 +1,5 @@
 <?php
-/*
-  File:   book.php
-  Owner:  Khaled Mohamed
-  Covers: FR-16, NFR-02, NFR-10 (Task K4)
-*/
-declare(strict_types=1);
+// book.php - a student books a slot (Khaled)
 
 require_once __DIR__ . '/includes/functions.php';
 
@@ -14,8 +9,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 }
 verify_csrf();
 
-$slotId      = filter_input(INPUT_POST, 'slot_id', FILTER_VALIDATE_INT) ?: 0;
-$counselorId = filter_input(INPUT_POST, 'counselor_id', FILTER_VALIDATE_INT) ?: 0;
+$slotId      = (int) ($_POST['slot_id'] ?? 0);
+$counselorId = (int) ($_POST['counselor_id'] ?? 0);
 $topic       = trim((string) ($_POST['topic'] ?? ''));
 
 $fallbackRedirect = $counselorId > 0 ? 'counselor.php?id=' . $counselorId : 'counselors.php';

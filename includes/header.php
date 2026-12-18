@@ -1,21 +1,7 @@
 <?php
-/*
- * File:    includes/header.php
- * Owner:   Marwan Farag
- * Covers:  NFR-11 (one header for every page), FR-27 (flash messages)
- *
- * The top of every page: <head> (title, favicons, style.css), the logo, the
- * menu for the visitor's role and the flash messages. Use it like this:
- *
- *   $pageTitle = 'My bookings';            // shown as "My bookings | NextStep"
- *   require __DIR__ . '/includes/header.php';
- *   ... the page content ...
- *   require __DIR__ . '/includes/footer.php';
- *
- * Optional settings before the require:
- *   $mainClass   = 'auth';   // class of <main>, default 'page'
- *   $showFlashes = false;    // the page prints the flash messages itself
- */
+// includes/header.php - the top of every page: head, menu and flash messages (Marwan)
+// Before the require you can set $pageTitle, $mainClass and $showFlashes.
+
 require_once __DIR__ . '/functions.php';
 
 $pageTitle   = $pageTitle ?? 'NextStep';

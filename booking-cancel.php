@@ -1,4 +1,6 @@
 <?php
+// booking-cancel.php - cancel a booking (Youssef)
+
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/bookings.php';
 $user = require_role('student', 'counselor');

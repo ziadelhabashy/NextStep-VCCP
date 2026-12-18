@@ -1,13 +1,7 @@
 <?php
-/*
- * File:    tests/unit-tests.php
- * Purpose: Unit tests for the shared functions (SDD section 6.1, UT-01 to UT-20).
- * Run:     C:\xampp\php\php.exe tests\unit-tests.php      (from the project folder)
- *          Import database/schema.sql and database/seed.sql first: UT-16 to UT-20 read the seed data
- *          and UT-19 adds one review inside a transaction that is rolled back.
- * Prints one PASS or FAIL line per test and exits with code 1 if any test fails.
- */
-declare(strict_types=1);
+// tests/unit-tests.php - unit tests UT-01 to UT-20 for the shared functions
+// Import database/schema.sql and seed.sql first, then run from the project folder:
+//   C:\xampp\php\php.exe tests\unit-tests.php
 
 if (PHP_SAPI !== 'cli') {
     http_response_code(403);
@@ -39,7 +33,7 @@ foreach (['R', 'I', 'A', 'S', 'E', 'C'] as $i => $cat) {
 $at = static fn (int $hours): array => ['status' => 'confirmed', 'start_time' => date('Y-m-d H:i:s', time() + $hours * 3600)];
 $atMin = static fn (int $minutes): array => ['status' => 'confirmed', 'start_time' => date('Y-m-d H:i:s', time() + $minutes * 60)];
 
-// ---- Validation and security helpers
+// Validation and security helpers
 check('UT-01', 'password_rule_error refuses 7 characters', password_rule_error('abcdefg') !== null);
 check('UT-02', 'password_rule_error accepts 8 characters', password_rule_error('abcdefgh') === null);
 check('UT-03', 'password_hash gives a bcrypt hash that password_verify accepts',
@@ -51,7 +45,7 @@ check('UT-06', 'dashboard_for sends each role to its own dashboard',
     dashboard_for('student') === 'student-dashboard.php' && dashboard_for('counselor') === 'counselor-dashboard.php'
     && dashboard_for('admin') === 'admin-dashboard.php');
 
-// ---- Assessment
+// Assessment
 $v = validate_assessment_answers($questions, ['1' => '5', '2' => '4', '3' => '3', '4' => '2', '5' => '1']);
 check('UT-07', 'validate_assessment_answers reports the one empty question', !$v['valid'] && $v['missing_ids'] === [6]);
 $v = validate_assessment_answers($questions, ['1' => '9', '2' => '4', '3' => '3', '4' => '2', '5' => '1', '6' => '1']);
@@ -61,7 +55,7 @@ check('UT-09', 'score_answers totals each type and ranks I, A, R', $s['scores'][
 $s = score_answers($questions, [1 => 3, 2 => 3, 3 => 3, 4 => 3, 5 => 3, 6 => 3]);
 check('UT-10', 'score_answers tie-break gives RIA for equal scores', $s['top_codes'] === 'RIA');
 
-// ---- Booking rules
+// Booking rules
 check('UT-11', 'can_cancel is true 25 hours before the start', can_cancel($at(25)));
 check('UT-12', 'can_cancel is false 23 hours before the start', !can_cancel($at(23)));
 check('UT-13', 'can_join is false 11 minutes before, true 10 minutes before',
@@ -73,7 +67,7 @@ check('UT-15', 'clean_meeting_link accepts https and refuses empty, http and spa
     && clean_meeting_link('http://meet.google.com/abc') === null
     && clean_meeting_link('https://meet google.com') === null);
 
-// ---- Database functions (seed data)
+// Database functions (seed data)
 $names = array_column(find_counselors('CV'), 'full_name');
 check('UT-16', 'find_counselors("CV") finds Omar Fathy', in_array('Omar Fathy', $names, true));
 $all = array_column(find_counselors(), 'full_name');

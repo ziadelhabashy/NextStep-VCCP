@@ -1,13 +1,6 @@
 <?php
-/*
- * File:    includes/resources.php
- * Owner:   Marwan Farag
- * Covers:  FR-26 (career resources)
- *
- * Shared code of resources.php (students) and counselor-resources.php
- * (counselors). Both pages call find_resources() and print the list with
- * show_resources().
- */
+// includes/resources.php - shared code for the two resources pages (Marwan)
+
 require_once __DIR__ . '/functions.php';
 
 const RESOURCE_CATEGORIES = ['Guide', 'Interview tips', 'Article'];

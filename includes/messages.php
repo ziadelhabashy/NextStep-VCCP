@@ -1,5 +1,5 @@
 <?php
-declare(strict_types=1);
+// includes/messages.php - message helpers (Youssef)
 
 function unread_count(int $userId): int
 {
@@ -8,7 +8,7 @@ function unread_count(int $userId): int
     return (int) $stmt->fetchColumn();
 }
 
-/** Return users with whom this account has a pending, confirmed or completed booking. */
+// Returns the people this user has a booking with (pending, confirmed or completed).
 function message_contacts(array $user): array
 {
     $id = (int)$user['id'];

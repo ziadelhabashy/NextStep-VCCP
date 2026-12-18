@@ -1,10 +1,5 @@
 <?php
-/*
-  By:     Yassin Elnaggar
-  Covers: FR-09, FR-10, FR-11, FR-12, FR-22, NFR-05
-*/
-
-declare(strict_types=1);
+// includes/assessment.php - assessment scoring and results helpers (Yassin)
 
 require_once __DIR__ . '/functions.php';
 
@@ -28,11 +23,8 @@ const DEFAULT_CAREER_FIELDS = [
     'C' => ['Accounting', 'Financial analysis', 'Data administration', 'Quality assurance'],
 ];
 
-/**
- * Validates answers for the given questions.
- * Every question ID must have an integer answer in 1..5.
- * Returns ['valid' => bool, 'answers' => [qid => int], 'missing_ids' => [qid, ...]].
- */
+// Checks that every question has an answer from 1 to 5.
+// Returns valid, the cleaned answers and the ids of missing answers.
 function validate_assessment_answers(array $questions, array $rawAnswers): array
 {
     $cleaned = [];
@@ -67,16 +59,7 @@ function validate_assessment_answers(array $questions, array $rawAnswers): array
     ];
 }
 
-/**
- * Scores validated answers against questions.
- * Returns:
- * [
- *   'scores'     => ['R' => int, 'I' => int, 'A' => int, 'S' => int, 'E' => int, 'C' => int],
- *   'max_per_type' => ['R' => int, ...],
- *   'max_score'  => int, // highest max_per_type (minimum 5)
- *   'top_codes'  => string // e.g. 'RIA'
- * ]
- */
+// Adds up the score of each Holland type and finds the top 3 letters (for example 'RIA').
 function score_answers(array $questions, array $answers): array
 {
     $scores = ['R' => 0, 'I' => 0, 'A' => 0, 'S' => 0, 'E' => 0, 'C' => 0];
@@ -128,9 +111,7 @@ function score_answers(array $questions, array $answers): array
     ];
 }
 
-/**
- * Inserts one assessment_results row for $studentId and returns the new ID.
- */
+// Saves one result for the student and returns its id.
 function insert_assessment_result(PDO $pdo, int $studentId, array $scored): int
 {
     $scores = $scored['scores'];
@@ -154,10 +135,8 @@ function insert_assessment_result(PDO $pdo, int $studentId, array $scored): int
     return (int) $pdo->lastInsertId();
 }
 
-/**
- * Saves $_SESSION['free_answers'] (if valid, complete, and < 2 hours old) for $userId.
- * Returns the new assessment_results ID, or null if not applicable/expired/invalid.
- */
+// Saves the free test answers from the session (if less than 2 hours old)
+// for this user. Returns the new result id, or null.
 function save_free_test(int $userId): ?int
 {
     if ($userId <= 0 || empty($_SESSION['free_answers']) || !is_array($_SESSION['free_answers'])) {
@@ -194,11 +173,8 @@ function save_free_test(int $userId): ?int
     return $newId;
 }
 
-/**
- * Returns the newest assessment_results row for $studentId ONLY if $counselorId
- * has a booking with $studentId whose status is pending, confirmed, or completed.
- * Otherwise returns null.
- */
+// Returns the student's latest result, but only if this counselor has a
+// booking with the student. Otherwise null.
 function latest_result_for_counselor(int $counselorId, int $studentId): ?array
 {
     if ($counselorId <= 0 || $studentId <= 0) {
@@ -226,10 +202,7 @@ function latest_result_for_counselor(int $counselorId, int $studentId): ?array
     return $row ?: null;
 }
 
-/**
- * Returns counselor recommendations for $studentId.
- * Never selects private session_notes.notes.
- */
+// Returns the counselor recommendations for the student (never the private notes).
 function recommendations_for_student(int $studentId, ?int $limit = null): array
 {
     if ($studentId <= 0) {

@@ -1,9 +1,7 @@
 <?php
-declare(strict_types=1);
+// includes/counselors.php - counselor search (Youssef)
 
-/**
- * Search active, approved counselors. Search text covers name, title, bio and specialties.
- */
+// Finds active counselors by name, title, bio or specialty.
 function find_counselors(string $q = '', string $specialty = '', float $minRating = 0): array
 {
     $pdo = db();

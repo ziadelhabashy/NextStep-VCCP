@@ -1,8 +1,6 @@
 <?php
-/*
- * By:     Youssef Wael
- * Covers: FR-19, FR-20, FR-21 (UR-08)
- */
+// counselors.php - list of counselors (Youssef)
+
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/counselors.php';
 $user = require_role('student');

@@ -1,4 +1,5 @@
 <?php
+// includes/bookings.php - booking helpers (Youssef)
 
 function bookings_for_user(array $user, string $scope = 'all'): array
 {
@@ -90,10 +91,8 @@ function can_join(array $booking): bool
     return $delta >= -600 && $delta <= 3600;
 }
 
-/**
- * FR-20 (option b): the counselor pastes the meeting link.
- * Returns the cleaned link, or null with $error set when it is not acceptable.
- */
+// Checks the meeting link the counselor pasted. Returns the clean link,
+// or null and sets $error.
 function clean_meeting_link(string $raw, ?string &$error = null): ?string
 {
     $link = trim($raw);
@@ -116,7 +115,7 @@ function clean_meeting_link(string $raw, ?string &$error = null): ?string
     return $error === null ? $link : null;
 }
 
-/** Short label for a meeting link, e.g. "meet.google.com". */
+// Short name of a meeting link, for example "meet.google.com".
 function meeting_link_host(?string $link): string
 {
     return strtolower((string) parse_url((string) $link, PHP_URL_HOST));

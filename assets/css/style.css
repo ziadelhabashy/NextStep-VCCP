@@ -1,7 +1,4 @@
-/*
-  By:     Marwan Farag
-  Covers: NFR-11, NFR-13, NFR-14
-*/
+/* style.css - one stylesheet for the whole site (Marwan) */
 
 @font-face { font-family: "Bricolage Grotesque"; font-weight: 500 700; font-display: swap; src: url("../fonts/font-1.woff2") format("woff2"); }
 @font-face { font-family: "Source Sans 3"; font-weight: 400 700; font-display: swap; src: url("../fonts/font-2.woff2") format("woff2"); }

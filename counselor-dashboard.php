@@ -1,10 +1,5 @@
 <?php
-/*
-  File:   counselor-dashboard.php
-  Owner:  Khaled Mohamed
-  Covers: FR-08, FR-12, FR-15, FR-17, FR-20, FR-21, NFR-02, NFR-05 (Tasks K1, K3, K8)
-*/
-declare(strict_types=1);
+// counselor-dashboard.php - counselor dashboard: slots, requests, sessions, profile (Khaled)
 
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/bookings.php';
@@ -49,7 +44,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 
     if ($formAction === 'remove_slot') {
-        $slotId = filter_input(INPUT_POST, 'slot_id', FILTER_VALIDATE_INT) ?: 0;
+        $slotId = (int) ($_POST['slot_id'] ?? 0);
         $stmt = $pdo->prepare(
             'DELETE FROM availability_slots WHERE id = ? AND counselor_id = ? AND is_booked = 0'
         );
@@ -164,50 +159,61 @@ $pastSessions     = [];
 $next7Count       = 0;
 
 foreach ($allBookings as $b) {
-    $status = (string) $b['status'];$start  = new DateTime((string) $b['start_time'],$tz);
+    $status = (string) $b['status'];
+    $start  = new DateTime((string) $b['start_time'], $tz);
 
     if ($status === 'pending') {
-        $pendingRequests[] =$b;
+        $pendingRequests[] = $b;
     } elseif ($status === 'confirmed') {
         if ($start >$now) {
-            $upcomingSessions[] =$b;
+            $upcomingSessions[] = $b;
             if ($start <= $sevenDaysLater) {$next7Count++;
             }
         } else {
-            $needsNotes[] =$b;
+            $needsNotes[] = $b;
         }
     } else {
-        $pastSessions[] =$b;
+        $pastSessions[] = $b;
     }
 }
 
-usort($pendingRequests, static fn($a,$b) => strcmp((string) $a['start_time'], (string)$b['start_time']));
-usort($upcomingSessions, static fn($a,$b) => strcmp((string) $a['start_time'], (string)$b['start_time']));
-usort($needsNotes, static fn($a,$b) => strcmp((string) $a['start_time'], (string)$b['start_time']));
+// Sort each list by start time, earliest first
+function sort_by_start($a, $b)
+{
+    return strcmp($a['start_time'], $b['start_time']);
+}
+usort($pendingRequests, 'sort_by_start');
+usort($upcomingSessions, 'sort_by_start');
+usort($needsNotes, 'sort_by_start');
 
-// Preload student assessment results & CV status
-$studentData   = [];$allStudentIds = array_unique(array_map(static fn($b) => (int) $b['student_id'],$allBookings));
+// Load each student's latest assessment result and whether they have a CV
+$studentData   = [];
+$allStudentIds = [];
+foreach ($allBookings as $b) {
+    $allStudentIds[] = (int) $b['student_id'];
+}
+$allStudentIds = array_unique($allStudentIds);
 if ($allStudentIds) {
-    $cvStmt =$pdo->prepare('SELECT cv_path FROM student_profiles WHERE user_id = ? LIMIT 1');
-    foreach ($allStudentIds as$sid) {
+    $cvStmt = $pdo->prepare('SELECT cv_path FROM student_profiles WHERE user_id = ? LIMIT 1');
+    foreach ($allStudentIds as $sid) {
         $cvStmt->execute([$sid]);
-        $cvPath =$cvStmt->fetchColumn();
+        $cvPath = $cvStmt->fetchColumn();
         $studentData[$sid] = [
-            'assessment' => latest_result_for_counselor($counselorId,$sid),
+            'assessment' => latest_result_for_counselor($counselorId, $sid),
             'has_cv'     => !empty($cvPath),
         ];
     }
 }
 
 // Counselor's future availability slots
-$slotStmt =$pdo->prepare(
+$slotStmt = $pdo->prepare(
     'SELECT id, start_time, is_booked
        FROM availability_slots
       WHERE counselor_id = ? AND start_time > ?
       ORDER BY start_time ASC'
 );
-$slotStmt->execute([$counselorId,$now->format('Y-m-d H:i:s')]);
-$mySlots =$slotStmt->fetchAll();
+$slotStmt->execute([$counselorId, $now->format('Y-m-d H:i:s')]);
+$mySlots = $slotStmt->fetchAll();
 
 function format_student_assessment(?array $res): string
 {
@@ -216,15 +222,15 @@ function format_student_assessment(?array $res): string
     }
     return sprintf(
         'Code %s (R:%d I:%d A:%d S:%d E:%d C:%d / %d)',
-        $res['top_codes'],$res['score_r'],
-        $res['score_i'],$res['score_a'],
-        $res['score_s'],$res['score_e'],
-        $res['score_c'],$res['max_score']
+        $res['top_codes'], $res['score_r'],
+        $res['score_i'], $res['score_a'],
+        $res['score_s'], $res['score_e'],
+        $res['score_c'], $res['max_score']
     );
 }
 
 $activeTab = in_array($_GET['tab'] ?? '', ['availability', 'profile'], true) ?$_GET['tab'] : 'availability';
-$todayMin  =$now->format('Y-m-d');
+$todayMin  = $now->format('Y-m-d');
 
 $pageTitle = 'Counselor dashboard';
 require __DIR__ . '/includes/header.php';
@@ -253,7 +259,7 @@ require __DIR__ . '/includes/header.php';
             <p class="muted small">No pending booking requests.</p>
           <?php else: ?>
             <ul class="rows">
-              <?php foreach ($pendingRequests as$req): ?>
+              <?php foreach ($pendingRequests as $req): ?>
                 <?php
                 $sid = (int) $req['student_id'];$assessText = format_student_assessment($studentData[$sid]['assessment'] ?? null);
                 ?>
@@ -300,7 +306,7 @@ require __DIR__ . '/includes/header.php';
             <p class="muted small">No upcoming confirmed sessions.</p>
           <?php else: ?>
             <ul class="rows">
-              <?php foreach ($upcomingSessions as$up): ?>
+              <?php foreach ($upcomingSessions as $up): ?>
                 <?php
                 $sid = (int) $up['student_id'];$assessText = format_student_assessment($studentData[$sid]['assessment'] ?? null);
                 ?>
@@ -358,9 +364,9 @@ require __DIR__ . '/includes/header.php';
               <div class="field">
                 <label for="session">Session (started)</label>
                 <select id="session" name="booking_id" required>
-                  <?php foreach ($needsNotes as$nn): ?>
+                  <?php foreach ($needsNotes as $nn): ?>
                     <option value="<?= e((int) $nn['id']) ?>">
-                      <?= e($nn['other_name']) ?> · <?= e(format_datetime((string)$nn['start_time'])) ?>
+                      <?= e($nn['other_name']) ?> · <?= e(format_datetime((string) $nn['start_time'])) ?>
                     </option>
                   <?php endforeach; ?>
                 </select>
@@ -385,7 +391,7 @@ require __DIR__ . '/includes/header.php';
             <p class="muted small">No past sessions yet.</p>
           <?php else: ?>
             <ul class="rows">
-              <?php foreach (array_slice($pastSessions, 0, 10) as$ps): ?>
+              <?php foreach (array_slice($pastSessions, 0, 10) as $ps): ?>
                 <li style="display:block">
                   <div>
                     <strong><?= e($ps['other_name']) ?></strong>
@@ -432,7 +438,7 @@ require __DIR__ . '/includes/header.php';
               <p class="muted small" style="margin-top:14px">No future slots added yet.</p>
             <?php else: ?>
               <ul class="rows" style="margin-top:14px">
-                <?php foreach ($mySlots as$sl): ?>
+                <?php foreach ($mySlots as $sl): ?>
                   <li>
                     <span><?= e(format_datetime((string) $sl['start_time'])) ?></span>
                     <?php if ((int) $sl['is_booked'] === 1): ?>

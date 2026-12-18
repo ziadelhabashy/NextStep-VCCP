@@ -1,14 +1,6 @@
 <?php
-/*
- * File:    admin-action.php
- * Owner:   Marwan Farag
- * Covers:  FR-28, FR-29 (counselors and users), FR-30 (questions),
- *          FR-26 (resources), FR-25 (reviews), NFR-02, NFR-05
- *
- * Every button of admin-dashboard.php posts here. Order of every action:
- * admin only, CSRF check, read the input (ids as integers), check it,
- * change the data, flash the result, go back to the dashboard.
- */
+// admin-action.php - every admin button posts here (Marwan)
+
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/resources.php'; // youtube_url()
 if (is_file(__DIR__ . '/includes/reviews.php')) {
@@ -51,7 +43,7 @@ function refresh_rating(PDO $pdo, int $counselorId): void
 
 switch ($action) {
 
-    // ---- M6: counselors waiting for approval
+    // counselors waiting for approval
     case 'approve':
     case 'reject':
         $newStatus = $action === 'approve' ? 'active' : 'inactive';
@@ -64,7 +56,7 @@ switch ($action) {
         }
         break;
 
-    // ---- M6: deactivate and reactivate users (never an admin, never yourself)
+    // deactivate and reactivate users (never an admin, never yourself)
     case 'deactivate':
     case 'reactivate':
         if ($id === (int) $admin['id']) {
@@ -81,7 +73,7 @@ switch ($action) {
         }
         break;
 
-    // ---- M7: assessment questions
+    // assessment questions
     case 'add_question':
         $text     = trim((string) ($_POST['text'] ?? ''));
         $category = (string) ($_POST['category'] ?? '');
@@ -119,7 +111,7 @@ switch ($action) {
         flash('success', (int) $isActive === 1 ? 'Question hidden' : 'Question shown again');
         break;
 
-    // ---- M7: resources
+    // resources
     case 'publish_resource':
         $title    = trim((string) ($_POST['title'] ?? ''));
         $category = (string) ($_POST['category'] ?? '');
@@ -149,7 +141,7 @@ switch ($action) {
         flash($stmt->rowCount() === 1 ? 'success' : 'error', $stmt->rowCount() === 1 ? 'Resource deleted' : 'Resource not found');
         break;
 
-    // ---- M7: remove a review and recalculate the counselor's rating
+    // remove a review and recalculate the counselor's rating
     case 'remove_review':
         $pdo->beginTransaction();
         $stmt = $pdo->prepare('SELECT b.counselor_id FROM reviews r JOIN bookings b ON b.id = r.booking_id WHERE r.id = ? FOR UPDATE');
