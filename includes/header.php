@@ -14,6 +14,7 @@ $headerRole = $headerUser['role'] ?? 'guest';
 
 // Unread messages for the badge. Uses Youssef's unread_count() when it exists.
 $headerUnread = 0;
+// unread messages count for the menu
 if ($headerUser !== null && $headerRole !== 'admin') {
     if (function_exists('unread_count')) {
         $headerUnread = (int) unread_count((int) $headerUser['id']);
@@ -60,6 +61,7 @@ $headerMenu = $headerMenus[$headerRole] ?? $headerMenus['guest'];
 // The current page gets class="active". Pages that are not in the menu
 // light up the menu item they belong to.
 $headerPage = basename((string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+// which menu link is the current page
 $headerPage = [
     'forgot-password.php' => 'login.php',
     'reset-password.php'  => 'login.php',

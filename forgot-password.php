@@ -3,11 +3,13 @@
 
 require_once __DIR__ . '/includes/functions.php';
 
+// same message for every email, so nobody learns which emails have accounts
 const SENT_MESSAGE = 'If this email has an account, we sent a reset link';
 
 $email = '';
 $fieldErrors = [];
 
+// the form was sent
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     verify_csrf();
 
@@ -16,10 +18,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $fieldErrors['email'] = 'Enter a valid email address, like name@example.com.';
     } else {
+        // look for the account
         $stmt = $pdo->prepare('SELECT id, full_name FROM users WHERE email = ?');
         $stmt->execute([$email]);
         $user = $stmt->fetch();
 
+        // account found: make a new reset link and "email" it
         if ($user) {
             $userId = (int) $user['id'];
             $token  = bin2hex(random_bytes(32));

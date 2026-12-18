@@ -6,6 +6,7 @@ require_once __DIR__ . '/includes/functions.php';
 $viewer = current_user();
 $counselorId = (int) ($_GET['id'] ?? 0);
 
+// the id in the link must be a number
 if ($counselorId <= 0) {
     $backLink = ($viewer && $viewer['role'] === 'student') ? 'counselors.php' : 'explore-counselors.php';
     error_page(404, 'Counselor not found', 'This counselor does not exist.', $backLink, 'Back to counselors');
@@ -23,6 +24,7 @@ $stmt = $pdo->prepare(
 $stmt->execute([$counselorId]);
 $counselor = $stmt->fetch();
 
+// no active counselor with this id
 if (!$counselor) {
     $backLink = ($viewer && $viewer['role'] === 'student') ? 'counselors.php' : 'explore-counselors.php';
     error_page(404, 'Counselor not found', 'This counselor is not available.', $backLink, 'Back to counselors');
@@ -38,6 +40,7 @@ $revStmt = $pdo->prepare(
       ORDER BY r.created_at DESC, r.id DESC
       LIMIT 10"
 );
+// the counselor's reviews
 $revStmt->execute([$counselorId]);
 $reviews = $revStmt->fetchAll();
 
@@ -48,12 +51,14 @@ $slotStmt = $pdo->prepare(
       WHERE counselor_id = ? AND start_time > NOW()
       ORDER BY start_time ASC"
 );
+// the counselor's free slots in the future
 $slotStmt->execute([$counselorId]);
 $rawSlots = $slotStmt->fetchAll();
 
 // Group slots by date ('D j M', e.g., 'Mon 7 Dec')
 $slotsByDay = [];
 $hasFreeSlots = false;
+// group the free slots by day
 foreach ($rawSlots as $s) {
     $dayLabel = format_datetime((string) $s['start_time'], 'D j M');
     $slotsByDay[$dayLabel][] = $s;
@@ -65,6 +70,7 @@ foreach ($rawSlots as $s) {
 $specs = array_filter(array_map('trim', explode(',', (string) ($counselor['specialties'] ?? ''))));
 $backUrl = ($viewer && $viewer['role'] === 'student') ? 'counselors.php' : 'explore-counselors.php';
 
+// shows "Laila A." instead of the full name of the reviewer
 function reviewer_short_name(string $fullName): string
 {
     $parts = preg_split('/\s+/u', trim($fullName)) ?: ['Student'];

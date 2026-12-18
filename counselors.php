@@ -3,6 +3,7 @@
 
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/counselors.php';
+// only students see this page
 $user = require_role('student');
 $q = trim((string)($_GET['q'] ?? ''));
 $specialty = trim((string)($_GET['specialty'] ?? ''));

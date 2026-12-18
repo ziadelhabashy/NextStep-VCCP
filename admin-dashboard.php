@@ -3,6 +3,7 @@
 
 require_once __DIR__ . '/includes/functions.php';
 
+// only the admin can open this page
 $admin = require_role('admin');
 
 const ADMIN_TABS = ['users', 'questions', 'resources', 'reviews'];
@@ -42,6 +43,7 @@ $users = $pdo->query(
       ORDER BY FIELD(role, 'admin', 'counselor', 'student'), full_name"
 )->fetchAll();
 
+// data for the tabs: questions, resources and reviews
 $questions = $pdo->query('SELECT id, text, category, is_active FROM assessment_questions ORDER BY id')->fetchAll();
 $activeQuestions = count(array_filter($questions, fn ($q) => (int) $q['is_active'] === 1));
 
@@ -61,6 +63,7 @@ $reviews = $pdo->query(
       ORDER BY r.created_at DESC, r.id DESC"
 )->fetchAll();
 
+// colour of each status badge
 $statusClass = ['active' => 'status-confirmed', 'pending' => 'status-pending', 'inactive' => 'status-declined'];
 
 // Prints a small form that posts one action to admin-action.php.

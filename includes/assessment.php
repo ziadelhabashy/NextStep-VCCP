@@ -30,6 +30,7 @@ function validate_assessment_answers(array $questions, array $rawAnswers): array
     $cleaned = [];
     $missing = [];
 
+    // go through every question and check its answer
     foreach ($questions as $q) {
         $qid = (int) ($q['id'] ?? 0);
         if ($qid <= 0) {
@@ -65,6 +66,7 @@ function score_answers(array $questions, array $answers): array
     $scores = ['R' => 0, 'I' => 0, 'A' => 0, 'S' => 0, 'E' => 0, 'C' => 0];
     $counts = ['R' => 0, 'I' => 0, 'A' => 0, 'S' => 0, 'E' => 0, 'C' => 0];
 
+    // add each answer to the score of its type
     foreach ($questions as $q) {
         $qid = (int) ($q['id'] ?? 0);
         $cat = strtoupper((string) ($q['category'] ?? ''));
@@ -80,6 +82,7 @@ function score_answers(array $questions, array $answers): array
 
     $maxPerType = [];
     $maxScore = 0;
+    // the highest possible score of each type
     foreach (HOLLAND_ORDER as $cat) {
         $m = $counts[$cat] * 5;
         $maxPerType[$cat] = $m;
@@ -95,6 +98,7 @@ function score_answers(array $questions, array $answers): array
     $orderIndex = array_flip(HOLLAND_ORDER);
     $ranked = HOLLAND_ORDER;
     usort($ranked, static function (string $a, string $b) use ($scores, $orderIndex): int {
+        // sort the types by score, ties keep the R I A S E C order
         if ($scores[$a] !== $scores[$b]) {
             return $scores[$b] <=> $scores[$a];
         }
@@ -115,6 +119,7 @@ function score_answers(array $questions, array $answers): array
 function insert_assessment_result(PDO $pdo, int $studentId, array $scored): int
 {
     $scores = $scored['scores'];
+    // save the result
     $stmt = $pdo->prepare(
         'INSERT INTO assessment_results
             (student_id, score_r, score_i, score_a, score_s, score_e, score_c, max_score, top_codes, taken_at)
@@ -139,6 +144,7 @@ function insert_assessment_result(PDO $pdo, int $studentId, array $scored): int
 // for this user. Returns the new result id, or null.
 function save_free_test(int $userId): ?int
 {
+    // nothing to save
     if ($userId <= 0 || empty($_SESSION['free_answers']) || !is_array($_SESSION['free_answers'])) {
         return null;
     }
@@ -154,6 +160,7 @@ function save_free_test(int $userId): ?int
     }
 
     $pdo = db();
+    // score the free test with the current questions
     $stmt = $pdo->query('SELECT id, text, category FROM assessment_questions WHERE is_active = 1 ORDER BY id ASC');
     $questions = $stmt->fetchAll();
     if (!$questions) {
@@ -177,6 +184,7 @@ function save_free_test(int $userId): ?int
 // booking with the student. Otherwise null.
 function latest_result_for_counselor(int $counselorId, int $studentId): ?array
 {
+    // check the ids
     if ($counselorId <= 0 || $studentId <= 0) {
         return null;
     }

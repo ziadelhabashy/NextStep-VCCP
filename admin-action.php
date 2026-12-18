@@ -7,13 +7,16 @@ if (is_file(__DIR__ . '/includes/reviews.php')) {
     require_once __DIR__ . '/includes/reviews.php'; // Youssef's recalculate_rating()
 }
 
+// only the admin can use this page
 $admin = require_role('admin');
 
+// only POST requests, with a valid CSRF token
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     redirect('admin-dashboard.php');
 }
 verify_csrf();
 
+// which button was pressed, and which row
 $action = (string) ($_POST['action'] ?? '');
 $id     = (int) ($_POST['id'] ?? 0);
 $tab    = in_array($_POST['tab'] ?? '', ['users', 'questions', 'resources', 'reviews'], true) ? $_POST['tab'] : 'users';
@@ -41,12 +44,14 @@ function refresh_rating(PDO $pdo, int $counselorId): void
     )->execute([$counselorId]);
 }
 
+// do the action of the button
 switch ($action) {
 
     // counselors waiting for approval
     case 'approve':
     case 'reject':
         $newStatus = $action === 'approve' ? 'active' : 'inactive';
+        // approve or reject a pending counselor
         $stmt = $pdo->prepare("UPDATE users SET status = ? WHERE id = ? AND role = 'counselor' AND status = 'pending'");
         $stmt->execute([$newStatus, $id]);
         if ($stmt->rowCount() === 1) {
@@ -59,11 +64,13 @@ switch ($action) {
     // deactivate and reactivate users (never an admin, never yourself)
     case 'deactivate':
     case 'reactivate':
+        // the admin can not deactivate their own account
         if ($id === (int) $admin['id']) {
             flash('error', 'You can not change your own account');
             break;
         }
         [$from, $to] = $action === 'deactivate' ? ['active', 'inactive'] : ['inactive', 'active'];
+        // change the status (admins are never changed)
         $stmt = $pdo->prepare("UPDATE users SET status = ? WHERE id = ? AND role <> 'admin' AND status = ?");
         $stmt->execute([$to, $id, $from]);
         if ($stmt->rowCount() === 1) {
@@ -77,6 +84,7 @@ switch ($action) {
     case 'add_question':
         $text     = trim((string) ($_POST['text'] ?? ''));
         $category = (string) ($_POST['category'] ?? '');
+        // check the question text
         if ($text === '' || mb_strlen($text, 'UTF-8') > 255) {
             flash('error', 'The question must be 1 to 255 characters');
         } elseif (!in_array($category, ['R', 'I', 'A', 'S', 'E', 'C'], true)) {
@@ -89,6 +97,7 @@ switch ($action) {
         break;
 
     case 'toggle_question':
+        // turn a question on or off, but keep at least 30 active questions
         $pdo->beginTransaction();
         $stmt = $pdo->prepare('SELECT is_active FROM assessment_questions WHERE id = ? FOR UPDATE');
         $stmt->execute([$id]);
@@ -117,6 +126,7 @@ switch ($action) {
         $category = (string) ($_POST['category'] ?? '');
         $content  = trim((string) ($_POST['content'] ?? ''));
         $video    = youtube_url((string) ($_POST['video_url'] ?? ''));
+        // check the resource fields
         if ($title === '' || mb_strlen($title, 'UTF-8') > 200) {
             flash('error', 'The title must be 1 to 200 characters');
         } elseif (!in_array($category, ['Guide', 'Interview tips', 'Article'], true)) {
@@ -133,6 +143,7 @@ switch ($action) {
         break;
 
     case 'delete_resource':
+        // delete only after the admin confirmed
         if (($_POST['confirm'] ?? '') !== 'yes') {
             redirect('admin-dashboard.php?tab=resources&confirm_resource=' . $id . '#users');
         }
@@ -143,6 +154,7 @@ switch ($action) {
 
     // remove a review and recalculate the counselor's rating
     case 'remove_review':
+        // delete the review, then update the counselor's rating
         $pdo->beginTransaction();
         $stmt = $pdo->prepare('SELECT b.counselor_id FROM reviews r JOIN bookings b ON b.id = r.booking_id WHERE r.id = ? FOR UPDATE');
         $stmt->execute([$id]);
@@ -162,4 +174,5 @@ switch ($action) {
         flash('error', 'Unknown action');
 }
 
+// back to the same tab of the dashboard
 redirect($back);

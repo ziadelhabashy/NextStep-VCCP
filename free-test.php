@@ -4,10 +4,12 @@
 require_once __DIR__ . '/includes/assessment.php';
 
 $existingUser = current_user();
+// logged-in users take the normal assessment instead
 if ($existingUser !== null) {
     redirect(dashboard_for($existingUser['role']));
 }
 
+// load the active questions
 $qStmt = $pdo->query('SELECT id, text, category FROM assessment_questions WHERE is_active = 1 ORDER BY id ASC');
 $questions = $qStmt->fetchAll();
 
@@ -15,6 +17,7 @@ $postedAnswers = [];
 $missingIds = [];
 $showGate = false;
 
+// the answers were sent
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     verify_csrf();
 
@@ -25,6 +28,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $postedAnswers = $rawAnswers;
 
     $validation = validate_assessment_answers($questions, $rawAnswers);
+    // some questions are not answered: show the form again
     if (!$validation['valid']) {
         $missingIds = $validation['missing_ids'];
         flash('error', 'Answer every question to see your results');
@@ -37,12 +41,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 } elseif (!empty($_SESSION['free_answers']) && is_array($_SESSION['free_answers'])) {
     $savedAt = (int) ($_SESSION['free_answers']['saved_at'] ?? 0);
+    // a free test from less than 2 hours ago is still waiting in the session
     if ($savedAt > 0 && (time() - $savedAt) < 7200 && is_array($_SESSION['free_answers']['answers'] ?? null)) {
         $postedAnswers = $_SESSION['free_answers']['answers'];
         $showGate = true;
     }
 }
 
+// the five answer choices
 $choices = [
     1 => 'Strongly disagree',
     2 => 'Disagree',

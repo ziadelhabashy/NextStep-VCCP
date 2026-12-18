@@ -6,16 +6,19 @@ require_once __DIR__ . '/includes/functions.php';
 const ALLOWED_ROLES = ['student', 'counselor'];
 
 $current = current_user();
+// someone who is already logged in goes to their dashboard
 if ($current !== null) {
     redirect(dashboard_for($current['role']));
 }
 
+// values shown again in the form after an error
 $fullName  = '';
 $email     = '';
 $role      = (($_GET['role'] ?? '') === 'counselor') ? 'counselor' : 'student';
 $errors    = [];
 $formError = '';
 
+// the form was sent
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     verify_csrf();
 
@@ -32,6 +35,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $errors['full_name'] = 'Your name can be at most 100 characters.';
     }
 
+    // check each field
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email, 'UTF-8') > 190) {
         $errors['email'] = 'Enter a valid email address, like name@example.com.';
     }
@@ -51,6 +55,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 
     if (!isset($errors['email'])) {
+        // the email must not be used by another account
         $stmt = $pdo->prepare('SELECT 1 FROM users WHERE email = ?');
         $stmt->execute([$email]);
         if ($stmt->fetchColumn()) {
@@ -58,6 +63,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         }
     }
 
+    // everything is fine: save the new user
     if (!$errors && $formError === '') {
         $status = $role === 'student' ? 'active' : 'pending';
         try {

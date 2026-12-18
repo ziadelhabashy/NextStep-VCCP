@@ -13,6 +13,7 @@ const RESOURCE_CATEGORIES = ['Guide', 'Interview tips', 'Article'];
 function youtube_url(string $url): ?string
 {
     $url = trim($url);
+    // empty is allowed (no video)
     if ($url === '') {
         return '';
     }
@@ -21,6 +22,7 @@ function youtube_url(string $url): ?string
     }
     $parts = parse_url($url);
     $host  = strtolower($parts['host'] ?? '');
+    // only https links to YouTube
     $ok    = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'];
     if (strtolower($parts['scheme'] ?? '') !== 'https' || !in_array($host, $ok, true)
         || isset($parts['user']) || isset($parts['pass']) || isset($parts['port'])) {
@@ -43,12 +45,14 @@ function find_resources(string $q = '', string $category = ''): array
     $params = [];
 
     $q = trim($q);
+    // search in title and content
     if ($q !== '') {
         $like = '%' . addcslashes($q, '\\%_') . '%';
         $sql .= ' AND (title LIKE ? OR content LIKE ?)';
         $params[] = $like;
         $params[] = $like;
     }
+    // filter by category
     if (in_array($category, RESOURCE_CATEGORIES, true)) {
         $sql .= ' AND category = ?';
         $params[] = $category;
@@ -67,6 +71,7 @@ function show_resources(string $action, string $q, string $category): void
 {
     $resources = find_resources($q, $category);
     $groups = [];
+    // group the resources by category
     foreach ($resources as $r) {
         $groups[$r['category']][] = $r;
     }

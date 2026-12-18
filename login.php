@@ -4,20 +4,25 @@
 require_once __DIR__ . '/includes/functions.php';
 
 $current = current_user();
+// someone who is already logged in goes to their dashboard
 if ($current !== null) {
     redirect(dashboard_for($current['role']));
 }
 
+// values shown again in the form after an error
 $email = '';
 $formError = '';
 $fieldErrors = [];
 
+// the form was sent
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     verify_csrf();
 
+    // read the form (emails are saved in lower case)
     $email    = mb_strtolower(trim((string) ($_POST['email'] ?? '')), 'UTF-8');
     $password = (string) ($_POST['password'] ?? '');
 
+    // check the fields are filled correctly
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $fieldErrors['email'] = 'Enter a valid email address, like name@example.com.';
     }
@@ -26,6 +31,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 
     if (!$fieldErrors) {
+        // find the user by email
         $stmt = $pdo->prepare('SELECT id, password_hash, role, status FROM users WHERE email = ?');
         $stmt->execute([$email]);
         $user = $stmt->fetch();
@@ -41,6 +47,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         } else {
             $userId = (int) $user['id'];
 
+            // password is right and account is active: log in and go to the dashboard
             login_user($userId);
             redirect($user['role'] === 'student' ? student_landing_page($userId) : dashboard_for($user['role']));
         }

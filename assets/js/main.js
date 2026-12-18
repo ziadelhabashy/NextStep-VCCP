@@ -1,6 +1,7 @@
 // main.js - browser helpers (Ziad). Every check here is done again in PHP,
 // so the forms also work with JavaScript turned off.
 
+// when the page is loaded, start every helper (each one does nothing if its part is not on the page)
 document.addEventListener("DOMContentLoaded", () => {
   initDates();
   initNav();
@@ -18,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 let toastTimer;
 
+// small message at the bottom of the screen
 function toast(message) {
   let el = document.querySelector(".toast");
   if (!el) {
@@ -31,6 +33,7 @@ function toast(message) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
 }
 
+// show or clear the red message under a field
 function setError(field, message) {
   const wrap = field.closest(".field");
   if (!wrap) return;
@@ -39,6 +42,7 @@ function setError(field, message) {
   if (err) err.textContent = message || "";
 }
 
+// write real dates on elements with data-day-offset, and block past dates in date inputs
 function initDates() {
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -56,6 +60,7 @@ function initDates() {
   document.querySelectorAll("input[data-min-today]").forEach(input => { input.min = today; });
 }
 
+// open and close the menu on small screens
 function initNav() {
   const btn = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".nav");
@@ -63,6 +68,7 @@ function initNav() {
   btn.addEventListener("click", () => nav.classList.toggle("open"));
 }
 
+// switch between tabs without reloading the page
 function initTabs() {
   document.querySelectorAll("[data-tabs]").forEach(group => {
     const buttons = group.querySelectorAll(".tabs button");
@@ -74,6 +80,7 @@ function initTabs() {
   });
 }
 
+// quick checks on the account forms before they are sent
 function initForms() {
   const form = document.querySelector("form[data-validate]");
   if (!form) return;
@@ -151,6 +158,7 @@ function initAssessment() {
   });
 }
 
+// filter the counselor cards by specialty and rating
 function initCounselorFilters() {
   const list = document.querySelector("#counselor-list");
   if (!list) return;
@@ -170,6 +178,7 @@ function initCounselorFilters() {
   [search, spec, rating].forEach(el => el.addEventListener("input", apply));
 }
 
+// prototype forms that only show a message
 function initDemoForms() {
   document.querySelectorAll("form[data-demo-message]").forEach(form => {
     form.addEventListener("submit", e => {
@@ -181,6 +190,7 @@ function initDemoForms() {
   });
 }
 
+// prototype buttons that change a row's status on the page
 function initRowActions() {
   const map = {
     accept: ["confirmed", "Confirmed", "Booking confirmed. A meeting link was sent to the student."],
@@ -215,6 +225,7 @@ function initRowActions() {
   });
 }
 
+// prototype form that adds a slot to the list on the page
 function initSlotForm() {
   const form = document.querySelector("#slot-form");
   if (!form) return;
@@ -231,6 +242,7 @@ function initSlotForm() {
   });
 }
 
+// chat box: scroll to the newest message
 function initChat() {
   const form = document.querySelector("#chat-form");
   if (!form) return;
@@ -254,6 +266,7 @@ function initChat() {
   });
 }
 
+// search and filter the resources on the page
 function initResourceFilter() {
   const search = document.querySelector("#resource-search");
   if (!search) return;
@@ -276,6 +289,7 @@ function initResourceFilter() {
   [search, cat].forEach(el => el.addEventListener("input", apply));
 }
 
+// prototype form that adds a question row to the table
 function initQuestions() {
   const form = document.querySelector("#question-form");
   if (!form) return;
