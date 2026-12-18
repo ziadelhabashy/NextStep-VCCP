@@ -66,7 +66,7 @@ successful reset logs the browser out.
 | 6 | Timeout after 30 minutes and deactivated users logged out | `current_user()`; TC-Z13 and TC-M09 pass. | Pass |
 | 7 | Logout ends the session on the server and deletes the cookie | `end_session()`. | Pass |
 | 8 | Passwords stored with bcrypt, never in plain text | `password_hash` / `password_verify`; TC-Z01. | Pass |
-| 9 | Login does not reveal which emails exist | Same message and a dummy hash for unknown emails; TC-Z09. | Pass |
+| 9 | Login does not reveal which emails exist | Same message for a wrong email and a wrong password; TC-Z09. | Pass |
 | 10 | Reset links: random, stored as a hash, one use, 1 hour | `forgot-password.php`, `reset-password.php`; TC-Z14. | Pass |
 | 11 | Pages behind a login are not cached (Back after logout) | `Cache-Control: no-store` in `require_role()`. | Pass |
 | 12 | Errors are not shown to users | `display_errors` off, errors go to `logs/php-error.log`. | Pass |

@@ -1,4 +1,6 @@
 <?php
+// join.php - opens the meeting link of a booking (Youssef)
+
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/bookings.php';
 $user = require_role('student', 'counselor');
@@ -13,7 +15,7 @@ if (!can_join($booking)) {
     error_page(403, 'Session unavailable', 'The session can be joined from 10 minutes before its start until 60 minutes after it begins.', $user['role'] === 'student' ? 'bookings.php' : 'counselor-dashboard.php', 'Back to bookings');
 }
 $meetingLink = (string)$booking['meeting_link'];
-// FR-20 (b): the counselor pasted this link; check it again before redirecting.
+// The counselor pasted this link; check it again before redirecting.
 if (clean_meeting_link($meetingLink) === null) {
     error_page(503, 'Meeting link unavailable', 'The counselor has not provided a valid meeting link yet.', $user['role'] === 'student' ? 'bookings.php' : 'counselor-dashboard.php', 'Back');
 }

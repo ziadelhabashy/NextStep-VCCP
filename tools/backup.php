@@ -1,19 +1,6 @@
 <?php
-/*
- * File:    tools/backup.php
- * Owner:   Marwan Farag
- * Covers:  NFR-09 (backups)
- *
- * Saves a full copy of the nextstep database to
- * backups/nextstep-YYYY-MM-DD.sql and keeps only the newest 8 files.
- * Run it from the command line only (never from the browser):
- *
- *   C:\xampp\php\php.exe tools\backup.php
- *
- * tools/backup.bat runs the same command and is what Windows Task Scheduler
- * starts once a week (see docs/backup.md).
- */
-declare(strict_types=1);
+// tools/backup.php - saves the database to backups/ and keeps the newest 8 (Marwan)
+// Run from the command line: C:\xampp\php\php.exe tools\backup.php
 
 if (PHP_SAPI !== 'cli') {
     http_response_code(403);
@@ -30,7 +17,7 @@ if (!is_dir($backupDir) && !mkdir($backupDir, 0775, true)) {
     exit(1);
 }
 // The backups hold the whole database, so the folder must stay closed to the
-// browser even if its .htaccess was deleted (task Z10).
+// browser even if its .htaccess was deleted.
 if (!is_file($backupDir . '/.htaccess')) {
     file_put_contents($backupDir . '/.htaccess', "Require all denied\n");
 }
@@ -53,7 +40,9 @@ $command = escapeshellarg($mysqldump)
 exec($command . ' 2>&1', $output, $code);
 if ($code !== 0 || !is_file($file) || filesize($file) === 0) {
     fwrite(STDERR, "Backup FAILED:\n" . implode("\n", $output) . "\n");
-    @unlink($file);
+    if (is_file($file)) {
+        unlink($file);
+    }
     exit(1);
 }
 echo 'Backup saved: ' . $file . ' (' . round(filesize($file) / 1024) . " KB)\n";

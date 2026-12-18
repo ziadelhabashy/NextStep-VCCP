@@ -1,8 +1,6 @@
 <?php
-/*
- * By:     Youssef Wael
- * Covers: FR-35, FR-36 (UR-12)
- */
+// messages.php - student messages (Youssef)
+
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/messages.php';
 $user = require_role('student');

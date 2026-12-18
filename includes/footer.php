@@ -1,14 +1,7 @@
 <?php
-/*
- * File:    includes/footer.php
- * Owner:   Marwan Farag
- * Covers:  NFR-11 (one footer for every page)
- *
- * The end of every page: closes <main>, prints the site footer with the
- * Facebook, Instagram and TikTok links, then loads main.js.
- * Optional setting before the require:
- *   $showSiteFooter = false;   // no footer bar (log in and sign-up pages)
- */
+// includes/footer.php - the end of every page (Marwan)
+// Set $showSiteFooter = false before the require to hide the footer bar.
+
 $showSiteFooter = $showSiteFooter ?? true;
 ?>
 </main>

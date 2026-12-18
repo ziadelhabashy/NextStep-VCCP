@@ -1,14 +1,6 @@
 <?php
-/*
- * File:    admin-dashboard.php
- * Owner:   Marwan Farag
- * Covers:  FR-28 to FR-31, FR-25, FR-30 (UR-21 to UR-24)
- *
- * Admin only. Shows the numbers (M5), the counselors waiting for approval and
- * four tabs: users (M6), assessment questions, resources and reviews (M7).
- * Every button posts to admin-action.php, which changes the data, sets a
- * flash message and comes back here (?tab=... opens the right tab).
- */
+// admin-dashboard.php - admin dashboard: stats, approvals and the four tabs (Marwan)
+
 require_once __DIR__ . '/includes/functions.php';
 
 $admin = require_role('admin');
@@ -20,7 +12,7 @@ const CATEGORY_NAMES = [
 ];
 $tab = in_array($_GET['tab'] ?? '', ADMIN_TABS, true) ? $_GET['tab'] : 'users';
 
-// ---- M5: the numbers, in one query
+// the numbers, in one query
 $stats = $pdo->query(
     "SELECT
         (SELECT COUNT(*) FROM users WHERE role = 'student') AS students,
@@ -35,7 +27,7 @@ $pendingCounselors = (int) $stats['pending_counselors'];
 $bookingsMonth     = (int) $stats['bookings_month'];
 $avgRating         = $stats['avg_rating'] === null ? 'No reviews yet' : 'avg rating ' . number_format((float) $stats['avg_rating'], 1);
 
-// ---- Counselors waiting for approval
+// Counselors waiting for approval
 $pending = $pdo->query(
     "SELECT u.id, u.full_name, u.email, u.created_at, cp.title, cp.experience_years
        FROM users u
@@ -44,7 +36,7 @@ $pending = $pdo->query(
       ORDER BY u.created_at ASC, u.id ASC"
 )->fetchAll();
 
-// ---- Tabs
+// Tabs
 $users = $pdo->query(
     "SELECT id, full_name, email, role, status FROM users
       ORDER BY FIELD(role, 'admin', 'counselor', 'student'), full_name"

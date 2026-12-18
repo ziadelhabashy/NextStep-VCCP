@@ -1,8 +1,6 @@
 <?php
-/*
- * By:     Youssef Wael
- * Covers: FR-27, FR-28, FR-29, FR-31, FR-33, FR-37 (UR-09, UR-10, UR-11, UR-13)
- */
+// bookings.php - my bookings page (Youssef)
+
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/bookings.php';
 require_once __DIR__ . '/includes/messages.php';

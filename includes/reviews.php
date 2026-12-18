@@ -1,7 +1,7 @@
 <?php
-declare(strict_types=1);
+// includes/reviews.php - review helpers (Youssef)
 
-/** Recalculate and persist the average rating and review count for one counselor. */
+// Updates a counselor's average rating and review count.
 function recalculate_rating(int $counselorId): void
 {
     $pdo = db();

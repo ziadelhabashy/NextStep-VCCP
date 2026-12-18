@@ -1,17 +1,6 @@
 <?php
-/*
- * File:    forgot-password.php
- * Owner:   Ziad El-Habashy
- * Covers:  FR-04, NFR-02 (task Z7)
- *
- * - One email field. The answer is always "If this email has an account, we
- *   sent a reset link", so nobody can learn which emails exist.
- * - If the account exists: its old reset tokens are deleted and a new one is
- *   made (64 random hex characters). Only the sha256 hash of the token is
- *   stored, with expires_at one hour from now.
- * - The email with the link is written to logs/emails.log. While DEMO_MAIL
- *   is true the link is also shown on this page.
- */
+// forgot-password.php - sends a password reset link (Ziad)
+
 require_once __DIR__ . '/includes/functions.php';
 
 const SENT_MESSAGE = 'If this email has an account, we sent a reset link';
@@ -67,13 +56,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 $flashes  = take_flashes();
 $demoLink = $_SESSION['demo_reset_link'] ?? null;
 unset($_SESSION['demo_reset_link']);
-?>
-<!--
-  By:     Ziad El-Habashy
-  Covers: FR-04
--->
 
-<?php
 $pageTitle = 'Reset your password';
 $mainClass = 'auth';
 $showFlashes = false; // this page shows them inside the form

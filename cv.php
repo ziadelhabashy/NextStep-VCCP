@@ -1,10 +1,5 @@
 <?php
-/*
-  By:     Yassin Elnaggar
-  Covers: FR-07, NFR-04, NFR-05
-*/
-
-declare(strict_types=1);
+// cv.php - download a student's CV (Yassin)
 
 require_once __DIR__ . '/includes/functions.php';
 

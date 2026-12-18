@@ -1,4 +1,6 @@
 <?php
+// review.php - student reviews a finished session (Youssef)
+
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/reviews.php';
 $user = require_role('student');

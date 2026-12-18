@@ -1,10 +1,5 @@
 <?php
-/*
-  By:     Yassin Elnaggar
-  Covers: FR-11, NFR-05
-*/
-
-declare(strict_types=1);
+// results.php - assessment results (Yassin)
 
 require_once __DIR__ . '/includes/assessment.php';
 

@@ -1,30 +1,11 @@
 <?php
-/*
- * File:    includes/functions.php
- * Owner:   Ziad El-Habashy
- * Purpose: Shared helpers for every page: session and timeout, the logged-in
- *          user, role checks, CSRF, escaping, flash messages and redirects.
- * Covers:  FR-03 (role restriction), NFR-02 (CSRF, XSS), NFR-03 (timeout).
- *
- * Every page starts with:
- *     require_once __DIR__ . '/includes/functions.php';
- * This also opens the database ($pdo, or db()) and starts the session.
- *
- * Shared names (do not rename): require_role, current_user, verify_csrf,
- * csrf_field, e, flash, take_flashes, redirect, dashboard_for.
- */
-
-declare(strict_types=1);
+// includes/functions.php - shared helpers used by every page (Ziad)
+// Every page starts with: require_once __DIR__ . '/includes/functions.php';
 
 require_once __DIR__ . '/../config/db.php';
 
 // Seconds without a request before a logged-in user is logged out (30 min).
-// For test TC-Z13 you may lower it to 60 on your laptop.
 const SESSION_TIMEOUT = 1800;
-
-// The three flash message types. They match .alert-success, .alert-error and
-// .alert-warning in style.css.
-const FLASH_TYPES = ['success', 'error', 'warning'];
 
 // Basic security headers for every page.
 if (!headers_sent()) {
@@ -35,14 +16,10 @@ if (!headers_sent()) {
 
 start_session();
 
-// ---------------------------------------------------------------------
 // Session
-// ---------------------------------------------------------------------
 
-// Starts the PHP session (if it is not started yet) with a safe cookie:
-// HttpOnly (JavaScript can not read it), SameSite=Lax (not sent with forms
-// posted from other sites), Secure when the site runs on HTTPS, and strict
-// mode (PHP refuses session ids it did not create).
+// Starts the session with a safe cookie: HttpOnly, SameSite=Lax, Secure on
+// HTTPS, and strict mode (PHP only accepts session ids it made itself).
 function start_session(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
@@ -61,11 +38,8 @@ function start_session(): void
     session_start();
 }
 
-// Logs a user in after the password was checked: gives the session a new id
-// (stops session fixation) and stores only the user id and last_seen.
-// The only thing kept from before the login is a waiting free test
-// ($_SESSION['free_answers']), so save_free_test() can still save it.
-// Example (login.php):  login_user((int) $user['id']);
+// Logs the user in: new session id (stops session fixation), then keeps only
+// user_id, last_seen and a waiting free test.
 function login_user(int $userId): void
 {
     $freeAnswers = $_SESSION['free_answers'] ?? null;
@@ -80,10 +54,8 @@ function login_user(int $userId): void
     }
 }
 
-// Ends the session completely: empties it, deletes the cookie and destroys
-// it on the server, then starts a fresh empty session so a flash message can
-// still be shown on the next page.
-// Example (logout.php):  end_session(); flash('success', 'You have logged out'); redirect('index.php');
+// Logs out: empties the session, deletes the cookie and destroys the session.
+// A new empty session is started so a flash message can still be shown.
 function end_session(): void
 {
     $_SESSION = [];
@@ -103,18 +75,11 @@ function end_session(): void
     session_regenerate_id(true);
 }
 
-// ---------------------------------------------------------------------
 // The logged-in user and page protection
-// ---------------------------------------------------------------------
 
-// Returns the logged-in user as an array (id, full_name, email, role,
-// status, created_at), or null for a guest.
-// - After SESSION_TIMEOUT seconds without activity it ends the session and
-//   redirects to login.php with "You were logged out after 30 minutes
-//   without activity".
-// - It reads the user from the database on every request, so a user who was
-//   deactivated (or deleted) is logged out on the next click.
-// Example:  $user = current_user(); if ($user) { echo e($user['full_name']); }
+// Returns the logged-in user from the database, or null for a guest.
+// Logs the user out after 30 minutes without activity, or if the account was
+// deactivated or deleted.
 function current_user(): ?array
 {
     static $cached = null;
@@ -151,12 +116,8 @@ function current_user(): ?array
     return $user;
 }
 
-// Protects a page. Call it on the first line of every page that needs a
-// login, with the roles allowed to open it. Returns the logged-in user.
-// - Not logged in: redirects to login.php.
-// - Logged in with another role: answers 403 with a link to their dashboard.
-// Example:  $user = require_role('student');
-//           $user = require_role('student', 'counselor');
+// Call at the top of a page that needs a login. Sends guests to login.php and
+// shows 403 if the user's role is not in the list. Returns the user.
 function require_role(string ...$roles): array
 {
     $user = current_user();
@@ -182,9 +143,7 @@ function require_role(string ...$roles): array
     return $user;
 }
 
-// Returns the dashboard page of a role: admin-dashboard.php,
-// counselor-dashboard.php or student-dashboard.php.
-// Example:  redirect(dashboard_for($user['role']));
+// Returns the dashboard page of a role.
 function dashboard_for(string $role): string
 {
     $pages = [
@@ -195,12 +154,9 @@ function dashboard_for(string $role): string
     return $pages[$role] ?? 'index.php';
 }
 
-// ---------------------------------------------------------------------
 // CSRF protection
-// ---------------------------------------------------------------------
 
-// Returns this session's CSRF token, creating it the first time
-// (64 random hex characters).
+// Returns the CSRF token of this session (made the first time).
 function csrf_token(): string
 {
     if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
@@ -209,19 +165,13 @@ function csrf_token(): string
     return $_SESSION['csrf_token'];
 }
 
-// Returns the hidden input that carries the CSRF token. Put it inside every
-// <form method="post">.
-// Example (first line inside the form):  echo csrf_field();
+// Hidden input with the CSRF token. Put it in every POST form.
 function csrf_field(): string
 {
     return '<input type="hidden" name="csrf_token" value="' . e(csrf_token()) . '">';
 }
 
-// Checks the CSRF token sent with a POST form against the session token
-// (hash_equals, so the check takes the same time for any wrong token).
-// Missing or wrong token: answers 403 with a friendly page and stops.
-// Call it at the top of every action file, after require_role().
-// Example:  $user = require_role('student'); verify_csrf();
+// Stops the request with a 403 page if the CSRF token is missing or wrong.
 function verify_csrf(): void
 {
     $sent = $_POST['csrf_token'] ?? '';
@@ -242,35 +192,21 @@ function verify_csrf(): void
     }
 }
 
-// ---------------------------------------------------------------------
 // Output, messages and redirects
-// ---------------------------------------------------------------------
 
-// Escapes a value for HTML (htmlspecialchars, ENT_QUOTES, UTF-8). Use it on
-// every value you print, including inside attributes. null prints nothing.
-// Example:  echo '<p>' . e($user['full_name']) . '</p>';
+// Escapes a value before printing it in HTML (stops XSS).
 function e($value): string
 {
-    return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
-// Saves a message to show on the next page (after a redirect).
-// $type is one of: 'success', 'error', 'warning'.
-// Example:  flash('success', 'Profile saved'); redirect('student-dashboard.php');
+// Saves a message to show on the next page: 'success', 'error' or 'warning'.
 function flash(string $type, string $message): void
 {
-    if (!in_array($type, FLASH_TYPES, true)) {
-        throw new InvalidArgumentException('Unknown flash type: ' . $type);
-    }
     $_SESSION['flashes'][] = ['type' => $type, 'message' => $message];
 }
 
-// Returns all waiting flash messages and removes them, so each one is shown
-// once. Each item is ['type' => 'success'|'error'|'warning', 'message' => '...'].
-// Example (header.php):
-//   foreach (take_flashes() as $f) {
-//       echo '<div class="alert alert-' . e($f['type']) . '">' . e($f['message']) . '</div>';
-//   }
+// Returns the waiting flash messages and removes them.
 function take_flashes(): array
 {
     $flashes = $_SESSION['flashes'] ?? [];
@@ -278,21 +214,18 @@ function take_flashes(): array
     return is_array($flashes) ? $flashes : [];
 }
 
-// Sends the browser to another page and stops the script. Use only links
-// inside the site (for example 'login.php' or 'results.php?id=4').
-// Example:  redirect('bookings.php');
+// Goes to another page of this site and stops the script.
 function redirect(string $url): void
 {
-    // Only same-site paths: refuse anything with a scheme, "//" or a newline.
-    if (preg_match('~^([a-z][a-z0-9+.-]*:|//|\\\\)~i', $url) || preg_match('~[\r\n]~', $url)) {
+    // Only pages of this site, never a full address to another site.
+    if (str_contains($url, ':') || str_starts_with($url, '//') || str_starts_with($url, '\\')) {
         $url = 'index.php';
     }
     header('Location: ' . $url, true, 302);
     exit;
 }
 
-// Prints a full error page (403, 404 ...) with one link back, then stops.
-// Example:  error_page(404, 'Counselor not found', 'This counselor does not exist.', 'counselors.php', 'Back to counselors');
+// Prints an error page (403, 404 ...) with one link back, then stops.
 function error_page(int $status, string $title, string $message, string $linkHref = 'index.php', string $linkText = 'Go to the home page'): void
 {
     if (!headers_sent()) {
@@ -313,9 +246,8 @@ function error_page(int $status, string $title, string $message, string $linkHre
     exit;
 }
 
-// Returns the page a student goes to right after logging in or registering:
-// results.php?id=N when a free test was waiting (Yassin's save_free_test()
-// saved it for this student), otherwise student-dashboard.php. (Task Z9)
+// After login or sign-up a student goes to the results of a waiting free
+// test, or to the dashboard.
 function student_landing_page(int $userId): string
 {
     $assessment = __DIR__ . '/assessment.php';
@@ -331,12 +263,9 @@ function student_landing_page(int $userId): string
     return 'student-dashboard.php';
 }
 
-// ---------------------------------------------------------------------
-// Small display helpers (from the prototype)
-// ---------------------------------------------------------------------
+// Small display helpers
 
-// Returns the two initials of a name for the avatar circle, ignoring "Dr.".
-// Works with Arabic names. Example: initials('Dr. Nour Hassan') gives 'NH'.
+// Two initials of a name for the avatar circle, for example 'Dr. Nour Hassan' gives 'NH'.
 function initials(string $name): string
 {
     $clean = trim((string) preg_replace('/^Dr\.\s*/u', '', $name));
@@ -346,25 +275,21 @@ function initials(string $name): string
     return mb_strtoupper($first . $last, 'UTF-8');
 }
 
-// Returns a rating as five stars, rounded to the nearest whole star.
-// Example: stars(4.3) gives '★★★★☆'.
+// A rating as five stars, for example 4.3 gives '★★★★☆'.
 function stars(float $rating): string
 {
     $full = max(0, min(5, (int) round($rating)));
     return str_repeat('★', $full) . str_repeat('☆', 5 - $full);
 }
 
-// Formats a database DATETIME (Cairo time) for display.
-// Example: format_datetime('2026-12-14 18:00:00') gives 'Mon 14 Dec, 6:00 PM'.
+// Formats a database date for display, for example 'Mon 14 Dec, 6:00 PM'.
 function format_datetime(string $datetime, string $format = 'D j M, g:i A'): string
 {
     return (new DateTime($datetime, new DateTimeZone('Africa/Cairo')))->format($format);
 }
 
-// Checks a new password against the rules used everywhere (register, reset,
-// change password). Returns the message to show next to the field, or null
-// when the password is fine.
-// Example: if ($msg = password_rule_error($pw)) { $errors['password'] = $msg; }
+// Checks the password rules (8 to 72 characters). Returns the error
+// message, or null when the password is fine.
 function password_rule_error(string $password): ?string
 {
     if (strlen($password) < 8) {
@@ -377,10 +302,7 @@ function password_rule_error(string $password): ?string
     return null;
 }
 
-// "Sends" an email by adding it to logs/emails.log (there is no mail service
-// in the demo, see DEMO_MAIL in config/db.php). The logs folder is closed to
-// the browser, so the links in it stay private.
-// Example: log_email('yassin@nextstep.test', 'Reset your password', $body);
+// The demo has no mail server, so emails are written to logs/emails.log.
 function log_email(string $to, string $subject, string $body): void
 {
     $entry = '==== ' . date('Y-m-d H:i:s') . "\nTo: " . $to . "\nSubject: " . $subject

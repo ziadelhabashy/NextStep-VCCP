@@ -1,4 +1,3 @@
--- =====================================================================
 -- NextStep: Virtual Career Counseling Platform (Team 38)
 -- database/schema.sql : creates the "nextstep" database and its tables.
 --
@@ -9,7 +8,6 @@
 -- sets the MySQL session time zone to the Cairo offset, so NOW() in SQL
 -- and date() in PHP give the same time.
 -- Owner: Ziad El-Habashy. Ask Ziad for any change to this file.
--- =====================================================================
 
 DROP DATABASE IF EXISTS nextstep;
 CREATE DATABASE nextstep CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -17,9 +15,7 @@ USE nextstep;
 
 SET NAMES utf8mb4;
 
--- ---------------------------------------------------------------------
 -- Accounts (Ziad)
--- ---------------------------------------------------------------------
 
 -- Every person who can log in. Email is stored in lower case; the
 -- case-insensitive collation also makes "A@x.test" and "a@x.test" the
@@ -53,9 +49,7 @@ CREATE TABLE password_resets (
         REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
 -- Student profile and assessment (Yassin)
--- ---------------------------------------------------------------------
 
 -- One row per student. cv_path holds only the random file name.
 CREATE TABLE student_profiles (
@@ -109,9 +103,7 @@ CREATE TABLE assessment_results (
         REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
 -- Counselors, slots, bookings and notes (Khaled)
--- ---------------------------------------------------------------------
 
 -- One row per counselor. specialties is comma-separated text without
 -- spaces after the commas, e.g. "Software,Data science". avg_rating and
@@ -190,9 +182,7 @@ CREATE TABLE session_notes (
         REFERENCES bookings (id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
 -- Messages and reviews (Youssef)
--- ---------------------------------------------------------------------
 
 CREATE TABLE messages (
     id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -224,9 +214,7 @@ CREATE TABLE reviews (
         REFERENCES bookings (id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
 -- Resources (Marwan)
--- ---------------------------------------------------------------------
 
 CREATE TABLE resources (
     id           INT UNSIGNED NOT NULL AUTO_INCREMENT,

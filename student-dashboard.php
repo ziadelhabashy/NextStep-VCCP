@@ -1,10 +1,5 @@
 <?php
-/*
-  By:     Yassin Elnaggar
-  Covers: FR-07, FR-11, FR-22, NFR-04, NFR-05
-*/
-
-declare(strict_types=1);
+// student-dashboard.php - student dashboard and profile (Yassin)
 
 require_once __DIR__ . '/includes/assessment.php';
 require_once __DIR__ . '/includes/bookings.php';
@@ -15,7 +10,7 @@ $studentId = (int) $user['id'];
 
 $uploadDir = __DIR__ . '/uploads/cvs';
 if (!is_dir($uploadDir)) {
-    @mkdir($uploadDir, 0775, true);
+    mkdir($uploadDir, 0775, true);
 }
 
 $allowedEducationLevels = ['High school', 'Undergraduate', 'Graduate', 'Postgraduate', 'Other'];
@@ -84,7 +79,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             if (!empty($newCvName)) {
                 $oldPath = $uploadDir . '/' . basename((string) $newCvName);
                 if (is_file($oldPath)) {
-                    @unlink($oldPath);
+                    unlink($oldPath);
                 }
             }
             $newCvName = $generatedName;
@@ -116,7 +111,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         if (!empty($existingProfile['cv_path'])) {
             $oldPath = $uploadDir . '/' . basename((string) $existingProfile['cv_path']);
             if (is_file($oldPath)) {
-                @unlink($oldPath);
+                unlink($oldPath);
             }
             $delCv = $pdo->prepare('UPDATE student_profiles SET cv_path = NULL WHERE user_id = ?');
             $delCv->execute([$studentId]);
@@ -262,7 +257,13 @@ require __DIR__ . '/includes/header.php';
           <?php if ($latestResult): ?>
             <p class="muted small">Taken on <?= e(format_datetime((string) $latestResult['taken_at'], 'D j M')) ?></p>
             <p>Your interest code: <strong><?= e($latestResult['top_codes']) ?></strong></p>
-            <p class="small muted"><?= e(implode(', ', array_map(static fn(string $l): string => HOLLAND_NAMES[$l] ?? $l, str_split((string) $latestResult['top_codes'])))) ?></p>
+            <?php
+            $codeNames = [];
+            foreach (str_split($latestResult['top_codes']) as $letter) {
+                $codeNames[] = HOLLAND_NAMES[$letter] ?? $letter;
+            }
+            ?>
+            <p class="small muted"><?= e(implode(', ', $codeNames)) ?></p>
             <a href="results.php?id=<?= e((int) $latestResult['id']) ?>" class="btn btn-outline btn-sm">See full results</a>
             <a href="assessment.php" class="btn btn-ghost btn-sm">Retake</a>
           <?php else: ?>

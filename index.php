@@ -1,13 +1,6 @@
 <?php
-/*
- * File:    index.php
- * Owner:   Marwan Farag
- * Covers:  FR-06 (home page for visitors), UR-01
- *
- * - Open to everyone, no login needed.
- * - Shows the three best-rated active counselors from the database.
- * - A logged-in user sees "Go to your dashboard" instead of the sign-up buttons.
- */
+// index.php - home page (Marwan)
+
 require_once __DIR__ . '/includes/functions.php';
 
 $viewer = current_user();

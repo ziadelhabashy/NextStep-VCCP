@@ -1,17 +1,6 @@
 <?php
-/*
- * File:    reset-password.php
- * Owner:   Ziad El-Habashy
- * Covers:  FR-04, NFR-02 (task Z7)
- *
- * - Opened from the link in the reset email: reset-password.php?token=...
- * - The token is looked up by its sha256 hash. It must not be used and not
- *   expired, otherwise the page shows "This link is not valid or has expired".
- * - The new password follows the same rules as registration.
- * - On success, in one transaction: the password_hash is updated, the token
- *   is marked used and the user's other tokens are deleted. Then the user is
- *   sent to the login page.
- */
+// reset-password.php - set a new password from the reset link (Ziad)
+
 require_once __DIR__ . '/includes/functions.php';
 
 // The reset page must never be stored by the browser or sent as a Referer.
@@ -76,13 +65,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
 $valid = find_reset($pdo, $token) !== null;
 $flashes = take_flashes();
-?>
-<!--
-  By:     Ziad El-Habashy
-  Covers: FR-04
--->
 
-<?php
 $pageTitle = 'Choose a new password';
 $mainClass = 'auth';
 $showFlashes = false; // this page shows them inside the form
