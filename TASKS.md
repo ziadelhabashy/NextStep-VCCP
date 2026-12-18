@@ -18,7 +18,7 @@ Legend: `- [ ]` not done · `- [x]` done
 - [x] **Stage 1. Set up:** repository, XAMPP, database imported, helpers ready
 - [x] Every Phase 1 page copied as a `.php` page with the same name (all links point to `.php`)
 - [ ] Every member can log in as each role on their own laptop
-- [ ] **Stage 2. Build:** every requirement works with real data
+- [x] **Stage 2. Build:** every requirement works with real data
 - [ ] **Stage 3. Test and fix:** every test case has a result, demo rehearsed
 - [ ] **Stage 4. Documents:** SRS, SDD, Testing document and final report submitted
 
@@ -81,10 +81,10 @@ FR-01 to FR-05, NFR-01, NFR-02, NFR-03, NFR-12, NFR-13
 - [x] TC-Z18 POST to `register.php` without CSRF token, 403
 
 ### Documents
-- [ ] SDD: registration and login sequence diagrams, session and timeout design, reset flow, access matrix, SQL injection / XSS / CSRF, ER diagram of users and profiles
-- [ ] SDD: NFR-12 personal data paragraph
-- [ ] Testing: TC-Z01 to TC-Z18 with results, Z10 check list
-- [ ] SRS: update Sections 5 and 6 if FR-01 to FR-05 or NFR-01 to NFR-03 changed
+- [x] SDD: registration and login sequence diagrams, session and timeout design, reset flow, access matrix, SQL injection / XSS / CSRF, ER diagram of users and profiles
+- [x] SDD: NFR-12 personal data paragraph
+- [x] Testing: TC-Z01 to TC-Z18 with results, Z10 check list
+- [x] SRS: update Sections 5 and 6 if FR-01 to FR-05 or NFR-01 to NFR-03 changed
 
 ---
 
@@ -122,9 +122,9 @@ FR-07, FR-09 to FR-12, FR-22, NFR-04
 - [x] TC-Y16 Private note never in the student's page source
 
 ### Documents
-- [ ] SDD: scoring flowchart and tie-break, free test sequence diagram, ER diagram of assessment tables, upload design
-- [ ] Testing: TC-Y01 to TC-Y16 with results, TC-Y09 comparison table
-- [ ] SRS: education levels and career fields if needed
+- [x] SDD: scoring flowchart and tie-break, free test sequence diagram, ER diagram of assessment tables, upload design
+- [x] Testing: TC-Y01 to TC-Y16 with results, TC-Y09 comparison table
+- [x] SRS: education levels and career fields if needed
 
 ---
 
@@ -162,9 +162,9 @@ FR-08, FR-14 to FR-17, FR-20 (link), FR-21, NFR-10
 - [x] TC-K17 Accept with an empty, non-https or invalid link refused
 
 ### Documents
-- [ ] SDD: booking status diagram, booking and accept sequence diagrams, ER diagram, double-booking design
-- [ ] Testing: TC-K01 to TC-K17 with results, TC-K07 commands
-- [ ] SRS: FR-20 wording if option b
+- [x] SDD: booking status diagram, booking and accept sequence diagrams, ER diagram, double-booking design
+- [x] Testing: TC-K01 to TC-K17 with results, TC-K07 commands
+- [x] SRS: FR-20 wording if option b
 
 ---
 
@@ -203,8 +203,8 @@ FR-13, FR-18, FR-19, FR-20 (join button), FR-23 to FR-25
 - [x] TC-J18 Review of another student's booking, 403
 
 ### Documents
-- [ ] SDD: ER diagram of messages and reviews, cancel and message sequence diagrams, search query design, cancel and join time rules
-- [ ] Testing: TC-J01 to TC-J18 with results, TC-J10 seeding
+- [x] SDD: ER diagram of messages and reviews, cancel and message sequence diagrams, search query design, cancel and join time rules
+- [x] Testing: TC-J01 to TC-J18 with results, TC-J10 seeding
 
 ---
 
@@ -244,6 +244,6 @@ FR-06, FR-26 to FR-31, NFR-05, NFR-06, NFR-09, NFR-11
 - [x] TC-M16 Load test: zero failures, pages under 3 seconds (see `docs/backup.md`)
 
 ### Documents
-- [ ] SDD: architecture diagram, deployment view, folder structure, admin design, shared functions list
-- [ ] Testing: test plan, TC-M01 to TC-M16, performance and backup results, NFR-05 privacy cases list
+- [x] SDD: architecture diagram, deployment view, folder structure, admin design, shared functions list
+- [x] Testing: test plan, TC-M01 to TC-M16, performance and backup results, NFR-05 privacy cases list
 - [ ] Final: requirement against test case table, joined SRS, SDD, Testing document, final report
